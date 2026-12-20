@@ -27,8 +27,13 @@
   "assets": {
     "logo": {
       "path": "Branding/current/logo.png",
-      "status": "pending",
-      "sha256": null
+      "status": "approved",
+      "sha256": "04abdd33ffbf25cee7e3fa9d0e4ea282fe810695f54a147c91a8450b8ad64f0a"
+    },
+    "banner": {
+      "path": "Branding/current/banner.png",
+      "status": "approved",
+      "sha256": "db7da1aac6dfb58c2a6c21e3558168ed62ce4d98a75296ee174ce0f638357ba1"
     },
     "intro": {
       "path": null,
@@ -53,8 +58,8 @@
     },
     "watermark": {
       "path": "Branding/current/watermark.png",
-      "status": "pending",
-      "sha256": null,
+      "status": "approved",
+      "sha256": "8cea1c49bdb0dad5b01347e7215910cc7193537e4835d6dfa6e4a235f3c65cd6",
       "position": "top-right",
       "opacity": 0.65,
       "exclude_intro": true
