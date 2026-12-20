@@ -1,10 +1,24 @@
 'use strict';
-// Non-destructive in-memory Hair-v2 costume, Z-order accessory & clamped-arm extension for MOCADOX V3.2.
+// Non-destructive in-memory Hair-v2 Rig V3.3 (MOCADOX V3.3)
 // - Preserves approved 01_NHAN_VAT/hair-v2/draw.cjs on disk untouched (SHA-256 intact).
 // - Uses ONLY the 5 approved Hair-v2 cast members (moc, lina, theo, june, sam) roleplaying every era.
-// - Outfits: 'default' | 'scientist' | 'engineer' | 'date' | 'bride' | 'robe' | 'groom' | 'wedding_guest' | 'victorian' | 'doctor'
-// - Expressions: 'smile' | 'joy' | 'wow' | 'frown' | 'sad' | 'flat' | 'talk'
-// - Accessories & controls: glasses, eyetrack, headphones, gradCap, topHat, veil, hold, hideLeft, hideRight, brow
+//
+// NEW IN V3.3 (100% backward compatible with V3.1 & V3.2 calls):
+// 1. Eye Gaze: eyeGazeX (-1..1), eyeGazeY (-1..1) with crisp clipped sclera + shifting pupil
+// 2. Sarcastic/Deadpan Eyelids: eyelid (0..1), eyelidL, eyelidR, eyelidTilt, browL, browR
+//    + Rich expression presets: 'smile'|'joy'|'wow'|'frown'|'sad'|'flat'|'talk'
+//      |'deadpan'|'skeptical'|'smug'|'sideeye'|'tired'|'angry'|'confused'
+// 3. Head Tilt, Torso Lean & Contact-Locked Squash/Stretch:
+//    headTilt (rad), torsoLean (rad), squash (e.g. -0.15..0.15, feet stay pinned to ground y=162)
+// 4. Articulated Legs (Walk Cycle & Sitting):
+//    walkPhase (rad), walkAmp (0..1), sit (0..1), leftLeg (rad), rightLeg (rad)
+// 5. Audio-Driven Lip-Sync / 8-Viseme Mouth System:
+//    viseme ('rest'|'M'|'A'|'E'|'I'|'O'|'U'|'FV'), mouthOpen (0..1)
+//    + Pure Node.js WAV analyzer: extractLipSyncFromWav(wavPath, fps=30)
+//
+// Outfits: 'default'|'scientist'|'doctor'|'engineer'|'date'|'bride'|'robe'|'groom'|'wedding_guest'|'victorian'
+// Accessories: glasses, eyetrack, headphones, gradCap, topHat, veil, hideBeanie, hold, hideLeft, hideRight, brow
+
 const fs = require('fs');
 const path = require('path');
 const Module = require('module');
@@ -33,12 +47,42 @@ function loadHairV2WithCostumes(hairDrawPath) {
   const hairFile = hairDrawPath || path.resolve(__dirname, '../../../bundle/01_NHAN_VAT/hair-v2/draw.cjs');
   let src = fs.readFileSync(hairFile, 'utf8');
 
-  src = src.replace(
-    "function character(ctx,id,deg,{left=0,right=0,blink=0,expression='smile'}={}){",
-    "function character(ctx,id,deg,{left=0,right=0,blink=0,expression='smile',hold=false,hideLeft=false,hideRight=false,brow=0,outfit='default',glasses=false,eyetrack=false,headphones=false,gradCap=false,topHat=false,veil=false}={}){"
-  );
+  // 1. Expanded signature with V3.3 controls (all default to exact original Hair-v2 look)
+  const oldSig = "function character(ctx,id,deg,{left=0,right=0,blink=0,expression='smile'}={}){";
+  const newSig = `function character(ctx,id,deg,{
+    left=0,right=0,blink=0,expression='smile',
+    hold=false,hideLeft=false,hideRight=false,
+    brow=0,browL=null,browR=null,
+    eyeGazeX=0,eyeGazeY=0,eyelid=null,eyelidL=null,eyelidR=null,eyelidTilt=null,
+    headTilt=0,torsoLean=0,squash=0,
+    walkPhase=0,walkAmp=0,sit=0,leftLeg=0,rightLeg=0,
+    viseme='rest',mouthOpen=0,
+    outfit='default',glasses=false,eyetrack=false,headphones=false,gradCap=false,topHat=false,veil=false,hideBeanie=false
+  }={}){`;
+  if (!src.includes(oldSig)) throw new Error('hair_v2_costumes V3.3: signature anchor mismatch');
+  src = src.replace(oldSig, newSig);
 
-  // 1. Integrated sleeves inside arm(j) + per-side suppression (hideLeft / hideRight)
+  // 2. Derived expression presets, walk-bob, squash/stretch wrapper around ground contact (y=162)
+  const oldInit = "const [skin,hair,top,k]=castStyles[id]||[S,B,M,4],a=((deg%360)+360)%360*rad,s=sin(a),v=cos(a),side=abs(s),front=smooth((v+.08)/.43),order=s>=0?[1,-1]:[-1,1],sx=1-.25*side*side";
+  const newInit = `${oldInit}
+const walkBob=-Math.abs(sin(walkPhase))*7*walkAmp+16*sit;
+const _sqX=1-squash*0.65,_sqY=1+squash;
+let _lidL=eyelid!==null?eyelid:0,_lidR=eyelid!==null?eyelid:0,_lidTilt=eyelidTilt!==null?eyelidTilt:0;
+let _gazeX=eyeGazeX,_gazeY=eyeGazeY,_bL=browL!==null?browL:0,_bR=browR!==null?browR:brow;
+if(expression==='deadpan'){if(eyelid===null){_lidL=.46;_lidR=.46}}
+else if(expression==='skeptical'){if(eyelid===null){_lidL=.52;_lidR=.12}if(eyeGazeX===0)_gazeX=.52;if(browR===null)_bR+=5;if(browL===null)_bL-=2}
+else if(expression==='smug'){if(eyelid===null){_lidL=.42;_lidR=.42}if(eyeGazeX===0)_gazeX=.45;if(browR===null)_bR+=3}
+else if(expression==='sideeye'){if(eyelid===null){_lidL=.30;_lidR=.30}if(eyeGazeX===0)_gazeX=.85}
+else if(expression==='tired'){if(eyelid===null){_lidL=.52;_lidR=.52}if(eyelidTilt===null)_lidTilt=.26}
+else if(expression==='angry'){if(eyelid===null){_lidL=.38;_lidR=.38}if(eyelidTilt===null)_lidTilt=-.34}
+else if(expression==='confused'){if(browL===null)_bL-=2;if(browR===null)_bR+=5;if(eyeGazeY===0)_gazeY=-.25}
+if(eyelidL!==null)_lidL=eyelidL;
+if(eyelidR!==null)_lidR=eyelidR;
+c.save();c.translate(0,162);c.scale(_sqX,_sqY);c.translate(0,-162);`;
+  if (!src.includes(oldInit)) throw new Error('hair_v2_costumes V3.3: init anchor mismatch');
+  src = src.replace(oldInit, newInit);
+
+  // 3. Integrated sleeves inside arm(j) + hideLeft/hideRight
   const oldArm = `function arm(j){
 let x=j*44*v-4*s,ang=j<0?right:left
 group(x,79,1,-j*ang,()=>{
@@ -48,7 +92,7 @@ p('M-13 20L-13 0Q-11 -14 1 -14Q13 -14 14 1L14 20Z',top,3);line(-11,15,12,15,1.8,
 
   const newArm = `function arm(j){
 if(hold||(j<0&&hideRight)||(j>0&&hideLeft))return;
-let x=j*44*v-4*s,ang=j<0?right:left
+let x=j*44*v-4*s,walkSwing=walkAmp>0?j*sin(walkPhase)*0.34*walkAmp:0,ang=(j<0?right:left)+walkSwing
 group(x,79,1,-j*ang,()=>{
 box(-10,1,20,47,skin,10,3);e(0,44,11,12,skin,3);box(-8,30,16,11,skin,1,0);p('M-4 43 Q0 39 5 43',null,1.6)
 if(outfit==='scientist'||outfit==='doctor'){
@@ -74,24 +118,43 @@ if(outfit==='scientist'||outfit==='doctor'){
  p('M-13 20L-13 0Q-11 -14 1 -14Q13 -14 14 1L14 20Z',top,3);line(-11,15,12,15,1.8,'#ffffff60')
 }
 })}`;
-  if (!src.includes(oldArm)) throw new Error('hair_v2_costumes: arm anchor mismatch');
+  if (!src.includes(oldArm)) throw new Error('hair_v2_costumes V3.3: arm anchor mismatch');
   src = src.replace(oldArm, newArm);
 
-  // 1b. Bridal veil placed strictly BEHIND back-hair, shoulders & torso
-  const veilAnchor = "if(k===0&&v>-.6){c.save();c.globalAlpha=smooth((v+.6)/.47);longHair();c.restore()}";
-  if (!src.includes(veilAnchor)) throw new Error('hair_v2_costumes: veil anchor mismatch');
-  src = src.replace(
-    veilAnchor,
-    `if(veil){p('M-72 -68 Q-114 22 -98 150 Q0 166 98 150 Q114 22 72 -68 Q0 -96 -72 -68 Z','#FFFDF8E4',2.8);p('M-56 -58 Q-86 20 -78 136 Q0 150 78 136 Q86 20 56 -58 Z','#F3EBDC88',0)}\n` + veilAnchor
-  );
+  // 4. Back veil + back longHair follow torsoLean & headTilt smoothly, followed by articulated legs!
+  const oldBackAndLegs = `if(k===0&&v>-.6){c.save();c.globalAlpha=smooth((v+.6)/.47);longHair();c.restore()}
+for(let j of order)group(j*18*v,0,1,0,()=>{
+box(-13,110,26,48,'#54413f',6);box(-16+s*4-4*side,147,32+8*side,16,'#372e30',7);line(-10+4*s,158,10+4*s,158,2,'#8f7263')})`;
 
-  // 1c. True flat deadpan mouth + talk mouth + smile/frown/joy/wow
-  src = src.replace(
-    "if(expression==='wow')e(0,0,5,7,B);else if(expression==='joy')p('M-12 -4H12Q0 20 -12 -4Z',B);else p(expression==='frown'?'M-10 3Q0 -6 10 3':'M-10 -2Q0 9 10 -2',null,3)",
-    "if(expression==='wow')e(0,0,5,7,B);else if(expression==='flat')line(-10,1,10,1,3,K);else if(expression==='talk')e(0,1,7,4.5,B);else if(expression==='joy')p('M-12 -4H12Q0 20 -12 -4Z',B);else p(expression==='frown'||expression==='sad'?'M-10 3Q0 -6 10 3':'M-10 -2Q0 9 10 -2',null,3)"
-  );
+  const newBackAndLegs = `c.save();c.translate(0,114+walkBob);c.rotate(torsoLean);c.translate(0,-114);
+c.save();c.translate(0,58);c.rotate(headTilt*0.85);c.translate(0,-58);
+if(veil){p('M-72 -68 Q-114 22 -98 150 Q0 166 98 150 Q114 22 72 -68 Q0 -96 -72 -68 Z','#FFFDF8E4',2.8);p('M-56 -58 Q-86 20 -78 136 Q0 150 78 136 Q86 20 56 -58 Z','#F3EBDC88',0)}
+if(k===0&&v>-.6){c.save();c.globalAlpha=smooth((v+.6)/.47);longHair();c.restore()}
+c.restore();c.restore();
+for(let j of order){
+ let wAng=walkAmp>0?j*sin(walkPhase)*0.56*walkAmp:0;
+ let lift=walkAmp>0?Math.max(0,-j*cos(walkPhase))*14*walkAmp:0;
+ let manAng=j<0?rightLeg:leftLeg;
+ let strideX=walkAmp>0?j*sin(walkPhase)*18*walkAmp*(0.45+0.55*side):0;
+ if(sit>0.01){
+  group(j*21*v+s*14*sit,114+14*sit,1,0,()=>{
+   box(-13,-4,26,34-10*sit,'#54413f',7);
+   box(-16+s*8*sit-4*side,22-8*sit,34+8*side,17,'#372e30',8);
+   line(-10+4*s,34-8*sit,10+4*s,34-8*sit,2,'#8f7263');
+  });
+ }else{
+  group(j*18*v+strideX,114+walkBob*0.4-lift,1,wAng+manAng,()=>{
+   box(-13,-4,26,48,'#54413f',6);
+   box(-16+s*4-4*side,33,32+8*side,16,'#372e30',7);
+   line(-10+4*s,44,10+4*s,44,2,'#8f7263');
+  });
+ }
+}
+c.save();c.translate(0,114+walkBob);c.rotate(torsoLean);c.translate(0,-114);`;
+  if (!src.includes(oldBackAndLegs)) throw new Error('hair_v2_costumes V3.3: back/legs anchor mismatch');
+  src = src.replace(oldBackAndLegs, newBackAndLegs);
 
-  // 2. Integrated full torso outfits in exact Z-order
+  // 5. Integrated torso outfits in exact Z-order
   const oldTorso = `scale(0,0,sx,1,()=>{
 p('M-38 119 Q-43 65 -20 58H20Q42 62 38 119Q0 130 -38 119Z',top,3.3)
 p('M-36 109Q0 120 36 109L36 118Q0 127 -36 118Z','#40274225',0)
@@ -194,16 +257,22 @@ if(outfit==='scientist'){
  scale(28*s,61,Math.max(.001,v),1,()=>{p('M-27 1L-14 22L0 11L13 22L26 1Z',W,2.7);e(0,25,2,2,W,0)})
 }
 })`;
-  if (!src.includes(oldTorso)) throw new Error('hair_v2_costumes: torso anchor mismatch');
+  if (!src.includes(oldTorso)) throw new Error('hair_v2_costumes V3.3: torso anchor mismatch');
   src = src.replace(oldTorso, newTorso);
 
-  // 3. Brow lift
-  src = src.replace(
-    "group(0,expression==='wow'?-23:-19",
-    "group(0,(expression==='wow'?-23:-19)-(j>0?brow:0)"
-  );
+  // 6. Start independent headTilt pivot around neck joint (0, 58) right before drawing head!
+  const oldHeadStart = "const head=new Path2D('M-80 4C-80 -47 -44 -75 0 -75C44 -75 80 -47 80 4C89 59 44 68 0 68C-44 68 -89 59 -80 4Z')";
+  const newHeadStart = `c.save();c.translate(0,58);c.rotate(headTilt);c.translate(0,-58);\n${oldHeadStart}`;
+  if (!src.includes(oldHeadStart)) throw new Error('hair_v2_costumes V3.3: head anchor mismatch');
+  src = src.replace(oldHeadStart, newHeadStart);
 
-  // 4. Ears + Headphones + Grad Cap + Bridal Floral Wreath + Fitted Victorian Top Hat
+  // 7. Auto-hide Sam's modern beanie when wearing period topHat/gradCap or hideBeanie:true
+  const oldBeanie = "if(k===3){p('M-83 -37C-78 -118 78 -118 83 -37Z',D,3.6);p('M-47 -41Q-41 -76 -12 -89 M47 -41Q41 -76 12 -89',null,2.2);p('M-84 -48Q0 -56 84 -48L86 -27Q0 -35 -86 -27Z',M,3.4)}";
+  const newBeanie = "if(k===3&&!topHat&&!gradCap&&!hideBeanie){p('M-83 -37C-78 -118 78 -118 83 -37Z',D,3.6);p('M-47 -41Q-41 -76 -12 -89 M47 -41Q41 -76 12 -89',null,2.2);p('M-84 -48Q0 -56 84 -48L86 -27Q0 -35 -86 -27Z',M,3.4)}";
+  if (!src.includes(oldBeanie)) throw new Error('hair_v2_costumes V3.3: beanie anchor mismatch');
+  src = src.replace(oldBeanie, newBeanie);
+
+  // 8. Ears + Headphones + GradCap + Bridal Floral Wreath + Fitted Victorian Top Hat
   const earsAnchor = "for(let j of [-1,1]){\nlet z=a+j*1.39,vis=smooth((cos(z)+.26)/.61)\nscale(73*sin(z),16,vis,vis,()=>{e(0,0,13,16,skin,3);p('M-5 2Q0 -8 6 1',null,2)})\n}";
   const newEars = `if(headphones){
  p('M-80 12 C-90 -106 90 -106 80 12',null,9,'#35495C')
@@ -235,12 +304,62 @@ if(topHat){
  p('M-52 -70 L-56 -134 Q0 -142 56 -134 L52 -70 Q0 -62 -52 -70 Z','#3B3439',3)
  p('M-53 -82 Q0 -73 53 -82 L52 -70 Q0 -62 -52 -70 Z','#6B3A42',2.2)
 }`;
-  if (!src.includes(earsAnchor)) throw new Error('hair_v2_costumes: ears anchor mismatch');
+  if (!src.includes(earsAnchor)) throw new Error('hair_v2_costumes V3.3: ears anchor mismatch');
   src = src.replace(earsAnchor, newEars);
 
-  // 5. 3D Eye-projected spectacles (glasses / eyetrack) strictly at Hair-v2 eyes
-  const glassesAnchor = "if(k===2&&show>.01){let xx=80*sin(z);if(j*s<0&&side>.2)line(xx+j*21*w,11,73*sin(a+j*1.39),9,2.6);e(xx,12,23*w,21*show,null,2.8)}\n}\nif(k===2&&v>.42)line(80*sin(a-.432)+21*sqrt(Math.max(0,cos(a-.432))),12,80*sin(a+.432)-21*sqrt(Math.max(0,cos(a+.432))),12,2.6)";
-  const newGlasses = `if(eyetrack&&show>.01){
+  // 9. Eyes with Eye-Gaze (sclera + shifting pupil) + Sarcastic/Deadpan Eyelids + Asymmetric Brows + 3D Glasses
+  const oldEyesAndMouth = `for(let j of [-1,1]){
+let z=a+j*.432,depth=cos(z),show=smooth((depth-.01)/.4),x=75*sin(z),w=show*sqrt(Math.max(0,depth))
+scale(x,12,w,show,()=>{
+e(0,19,12,5,k===1?'#cc7355':'#f08971',0)
+if(expression==='joy')p('M-7 1Q0 -10 7 1',null,3.5)
+else{e(0,0,6,1+(1-blink)*(expression==='wow'?13:10),K,0);if(blink<.4)e(-1,-4,1.7,1.7,W,0)}
+group(0,expression==='wow'?-23:-19,1,expression==='frown'?-.32*j:0,()=>p('M-8 0Q0 -5 8 0',null,2.7))
+})
+if(k===2&&show>.01){let xx=80*sin(z);if(j*s<0&&side>.2)line(xx+j*21*w,11,73*sin(a+j*1.39),9,2.6);e(xx,12,23*w,21*show,null,2.8)}
+}
+if(k===2&&v>.42)line(80*sin(a-.432)+21*sqrt(Math.max(0,cos(a-.432))),12,80*sin(a+.432)-21*sqrt(Math.max(0,cos(a+.432))),12,2.6)
+scale(80*s,23,smooth((v+.34)/.43),smooth((v+.34)/.43),()=>e(0,0,2+2*side,2+side,side>.8?skin:K,side>.8?2:0))
+scale(70*s,40,smooth((v+.1)/.81),smooth((v+.12)/.38),()=>{if(expression==='wow')e(0,0,5,7,B);else if(expression==='joy')p('M-12 -4H12Q0 20 -12 -4Z',B);else p(expression==='frown'?'M-10 3Q0 -6 10 3':'M-10 -2Q0 9 10 -2',null,3)})
+}`;
+
+  const newEyesAndMouth = `for(let j of [-1,1]){
+let z=a+j*.432,depth=cos(z),show=smooth((depth-.01)/.4),x=75*sin(z),w=show*sqrt(Math.max(0,depth))
+let lid=sat(j<0?_lidL:_lidR),bOff=j<0?_bL:_bR;
+let useSclera=Math.abs(_gazeX)>0.06||Math.abs(_gazeY)>0.06||lid>0.04;
+scale(x,12,w,show,()=>{
+e(0,19,12,5,k===1?'#cc7355':'#f08971',0)
+if(expression==='tired')p('M-8 11 Q0 16 8 11',null,1.7,'#8C5C4E88')
+if(expression==='joy'){p('M-7 1Q0 -10 7 1',null,3.5)}
+else if(useSclera&&blink<.82){
+ let eyeH=Math.max(3,1+(1-blink)*(expression==='wow'?13:11.5));
+ let eyeW=10.5;
+ c.save();
+ c.beginPath();c.ellipse(0,0,eyeW,eyeH,0,0,Math.PI*2);
+ c.fillStyle='#FFFDF8';c.fill();
+ c.save();c.clip();
+ let px=Math.max(-4.8,Math.min(4.8,_gazeX*4.8)),py=Math.max(-4.5,Math.min(4.5,_gazeY*4.2));
+ e(px,py,5.4,Math.min(eyeH*0.86,8.4),K,0);
+ if(blink<.4)e(px-1.6,py-3.2,1.8,1.8,W,0);
+ if(lid>0.02){
+  let lidY=-eyeH+lid*(eyeH*1.58);
+  c.save();c.translate(0,lidY);c.rotate(_lidTilt*j);
+  c.fillStyle=skin;c.fillRect(-18,-28,36,28);
+  line(-16,0,16,0,2.8,K);
+  c.restore();
+ }
+ c.restore();
+ c.lineWidth=2.3;c.strokeStyle=K;c.stroke();
+ c.restore();
+}else{
+ e(0,0,6,1+(1-blink)*(expression==='wow'?13:10),K,0);
+ if(blink<.4)e(-1,-4,1.7,1.7,W,0);
+}
+let browRot=expression==='frown'||expression==='sad'||expression==='tired'?.30*j:expression==='angry'?-.36*j:expression==='skeptical'?(j<0?-.14:.18):0;
+let browY=(expression==='wow'?-23:-19)-bOff+(lid>0.35&&expression!=='skeptical'?3*lid:0);
+group(0,browY,1,browRot,()=>p(expression==='deadpan'||expression==='sideeye'?'M-8 0 L8 0':'M-8 0Q0 -5 8 0',null,2.7))
+})
+if(eyetrack&&show>.01){
  let xx=80*sin(z),rw=26*w,rh=20*show
  if(j*s<=0&&side>.15)line(xx+j*rw,10,73*sin(a+j*1.39),11,3.2,'#291C22')
  box(xx-rw,12-rh,rw*2,rh*2,'rgba(130,190,200,0.34)',8,3.2)
@@ -257,9 +376,53 @@ if(eyetrack&&v>.35){
 }else if(glasses&&v>.35){
  let xl=80*sin(a-.432)+23*sqrt(Math.max(0,cos(a-.432))),xr=80*sin(a+.432)-23*sqrt(Math.max(0,cos(a+.432)))
  line(xl,11,xr,11,2.8,'#291C22')
-}else if(k===2&&v>.42)line(80*sin(a-.432)+21*sqrt(Math.max(0,cos(a-.432))),12,80*sin(a+.432)-21*sqrt(Math.max(0,cos(a+.432))),12,2.6)`;
-  if (!src.includes(glassesAnchor)) throw new Error('hair_v2_costumes: glasses anchor mismatch');
-  src = src.replace(glassesAnchor, newGlasses);
+}else if(k===2&&v>.42)line(80*sin(a-.432)+21*sqrt(Math.max(0,cos(a-.432))),12,80*sin(a+.432)-21*sqrt(Math.max(0,cos(a+.432))),12,2.6)
+scale(80*s,23,smooth((v+.34)/.43),smooth((v+.34)/.43),()=>e(0,0,2+2*side,2+side,side>.8?skin:K,side>.8?2:0))
+scale(70*s,40,smooth((v+.1)/.81),smooth((v+.12)/.38),()=>{
+ let _v=viseme;
+ if(_v==='rest'&&mouthOpen>0.08){_v=mouthOpen>0.68?'A':mouthOpen>0.38?'E':'O';}
+ if(_v==='M'){line(-9,1,9,1,3,K)}
+ else if(_v==='A'){
+  let mh=6.5+4.5*sat(mouthOpen||0.75);
+  c.save();c.beginPath();c.ellipse(0,1,11.5,mh,0,0,Math.PI*2);c.fillStyle='#6B3429';c.fill();
+  c.save();c.clip();box(-10,-mh-1,20,4.5,'#FFFDF8',2,0);e(0,mh*0.72,8.5,5.5,'#DF7A6E',0);c.restore();
+  c.lineWidth=2.6;c.strokeStyle=K;c.stroke();c.restore();
+ }
+ else if(_v==='E'){
+  let mh=4.5+3*sat(mouthOpen||0.55);
+  c.save();c.beginPath();c.roundRect(-12,-mh*0.65,24,mh*1.5,6);c.fillStyle='#6B3429';c.fill();
+  c.save();c.clip();box(-11,-mh*0.65,22,3.6,'#FFFDF8',1,0);c.restore();
+  c.lineWidth=2.5;c.strokeStyle=K;c.stroke();c.restore();
+ }
+ else if(_v==='I'){
+  box(-11,-2.2,22,5.6,'#FFFDF8',3,2.4);line(-8,0.6,8,0.6,1.5,'#D6CFC2');
+ }
+ else if(_v==='O'){
+  let r=4.8+3.2*sat(mouthOpen||0.6);
+  e(0,1,r*0.86,r,'#6B3429',2.6);
+ }
+ else if(_v==='U'){
+  e(0,1,4.6,5.2,'#6B3429',2.5);
+ }
+ else if(_v==='FV'){
+  p('M-10 -2 Q0 -1 10 -2',null,2.4,K);box(-6,-2,12,4.4,'#FFFDF8',1.5,1.8);p('M-9 3 Q0 5 9 3',null,2.4,K);
+ }
+ else if(expression==='wow'){e(0,0,5.5,7.5,B,2.4)}
+ else if(expression==='flat'||expression==='deadpan'||expression==='sideeye'){line(-10,1,10,1,3,K)}
+ else if(expression==='skeptical'){p('M-10 3 Q-2 0 10 -2',null,3,K)}
+ else if(expression==='smug'){p('M-10 2 Q2 6 12 -4',null,3,K)}
+ else if(expression==='confused'){p('M-9 2 Q-4 -2 0 2 Q4 6 9 1',null,2.8,K)}
+ else if(expression==='angry'){p('M-10 4 Q0 -4 10 4',null,3,K)}
+ else if(expression==='talk'){e(0,1,7,4.5,B,2.2)}
+ else if(expression==='joy'){p('M-12 -4H12Q0 20 -12 -4Z',B,2.5)}
+ else{p(expression==='frown'||expression==='sad'||expression==='tired'?'M-10 3Q0 -6 10 3':'M-10 -2Q0 9 10 -2',null,3,K)}
+})
+c.restore(); // close headTilt
+c.restore(); // close torsoLean
+c.restore(); // close squash/stretch
+}`;
+  if (!src.includes(oldEyesAndMouth)) throw new Error('hair_v2_costumes V3.3: eyes/mouth anchor mismatch');
+  src = src.replace(oldEyesAndMouth, newEyesAndMouth);
 
   const m = new Module(hairFile, module);
   m.filename = hairFile;
@@ -322,4 +485,93 @@ function drawClampedActionArm(ctx, charX, charY, sc, side, targetX, targetY, sle
   return { x: hx, y: hy };
 }
 
-module.exports = { loadHairV2WithCostumes, CAST_SKIN, getSleeveColor, drawClampedActionArm };
+// Pure Node.js 16-bit PCM WAV Lip-Sync Analyzer (zero external deps!)
+// Reads any mono/stereo 16-bit PCM WAV and returns per-frame [{ open: 0..1, viseme: 'rest'|'M'|'A'|'E'|'I'|'O'|'U'|'FV' }]
+// synced to exact video frame rate (default 30fps) with 2-frame hold smoothing to prevent jitter.
+function extractLipSyncFromWav(wavPath, fps = 30, opts = {}) {
+  const buf = fs.readFileSync(wavPath);
+  if (buf.toString('ascii', 0, 4) !== 'RIFF' || buf.toString('ascii', 8, 12) !== 'WAVE') {
+    throw new Error('extractLipSyncFromWav: not a valid WAV file');
+  }
+  let pos = 12, channels = 1, sampleRate = 48000, bitsPerSample = 16, dataOffset = -1, dataSize = 0;
+  while (pos + 8 <= buf.length) {
+    const id = buf.toString('ascii', pos, pos + 4);
+    const sz = buf.readUInt32LE(pos + 4);
+    if (id === 'fmt ') {
+      channels = buf.readUInt16LE(pos + 10);
+      sampleRate = buf.readUInt32LE(pos + 12);
+      bitsPerSample = buf.readUInt16LE(pos + 22);
+    } else if (id === 'data') {
+      dataOffset = pos + 8;
+      dataSize = sz;
+      break;
+    }
+    pos += 8 + sz + (sz % 2);
+  }
+  if (dataOffset < 0 || bitsPerSample !== 16) {
+    throw new Error(`extractLipSyncFromWav: requires 16-bit PCM WAV (got ${bitsPerSample}-bit)`);
+  }
+  const bytesPerFrameSample = channels * 2;
+  const totalSamples = Math.floor(dataSize / bytesPerFrameSample);
+  const samplesPerVideoFrame = sampleRate / fps;
+  const totalFrames = Math.ceil(totalSamples / samplesPerVideoFrame);
+  const rmsArr = new Float32Array(totalFrames);
+  const zcrArr = new Float32Array(totalFrames);
+
+  let maxRms = 1e-6;
+  for (let f = 0; f < totalFrames; f++) {
+    const s0 = Math.floor(f * samplesPerVideoFrame);
+    const s1 = Math.min(totalSamples, Math.floor((f + 1) * samplesPerVideoFrame));
+    let sumSq = 0, zc = 0, prev = 0, count = 0;
+    for (let s = s0; s < s1; s++) {
+      let val = 0;
+      const off = dataOffset + s * bytesPerFrameSample;
+      for (let ch = 0; ch < channels; ch++) val += buf.readInt16LE(off + ch * 2);
+      val /= (channels * 32768);
+      sumSq += val * val;
+      if (count > 0 && ((val >= 0 && prev < 0) || (val < 0 && prev >= 0))) zc++;
+      prev = val;
+      count++;
+    }
+    const rms = count > 0 ? Math.sqrt(sumSq / count) : 0;
+    rmsArr[f] = rms;
+    zcrArr[f] = count > 1 ? zc / (count - 1) : 0;
+    if (rms > maxRms) maxRms = rms;
+  }
+
+  // Use 92nd percentile RMS as speaking reference so occasional loud peaks don't squash quiet speech
+  const sorted = Array.from(rmsArr).filter(v => v > 0.003).sort((a, b) => a - b);
+  const refRms = sorted.length > 0 ? sorted[Math.floor(sorted.length * 0.90)] : maxRms;
+  const noiseFloor = opts.noiseFloor || Math.max(0.008, refRms * 0.08);
+
+  const out = new Array(totalFrames);
+  let prevOpen = 0;
+  let lastViseme = 'rest';
+  for (let f = 0; f < totalFrames; f++) {
+    const raw = rmsArr[f];
+    const norm = raw <= noiseFloor ? 0 : Math.min(1, (raw - noiseFloor) / Math.max(1e-4, refRms - noiseFloor));
+    const open = prevOpen * 0.35 + norm * 0.65;
+    prevOpen = open;
+
+    // Hold viseme on twos (every 2 frames = 15 pose updates/s) for authentic 2D animation cadence
+    if (f % 2 === 0 || open < 0.06) {
+      const zcr = zcrArr[f];
+      if (open < 0.06) lastViseme = 'rest';
+      else if (open < 0.14) lastViseme = 'M';
+      else if (zcr > 0.22) lastViseme = open > 0.42 ? 'FV' : 'I';
+      else if (open > 0.66) lastViseme = zcr < 0.08 ? 'O' : 'A';
+      else if (open > 0.36) lastViseme = zcr > 0.13 ? 'E' : 'O';
+      else lastViseme = zcr < 0.07 ? 'U' : 'E';
+    }
+    out[f] = { open: Number(open.toFixed(3)), viseme: lastViseme };
+  }
+  return out;
+}
+
+module.exports = {
+  loadHairV2WithCostumes,
+  CAST_SKIN,
+  getSleeveColor,
+  drawClampedActionArm,
+  extractLipSyncFromWav,
+};
