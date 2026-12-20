@@ -1,4 +1,4 @@
-# Tiêu chuẩn Thẩm mỹ cao, Tích hợp Rig V3.3, Vật lý & An toàn AI Disclosure (MOCADOX V3.3)
+# Tiêu chuẩn Thẩm mỹ cao, Rig V3.3, Đạo diễn Hình ảnh V3.4 & An toàn AI Disclosure (MOCADOX V3.4)
 
 Tài liệu này là tiêu chuẩn mỹ thuật và kỹ thuật bắt buộc cho mọi tập MOCADOX, được đúc kết trực tiếp từ các đợt phê bình mỹ thuật thực tế (EP004 → EP006). Mục tiêu là đạt **tính thẩm mỹ đồng bộ cao**, **đạo cụ và minh hoạ chi tiết dễ hiểu đúng bản chất kịch bản**, **tương tác nhân vật thật và tự nhiên**, **tuyệt đối không thêm nhân vật ngoài bộ Hair-v2**, **không có lỗi tay chân/vật lý/chồng layer thô**, và **giữ phong cách hoạt hình 2D cách điệu rõ rệt để tối ưu an toàn AI Disclosure** theo chính sách YouTube.
 
@@ -53,7 +53,7 @@ Mở rộng sạch trong bộ nhớ qua `scripts/hair_v2_costumes.cjs` (100% tư
   - **Bản đồ địa lý**: phải vẽ đường bờ biển/hình dáng địa lý nhận diện được (bán đảo, đảo, vùng biển, mốc định vị, la bàn), cấm vẽ đa giác nhọn sơ sài.
   - **Đồ vật & bối cảnh cụ thể**: bàn tiệc có khăn trải, đĩa thức ăn, bánh ngọt, hoa quả, lọ hoa; máy ảnh cổ có hộp gỗ, ống xếp accordion, ống kính, khăn nhung và chân máy 3 chân; màn hình/ảnh chụp màn hình có bố cục nội dung minh hoạ thật thay vì ô trắng trống; bằng sáng chế/tài liệu có khung kỹ thuật và bản vẽ rõ nét.
   - **Tôn trọng ngữ cảnh & chi tiết thực tế của kịch bản**: ví dụ khi giải thích tin đồn ảnh cổ cứng đơ phải vẽ rõ **giá đỡ đầu thế kỷ 19 phía sau một nhân vật đang sống**; khi nói về tập tục nhạy cảm phải bám sát sắc thái tôn trọng, không giật gân/không đồ hoạ phản cảm.
-- **Không biến video thành slideshow tĩnh**: Mọi shot đều có chiều sâu 3 lớp (tiền cảnh – trung cảnh – hậu cảnh có parallax), chuyển động mượt theo đường cong gia tốc (`ease` / `easeOut` / `easeBack`), nhịp thở, chớp mắt và biểu cảm khớp nhịp thoại.
+- **Không biến video thành slideshow tĩnh hay sân khấu 2D phẳng**: Mọi tập phải dùng `scripts/cinematic_engine.cjs` để phá bố cục sân khấu phẳng bằng góc máy điện ảnh (`CLOSE_UP`/`EXTREME_CLOSE_UP`, `INSERT_PROP`, `OTS`, `DUTCH_SHOCK`, kiểm qua `auditCameraMix`), phủ **ánh sáng định hướng (`drawDirectionalLight`)**, **tách lớp chiều sâu (`drawDepthSeparation`)**, **texture giấy hữu cơ (`applyPaperGrain`)**, và áp dụng nhịp hoạt hình thật gồm **lấy đà–nảy vọt lố (`anticipationOvershoot`/`springOvershoot`)**, **rung máy đúng cú đùa (`punchlineShake`)** và hiệu ứng phản ứng comic tinh tế.
 
 ---
 
