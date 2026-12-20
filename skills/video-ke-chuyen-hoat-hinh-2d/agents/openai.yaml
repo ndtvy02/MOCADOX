@@ -1,0 +1,13 @@
+interface:
+  display_name: "MOCADOX V3.0 • Hoạt hình 2D"
+  short_description: "Lập storyboard, dựng pilot và kiểm tra đồng bộ 2D"
+  default_prompt: "Dùng $video-ke-chuyen-hoat-hinh-2d để kiểm tra đầu vào, khóa nguồn, lập kế hoạch theo shot và thực hiện đúng phạm vi được yêu cầu. Chờ duyệt pilot trước khi dựng toàn tập."
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

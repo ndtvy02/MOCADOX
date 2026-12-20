@@ -1,0 +1,18 @@
+# Dependencies (reinstallable via package.json / pip)
+bundle/node_modules/
+bundle/pydeps/
+node_modules/
+.venv/
+
+# OS & cache files
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+*.tmp
+
+# Secrets & local env
+.env
+.env.*
+*.key
+*.pem

@@ -1,0 +1,60 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "reveal_id",
+      "anchor_word_id",
+      "anchor_edge",
+      "min_delay_frames",
+      "tracks"
+    ],
+    "properties": {
+      "reveal_id": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "anchor_word_id": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "anchor_edge": {
+        "enum": [
+          "start",
+          "end"
+        ]
+      },
+      "min_delay_frames": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "tracks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "kind",
+            "frame"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "caption",
+                "text",
+                "visual",
+                "expression",
+                "sfx",
+                "music"
+              ]
+            },
+            "frame": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,8 @@
+{
+  "storyboard":{"series":"{name}","episode":"{episode}","visual_style":"{style}","palette":"{colors}","scenes":[]},
+  "shot-list":{"series":"{name}","episode":"{episode}","intro_frames":"{intro_frames}","outro":"{outro}","shots":[]},
+  "render":{"series":"{name}","format_source":"production/episode.json#/format","intro":"{intro}","watermark":"{watermark}","outro":"{outro}","logo":"{logo}","output":"output/{name}-{episode}.mp4"},
+  "thumbnail":{"series":"{name}","size":[1280,720],"palette":"{colors}","logo":"{logo}","source":"{characters}","text":"{topic}"},
+  "subtitle":{"series":"{name}","source":"production/captions-plan.json","audio_language":"{audio_language}","master_clock":true,"rewrite":false,"exports":["output/{episode}.en.srt","output/{episode}.vi.srt"]},
+  "youtube":{"channel":"{name}","handle":"{handle}","language":"{audio_language}","category":"{category}","tagline":"{tagline}","metadata":"{metadata}"}
+}

@@ -1,0 +1,75 @@
+# Tiêu chuẩn Thẩm mỹ cao, Tích hợp Rig, Vật lý & An toàn AI Disclosure (MOCADOX V3.2)
+
+Tài liệu này là tiêu chuẩn mỹ thuật và kỹ thuật bắt buộc cho mọi tập MOCADOX, được đúc kết trực tiếp từ các đợt phê bình mỹ thuật thực tế (EP004 → EP006). Mục tiêu là đạt **tính thẩm mỹ đồng bộ cao**, **đạo cụ và minh hoạ chi tiết dễ hiểu đúng bản chất kịch bản**, **tương tác nhân vật thật và tự nhiên**, **tuyệt đối không thêm nhân vật ngoài bộ Hair-v2**, **không có lỗi tay chân/vật lý/chồng layer thô**, và **giữ phong cách hoạt hình 2D cách điệu rõ rệt để tối ưu an toàn AI Disclosure** theo chính sách YouTube.
+
+---
+
+## 1. Cổng duyệt thẩm mỹ bắt buộc của người dùng (KHÔNG ĐƯỢC BỎ QUA)
+
+- **TUYỆT ĐỐI KHÔNG** chạy render toàn tập hay xuất video master hoàn thiện trước khi gửi người dùng kiểm duyệt trực quan và nhận xác nhận **"duyệt"**.
+- Trước khi render hàng loạt, bắt buộc xuất và gửi người dùng kiểm tra 3 hạng mục sau (đã tự kiểm bằng mắt qua `read_file` trước khi gửi):
+  1. **Board 1 — Nhân vật, trang phục & phụ kiện đa góc xoay (`0°`, `+22°`, `-22°`)**: kiểm tra 5 nhân vật Hair-v2 hoá thân các vai trong tập, quần áo liền khối theo vai diễn, kính đeo mắt, tai nghe, mũ, khăn voan, biểu cảm (`smile`, `flat`, `wow`, `frown`, `joy`, `talk`), tay chân.
+  2. **Board 2 — 8–16 cảnh trọng tâm & đạo cụ minh hoạ kịch bản**: kiểm tra bối cảnh 3 lớp, độ chi tiết và đồng bộ thẩm mỹ giữa các vật thể trong khung hình, tương tác thật của nhân vật, tương phản màu, bố cục chữ/pill không tràn viền.
+  3. **Clip Pilot (20–30 giây mở đầu + tổ hợp cảnh kỹ thuật/hài khó, 30fps có âm thanh thật)**: kiểm tra độ mượt chuyển động, diễn xuất và nhịp thoại.
+- Khi người dùng góp ý chỉnh sửa mỹ thuật, xoá sạch các bản render/video cũ bị lỗi (giữ nguyên âm thanh gốc và dữ liệu alignment đã xác minh), khắc phục tận gốc rồi trình duyệt lại.
+
+---
+
+## 2. Chỉ dùng 5 nhân vật Hair-v2 tự đóng mọi vai — CẤM thêm nhân vật mới
+
+- **Quy tắc bất di bất dịch**: Chỉ dùng đúng **5 nhân vật Hair-v2 đã duyệt (`Mộc`, `Lina`, `Theo`, `June`, `Sam`)** xuyên suốt mọi video, thumbnail và phân cảnh lịch sử/văn hoá/khoa học.
+- **Không tự bịa thêm nhân vật phụ ngoài danh sách**: Mọi nhân vật theo thời kỳ trong kịch bản (cô dâu, chú rể, khách dự tiệc, quý ông/quý bà thế kỷ 19, bác sĩ, nhiếp ảnh gia, nhà phát minh, nhà khoa học, kỹ sư...) đều do 5 thành viên Hair-v2 tự hoá thân đóng vai.
+- **Đồng bộ trang phục theo thời kỳ, loại bỏ phụ kiện hiện đại lạc quẻ**: Khi nhân vật mặc đồ cổ trang/trang trọng (ví dụ mặc áo đuôi tôm, vest thế kỷ 19, váy cưới), phải ẩn hoặc thay thế phụ kiện hiện đại gây lệch bối cảnh (như mũ len/áo polo thường ngày) để nhân vật trông thực sự thuộc về thời kỳ đó nhưng vẫn nhận ra ngay gương mặt và kiểu tóc Hair-v2 quen thuộc.
+
+---
+
+## 3. Trang phục & phụ kiện tích hợp sâu vào Rig đúng Z-order — CẤM dán đè layer thô
+
+- **CẤM TUYỆT ĐỐI** kiểu vẽ một mảnh/layer quần áo, khăn voan hay phụ kiện dán đè tạm bợ lên thân hoặc mặt nhân vật sau khi gọi `draw.cjs`.
+- **Giữ nguyên tệp gốc trên đĩa**: Không sửa trực tiếp `01_NHAN_VAT/hair-v2/draw.cjs`; mọi mở rộng trang phục/phụ kiện phải thực hiện sạch trong bộ nhớ khi render qua helper chuẩn `scripts/hair_v2_costumes.cjs`.
+- **Trang phục tích hợp liền khối cả thân áo lẫn tay áo (`arm(j)` + torso)**:
+  - **Khoa học / Y học (`scientist`, `doctor`)**: áo blouse trắng dài tay phủ xuống cổ tay, ve áo gập gọn, áo trong + cà vạt hoặc ống nghe y tế, đường khuy, cúc và túi ngực cài bút — xoay 3D đồng bộ theo `sx`, `s`, `v`.
+  - **Cổ trang / Lễ cưới / Đời sống (`victorian`, `bride`, `groom`, `robe`, `wedding_guest`, `engineer`, `date`)**: trọn bộ thân + tay áo đồng bộ màu sắc, cổ tay áo, nơ cổ, dây đồng hồ quả quýt, hoa cài áo...
+- **Thứ tự Z-order bắt buộc cho phụ kiện**:
+  - **Voan cô dâu (`veil`)**: lớp vải voan phải vẽ **phía sau lớp tóc dài `longHair()`**, lưng và vai; vòng hoa/vương miện vẽ phía trên đỉnh đầu.
+  - **Kính mắt / Kính eye-tracking (`glasses`, `eyetrack`)**: đặt đúng tâm hai mắt tại `y = 12`, `xx = 80·sin(a ± 0.432)`, co giãn theo chiều sâu `w = show·√max(0, cos(z))`, có cầu kính bắc ngang mũi và gọng kính nối thẳng tới tai tại `73·sin(a ± 1.39)` — tuyệt đối không đặt lệch lên trán hoặc trôi khỏi mặt khi quay đầu.
+  - **Tai nghe (`headphones`)**: chụp tai đặt đúng toạ độ hai tai (`y = 16`, `79·sin(a ± 1.39)`), vòng chụp ôm sát đỉnh đầu.
+  - **Mũ (`topHat`, `gradCap`)**: ôm sát đỉnh đầu theo đường cong đầu, không che mắt hay bay lơ lửng.
+
+---
+
+## 4. Đạo cụ, vật thể & bối cảnh chỉnh chu, chi tiết, đồng bộ thẩm mỹ — đúng bản chất kịch bản
+
+- **Đồng bộ thẩm mỹ toàn khung hình**: Mọi đạo cụ, kiến trúc, bàn ghế, bản đồ, thẻ UI, máy móc trong cùng cảnh phải dùng chung một ngôn ngữ vẽ tay cel-shading 2D (cùng độ dày viền mực `#291C22`, bảng màu `brand.json`, lớp highlight/shadow 2–3 sắc độ rõ ràng) — **cấm** cảnh nhân vật nét mịn nhưng đồ vật vẽ sơ sài bằng vài hình chữ nhật/đa giác thô chồng lên nhau.
+- **Vẽ đúng và chi tiết thứ kịch bản đang nói**:
+  - **Bản đồ địa lý**: phải vẽ đường bờ biển/hình dáng địa lý nhận diện được (bán đảo, đảo, vùng biển, mốc định vị, la bàn), cấm vẽ đa giác nhọn sơ sài.
+  - **Đồ vật & bối cảnh cụ thể**: bàn tiệc có khăn trải, đĩa thức ăn, bánh ngọt, hoa quả, lọ hoa; máy ảnh cổ có hộp gỗ, ống xếp accordion, ống kính, khăn nhung và chân máy 3 chân; màn hình/ảnh chụp màn hình có bố cục nội dung minh hoạ thật thay vì ô trắng trống; bằng sáng chế/tài liệu có khung kỹ thuật và bản vẽ rõ nét.
+  - **Tôn trọng ngữ cảnh & chi tiết thực tế của kịch bản**: ví dụ khi giải thích tin đồn ảnh cổ cứng đơ phải vẽ rõ **giá đỡ đầu thế kỷ 19 phía sau một nhân vật đang sống**; khi nói về tập tục nhạy cảm phải bám sát sắc thái tôn trọng, không giật gân/không đồ hoạ phản cảm.
+- **Không biến video thành slideshow tĩnh**: Mọi shot đều có chiều sâu 3 lớp (tiền cảnh – trung cảnh – hậu cảnh có parallax), chuyển động mượt theo đường cong gia tốc (`ease` / `easeOut` / `easeBack`), nhịp thở, chớp mắt và biểu cảm khớp nhịp thoại.
+
+---
+
+## 5. Tương tác nhân vật thật & kiểm soát nghiêm ngặt giải phẫu / vật lý / chữ
+
+- **Nhân vật phải tương tác thật với đạo cụ và bạn diễn** (cầm đĩa, chỉ vật trưng bày, bắt tay/nắm tay, trao thẻ dịch vụ, mở album ảnh, kéo chuông, chụp ảnh...), không đứng đơ thụ động cạnh đồ vật.
+- **Khóa tỷ lệ tay tương tác — CẤM lỗi "tay cao su" kéo dãn**:
+  - Khi dùng tay tương tác nối khớp (`drawClampedActionArm` trong `scripts/hair_v2_costumes.cjs`), **bắt buộc bật `hideLeft` hoặc `hideRight`** đúng bên tay đó để không bao giờ xuất hiện 2 cánh tay trùng một bên vai.
+  - **Bắt buộc giới hạn độ dài tối đa của cánh tay theo tỷ lệ gốc Hair-v2 (`maxLen <= 76·scale`)**: nếu mục tiêu cầm nắm ở xa hơn, phải dịch chuyển vị trí nhân vật lại gần vật thể thay vì kéo dài tay vượt tỷ lệ cơ thể.
+- **Tiếp xúc, trọng lực & bố cục chữ**:
+  - Chân nhân vật luôn chạm mặt sàn kèm bóng tiếp đất; vật đặt trên bàn/bệ khớp đúng mặt phẳng tiếp xúc; không xuyên vật thể, không che mặt nhân vật.
+  - **Chống tràn chữ & cắt chữ trong pill/banner/thumbnail**: mọi nhãn chữ, tiêu đề thumbnail, thanh header (`BẰNG SÁNG CHẾ`, `TƯỞNG TƯỢNG`, tiêu đề VI/EN...) phải đo chiều rộng thực tế bằng `ctx.measureText(text).width` và tự động co giãn `fontSize` hoặc mở rộng khung pill để luôn có lề thoáng hai bên, không tràn viền hay đè lên logo `MOCADOX`.
+
+---
+
+## 6. An toàn AI Disclosure & chuẩn Metadata YouTube SEO
+
+- **Phần hình ảnh (tối ưu tránh AI Disclosure)**:
+  - Duy trì đồng nhất phong cách **hoạt hình 2D vẽ tay/vector cách điệu rõ rệt** theo `brand.json`; không dùng ảnh/video AI tả thực, không tái tạo gương mặt người thật, không giả tư liệu báo chí/lịch sử hay sao chép logo/cúp chính thức.
+  - Gắn nhãn tinh tế (`MINH HỌA` / `TƯỞNG TƯỢNG` hoặc `ILLUSTRATION` / `IMAGINED GAG`) ở các cảnh tái hiện hoặc tình huống hài giả định.
+- **Phần âm thanh & minh bạch giọng đọc**:
+  - Dùng nhạc nền và SFX gốc hoặc có giấy phép thương mại rõ ràng (ghi `RIGHTS_LEDGER.csv`), không mô phỏng giọng ca sĩ thật.
+  - Tư vấn minh bạch cho chủ kênh: nếu bản thu VO là giọng AI tổng hợp giống người thật thì cần khai báo minh bạch mục nội dung âm thanh tổng hợp trong YouTube Studio; chỉ khi dùng giọng thật tự thu (hoặc bản giọng chính chủ) mới an toàn toàn diện không thuộc diện khai báo.
+- **Chuẩn YouTube SEO Metadata (đã kiểm chứng thực tế)**:
+  - Mô tả video luôn gọn **dưới 1.500 ký tự**, có mốc chương (chapters) khớp chính xác timeline sau khi conform.
+  - **Tuyệt đối không chèn đường link (`http`, `https`, tên miền `.com`/`.org`, hay dấu `/`)** trong phần mô tả để tránh bị YouTube chặn đường link đối với kênh chưa bật tính năng link ngoài; ghi nguồn tham khảo học thuật dạng văn bản thuần sạch.
+- **Kiểm tra trực quan bắt buộc trước bàn giao**: Phải đọc trực tiếp bằng mắt (`read_file`) cả **2 ảnh thumbnail (VI/EN)** và **lưới khung hình trích từ tệp MP4 cuối cùng** (bao gồm khung Outro V1) để xác nhận 0 lỗi cắt chữ, 0 lỗi tràn viền, 0 khung đen trước khi bàn giao cho người dùng.

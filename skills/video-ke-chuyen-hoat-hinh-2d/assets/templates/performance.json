@@ -1,0 +1,878 @@
+{
+  "schema_version": 3,
+  "status": "direction_only",
+  "faces": {
+    "neutral": {
+      "eyebrow": "level",
+      "eyelid": "open",
+      "gaze": "center",
+      "mouth": "level",
+      "head_tilt_deg": "0",
+      "torso": "upright",
+      "shoulder": "relaxed",
+      "hand": "relaxed"
+    },
+    "smile": {
+      "eyebrow": "soft",
+      "eyelid": "open",
+      "gaze": "target",
+      "mouth": "up",
+      "head_tilt_deg": "3",
+      "torso": "open",
+      "shoulder": "low",
+      "hand": "relaxed"
+    },
+    "happy": {
+      "eyebrow": "raised",
+      "eyelid": "arc",
+      "gaze": "partner",
+      "mouth": "wide",
+      "head_tilt_deg": "6",
+      "torso": "forward",
+      "shoulder": "loose",
+      "hand": "open"
+    },
+    "excited": {
+      "eyebrow": "high",
+      "eyelid": "wide",
+      "gaze": "goal",
+      "mouth": "open",
+      "head_tilt_deg": "9",
+      "torso": "lifted",
+      "shoulder": "raised",
+      "hand": "open"
+    },
+    "proud": {
+      "eyebrow": "arch",
+      "eyelid": "narrow",
+      "gaze": "audience",
+      "mouth": "asymmetric",
+      "head_tilt_deg": "-8",
+      "torso": "tall",
+      "shoulder": "back",
+      "hand": "fist"
+    },
+    "sad": {
+      "eyebrow": "inner-up",
+      "eyelid": "heavy",
+      "gaze": "down",
+      "mouth": "down",
+      "head_tilt_deg": "14",
+      "torso": "folded",
+      "shoulder": "low",
+      "hand": "relaxed"
+    },
+    "disappointed": {
+      "eyebrow": "pinched",
+      "eyelid": "half",
+      "gaze": "away",
+      "mouth": "flat",
+      "head_tilt_deg": "11",
+      "torso": "sinking",
+      "shoulder": "dropped",
+      "hand": "open"
+    },
+    "bored": {
+      "eyebrow": "flat",
+      "eyelid": "heavy",
+      "gaze": "side",
+      "mouth": "flat",
+      "head_tilt_deg": "-10",
+      "torso": "slouch",
+      "shoulder": "uneven",
+      "hand": "relaxed"
+    },
+    "tired": {
+      "eyebrow": "inner-up",
+      "eyelid": "closing",
+      "gaze": "floor",
+      "mouth": "parted",
+      "head_tilt_deg": "18",
+      "torso": "bent",
+      "shoulder": "low",
+      "hand": "relaxed"
+    },
+    "surprised": {
+      "eyebrow": "high",
+      "eyelid": "wide",
+      "gaze": "object",
+      "mouth": "round",
+      "head_tilt_deg": "-6",
+      "torso": "recoil",
+      "shoulder": "raised",
+      "hand": "open"
+    },
+    "amazed": {
+      "eyebrow": "arch",
+      "eyelid": "wide",
+      "gaze": "above",
+      "mouth": "smile",
+      "head_tilt_deg": "-12",
+      "torso": "reach",
+      "shoulder": "low",
+      "hand": "open"
+    },
+    "shocked": {
+      "eyebrow": "high",
+      "eyelid": "fixed",
+      "gaze": "source",
+      "mouth": "open",
+      "head_tilt_deg": "-9",
+      "torso": "rigid",
+      "shoulder": "high",
+      "hand": "spread"
+    },
+    "panic": {
+      "eyebrow": "inward",
+      "eyelid": "wide",
+      "gaze": "scan",
+      "mouth": "grimace",
+      "head_tilt_deg": "10",
+      "torso": "retreat",
+      "shoulder": "high",
+      "hand": "open"
+    },
+    "curious": {
+      "eyebrow": "single",
+      "eyelid": "open",
+      "gaze": "detail",
+      "mouth": "small",
+      "head_tilt_deg": "12",
+      "torso": "lean",
+      "shoulder": "uneven",
+      "hand": "point"
+    },
+    "skeptical": {
+      "eyebrow": "single",
+      "eyelid": "narrow",
+      "gaze": "side",
+      "mouth": "tight",
+      "head_tilt_deg": "-6",
+      "torso": "back",
+      "shoulder": "uneven",
+      "hand": "folded"
+    },
+    "focused": {
+      "eyebrow": "lowered",
+      "eyelid": "narrow",
+      "gaze": "target",
+      "mouth": "tight",
+      "head_tilt_deg": "4",
+      "torso": "planted",
+      "shoulder": "level",
+      "hand": "grip"
+    },
+    "confused": {
+      "eyebrow": "uneven",
+      "eyelid": "open",
+      "gaze": "scan",
+      "mouth": "skew",
+      "head_tilt_deg": "16",
+      "torso": "still",
+      "shoulder": "raised",
+      "hand": "open"
+    },
+    "helpless": {
+      "eyebrow": "inner-up",
+      "eyelid": "half",
+      "gaze": "audience",
+      "mouth": "down",
+      "head_tilt_deg": "8",
+      "torso": "sag",
+      "shoulder": "shrugged",
+      "hand": "open"
+    },
+    "awkward-smile": {
+      "eyebrow": "uneven",
+      "eyelid": "tense",
+      "gaze": "away",
+      "mouth": "asymmetric",
+      "head_tilt_deg": "7",
+      "torso": "stiff",
+      "shoulder": "high",
+      "hand": "pinch"
+    },
+    "smug": {
+      "eyebrow": "arch",
+      "eyelid": "half",
+      "gaze": "partner",
+      "mouth": "asymmetric",
+      "head_tilt_deg": "-9",
+      "torso": "tall",
+      "shoulder": "back",
+      "hand": "folded"
+    },
+    "embarrassed": {
+      "eyebrow": "inner-up",
+      "eyelid": "half",
+      "gaze": "down",
+      "mouth": "small",
+      "head_tilt_deg": "12",
+      "torso": "folded",
+      "shoulder": "high",
+      "hand": "relaxed"
+    },
+    "anxious": {
+      "eyebrow": "knit",
+      "eyelid": "alert",
+      "gaze": "side",
+      "mouth": "tight",
+      "head_tilt_deg": "5",
+      "torso": "forward",
+      "shoulder": "high",
+      "hand": "grip"
+    },
+    "afraid": {
+      "eyebrow": "inner-up",
+      "eyelid": "wide",
+      "gaze": "threat",
+      "mouth": "parted",
+      "head_tilt_deg": "-12",
+      "torso": "retreat",
+      "shoulder": "raised",
+      "hand": "fist"
+    },
+    "angry": {
+      "eyebrow": "inward",
+      "eyelid": "narrow",
+      "gaze": "threat",
+      "mouth": "down",
+      "head_tilt_deg": "6",
+      "torso": "forward",
+      "shoulder": "high",
+      "hand": "fist"
+    },
+    "determined": {
+      "eyebrow": "low",
+      "eyelid": "open",
+      "gaze": "goal",
+      "mouth": "tight",
+      "head_tilt_deg": "3",
+      "torso": "planted",
+      "shoulder": "back",
+      "hand": "grip"
+    }
+  },
+  "actions": {
+    "idle": {
+      "anchor": "gaze",
+      "phases": [
+        "rest",
+        "inhale",
+        "focus",
+        "exhale",
+        "hold"
+      ],
+      "loop": true,
+      "direction": "shot",
+      "contact_phase": "exhale",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "breath": {
+      "anchor": "gaze",
+      "phases": [
+        "rest",
+        "inhale",
+        "focus",
+        "exhale",
+        "hold"
+      ],
+      "loop": true,
+      "direction": "shot",
+      "contact_phase": "exhale",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "think": {
+      "anchor": "gaze",
+      "phases": [
+        "rest",
+        "inhale",
+        "focus",
+        "exhale",
+        "hold"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "exhale",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "sigh": {
+      "anchor": "gaze",
+      "phases": [
+        "rest",
+        "inhale",
+        "focus",
+        "exhale",
+        "hold"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "exhale",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "shrug": {
+      "anchor": "gaze",
+      "phases": [
+        "rest",
+        "inhale",
+        "focus",
+        "exhale",
+        "hold"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "exhale",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "shake": {
+      "anchor": "gaze",
+      "phases": [
+        "rest",
+        "inhale",
+        "focus",
+        "exhale",
+        "hold"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "exhale",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "scan": {
+      "anchor": "gaze",
+      "phases": [
+        "rest",
+        "inhale",
+        "focus",
+        "exhale",
+        "hold"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "exhale",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "walk": {
+      "anchor": "foot",
+      "phases": [
+        "plant",
+        "compress",
+        "push",
+        "contact",
+        "settle"
+      ],
+      "loop": true,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "run": {
+      "anchor": "foot",
+      "phases": [
+        "plant",
+        "compress",
+        "push",
+        "contact",
+        "settle"
+      ],
+      "loop": true,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "jump": {
+      "anchor": "foot",
+      "phases": [
+        "plant",
+        "compress",
+        "push",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "land": {
+      "anchor": "foot",
+      "phases": [
+        "plant",
+        "compress",
+        "push",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "slip": {
+      "anchor": "foot",
+      "phases": [
+        "plant",
+        "compress",
+        "push",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "trip": {
+      "anchor": "foot",
+      "phases": [
+        "plant",
+        "compress",
+        "push",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "fall": {
+      "anchor": "foot",
+      "phases": [
+        "plant",
+        "compress",
+        "push",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "recover": {
+      "anchor": "foot",
+      "phases": [
+        "plant",
+        "compress",
+        "push",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "sit": {
+      "anchor": "foot",
+      "phases": [
+        "plant",
+        "compress",
+        "push",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "stand": {
+      "anchor": "foot",
+      "phases": [
+        "plant",
+        "compress",
+        "push",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "bend": {
+      "anchor": "foot",
+      "phases": [
+        "plant",
+        "compress",
+        "push",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "backstep": {
+      "anchor": "foot",
+      "phases": [
+        "plant",
+        "compress",
+        "push",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "dash": {
+      "anchor": "foot",
+      "phases": [
+        "plant",
+        "compress",
+        "push",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "reach": {
+      "anchor": "hand",
+      "phases": [
+        "look",
+        "prepare",
+        "extend",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "grab": {
+      "anchor": "hand",
+      "phases": [
+        "look",
+        "prepare",
+        "extend",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "release": {
+      "anchor": "hand",
+      "phases": [
+        "look",
+        "prepare",
+        "extend",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "hold-one": {
+      "anchor": "hand",
+      "phases": [
+        "look",
+        "prepare",
+        "extend",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "hold-two": {
+      "anchor": "hand",
+      "phases": [
+        "look",
+        "prepare",
+        "extend",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "push": {
+      "anchor": "hand",
+      "phases": [
+        "look",
+        "prepare",
+        "extend",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "pull": {
+      "anchor": "hand",
+      "phases": [
+        "look",
+        "prepare",
+        "extend",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "press": {
+      "anchor": "hand",
+      "phases": [
+        "look",
+        "prepare",
+        "extend",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "lever": {
+      "anchor": "hand",
+      "phases": [
+        "look",
+        "prepare",
+        "extend",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "open": {
+      "anchor": "hand",
+      "phases": [
+        "look",
+        "prepare",
+        "extend",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "close": {
+      "anchor": "hand",
+      "phases": [
+        "look",
+        "prepare",
+        "extend",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "point": {
+      "anchor": "hand",
+      "phases": [
+        "look",
+        "prepare",
+        "extend",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "fold-arms": {
+      "anchor": "hand",
+      "phases": [
+        "look",
+        "prepare",
+        "extend",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "scratch-head": {
+      "anchor": "hand",
+      "phases": [
+        "look",
+        "prepare",
+        "extend",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "interact": {
+      "anchor": "hand",
+      "phases": [
+        "look",
+        "prepare",
+        "extend",
+        "contact",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "contact",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "turn-head": {
+      "anchor": "pivot",
+      "phases": [
+        "look",
+        "windup",
+        "turn",
+        "overshoot",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "overshoot",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "turn-body": {
+      "anchor": "pivot",
+      "phases": [
+        "look",
+        "windup",
+        "turn",
+        "overshoot",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "overshoot",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    },
+    "recoil": {
+      "anchor": "pivot",
+      "phases": [
+        "look",
+        "windup",
+        "turn",
+        "overshoot",
+        "settle"
+      ],
+      "loop": false,
+      "direction": "shot",
+      "contact_phase": "overshoot",
+      "speed": 1,
+      "rig": "hair-v2",
+      "status": "planned"
+    }
+  },
+  "hands": [
+    "relaxed",
+    "open",
+    "point",
+    "grip",
+    "pinch",
+    "fist",
+    "push",
+    "handset",
+    "phone",
+    "cup"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "asset_id",
+      "kind",
+      "version",
+      "relative_path",
+      "origin",
+      "source_or_author",
+      "license_status",
+      "layer_role",
+      "sha256",
+      "license_evidence",
+      "approved_reference",
+      "dependencies",
+      "usage_shot_ids",
+      "lifecycle_status"
+    ],
+    "properties": {
+      "asset_id": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "kind": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "version": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "relative_path": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "origin": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "source_or_author": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "license_status": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "layer_role": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "sha256": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "license_evidence": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "approved_reference": {
+        "type": "boolean"
+      },
+      "dependencies": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "usage_shot_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "lifecycle_status": {
+        "enum": [
+          "planned",
+          "generated",
+          "imported",
+          "review_required",
+          "approved",
+          "rejected",
+          "missing"
+        ]
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,325 @@
+'use strict';
+// Non-destructive in-memory Hair-v2 costume, Z-order accessory & clamped-arm extension for MOCADOX V3.2.
+// - Preserves approved 01_NHAN_VAT/hair-v2/draw.cjs on disk untouched (SHA-256 intact).
+// - Uses ONLY the 5 approved Hair-v2 cast members (moc, lina, theo, june, sam) roleplaying every era.
+// - Outfits: 'default' | 'scientist' | 'engineer' | 'date' | 'bride' | 'robe' | 'groom' | 'wedding_guest' | 'victorian' | 'doctor'
+// - Expressions: 'smile' | 'joy' | 'wow' | 'frown' | 'sad' | 'flat' | 'talk'
+// - Accessories & controls: glasses, eyetrack, headphones, gradCap, topHat, veil, hold, hideLeft, hideRight, brow
+const fs = require('fs');
+const path = require('path');
+const Module = require('module');
+
+const CAST_SKIN = {
+  moc: '#f4c5a3',
+  lina: '#f5ccb0',
+  theo: '#9e6243',
+  june: '#f7d1b6',
+  sam: '#c98a63',
+};
+
+function getSleeveColor(id, outfit = 'default') {
+  if (outfit === 'scientist' || outfit === 'doctor') return '#FBFDFC';
+  if (outfit === 'engineer') return '#34495C';
+  if (outfit === 'date') return id === 'lina' ? '#8C434E' : '#2F5E62';
+  if (outfit === 'bride') return '#FFFDF8';
+  if (outfit === 'robe') return '#F6DCE0';
+  if (outfit === 'groom') return '#25394D';
+  if (outfit === 'wedding_guest') return (id === 'june' || id === 'lina') ? '#D99379' : '#4A8396';
+  if (outfit === 'victorian') return id === 'theo' ? '#5A313B' : id === 'june' ? '#3B4D50' : '#3E363B';
+  return id === 'moc' ? '#79b3a3' : id === 'lina' ? '#e07a5f' : id === 'theo' ? '#5b8fa8' : id === 'june' ? '#d4a359' : '#6c8b74';
+}
+
+function loadHairV2WithCostumes(hairDrawPath) {
+  const hairFile = hairDrawPath || path.resolve(__dirname, '../../../bundle/01_NHAN_VAT/hair-v2/draw.cjs');
+  let src = fs.readFileSync(hairFile, 'utf8');
+
+  src = src.replace(
+    "function character(ctx,id,deg,{left=0,right=0,blink=0,expression='smile'}={}){",
+    "function character(ctx,id,deg,{left=0,right=0,blink=0,expression='smile',hold=false,hideLeft=false,hideRight=false,brow=0,outfit='default',glasses=false,eyetrack=false,headphones=false,gradCap=false,topHat=false,veil=false}={}){"
+  );
+
+  // 1. Integrated sleeves inside arm(j) + per-side suppression (hideLeft / hideRight)
+  const oldArm = `function arm(j){
+let x=j*44*v-4*s,ang=j<0?right:left
+group(x,79,1,-j*ang,()=>{
+box(-10,1,20,47,skin,10,3);e(0,44,11,12,skin,3);box(-8,30,16,11,skin,1,0);p('M-4 43 Q0 39 5 43',null,1.6)
+p('M-13 20L-13 0Q-11 -14 1 -14Q13 -14 14 1L14 20Z',top,3);line(-11,15,12,15,1.8,'#ffffff60')
+})}`;
+
+  const newArm = `function arm(j){
+if(hold||(j<0&&hideRight)||(j>0&&hideLeft))return;
+let x=j*44*v-4*s,ang=j<0?right:left
+group(x,79,1,-j*ang,()=>{
+box(-10,1,20,47,skin,10,3);e(0,44,11,12,skin,3);box(-8,30,16,11,skin,1,0);p('M-4 43 Q0 39 5 43',null,1.6)
+if(outfit==='scientist'||outfit==='doctor'){
+ p('M-13 36L-13 0Q-11 -14 1 -14Q13 -14 14 1L14 36Z','#FBFDFC',3);line(-11,31,12,31,2,'#C7D6D8')
+}else if(outfit==='engineer'){
+ p('M-13 34L-13 0Q-11 -14 1 -14Q13 -14 14 1L14 34Z','#34495C',3);line(-11,29,12,29,2.2,'#82BEC8')
+}else if(outfit==='date'){
+ let dc=k===0?'#8C434E':'#2F5E62'
+ p('M-13 33L-13 0Q-11 -14 1 -14Q13 -14 14 1L14 33Z',dc,3);line(-11,28,12,28,2,'#FFF3D888')
+}else if(outfit==='bride'){
+ p('M-16 23 Q-20 0 -10 -15 Q0 -19 10 -15 Q20 0 16 23 Z','#FFFDF8',3);line(-13,18,13,18,2,'#DFD1B8')
+}else if(outfit==='robe'){
+ p('M-14 34L-14 0Q-11 -14 1 -14Q13 -14 14 1L14 34Z','#F6DCE0',3);line(-11,29,12,29,2.2,'#FFFDF8')
+}else if(outfit==='groom'){
+ p('M-13 35L-13 0Q-11 -14 1 -14Q13 -14 14 1L14 35Z','#25394D',3);line(-11,30,12,30,2.2,'#FFFDF8')
+}else if(outfit==='wedding_guest'){
+ let gc=(k===0||k===2)?'#D99379':'#4A8396'
+ p('M-13 34L-13 0Q-11 -14 1 -14Q13 -14 14 1L14 34Z',gc,3);line(-11,29,12,29,2,'#FFF5E199')
+}else if(outfit==='victorian'){
+ let vc=k===1?'#5A313B':k===2?'#3B4D50':'#3E363B'
+ p('M-13 35L-13 0Q-11 -14 1 -14Q13 -14 14 1L14 35Z',vc,3);box(-13,27,26,9,'#EFE3C8',2,2.2)
+}else{
+ p('M-13 20L-13 0Q-11 -14 1 -14Q13 -14 14 1L14 20Z',top,3);line(-11,15,12,15,1.8,'#ffffff60')
+}
+})}`;
+  if (!src.includes(oldArm)) throw new Error('hair_v2_costumes: arm anchor mismatch');
+  src = src.replace(oldArm, newArm);
+
+  // 1b. Bridal veil placed strictly BEHIND back-hair, shoulders & torso
+  const veilAnchor = "if(k===0&&v>-.6){c.save();c.globalAlpha=smooth((v+.6)/.47);longHair();c.restore()}";
+  if (!src.includes(veilAnchor)) throw new Error('hair_v2_costumes: veil anchor mismatch');
+  src = src.replace(
+    veilAnchor,
+    `if(veil){p('M-72 -68 Q-114 22 -98 150 Q0 166 98 150 Q114 22 72 -68 Q0 -96 -72 -68 Z','#FFFDF8E4',2.8);p('M-56 -58 Q-86 20 -78 136 Q0 150 78 136 Q86 20 56 -58 Z','#F3EBDC88',0)}\n` + veilAnchor
+  );
+
+  // 1c. True flat deadpan mouth + talk mouth + smile/frown/joy/wow
+  src = src.replace(
+    "if(expression==='wow')e(0,0,5,7,B);else if(expression==='joy')p('M-12 -4H12Q0 20 -12 -4Z',B);else p(expression==='frown'?'M-10 3Q0 -6 10 3':'M-10 -2Q0 9 10 -2',null,3)",
+    "if(expression==='wow')e(0,0,5,7,B);else if(expression==='flat')line(-10,1,10,1,3,K);else if(expression==='talk')e(0,1,7,4.5,B);else if(expression==='joy')p('M-12 -4H12Q0 20 -12 -4Z',B);else p(expression==='frown'||expression==='sad'?'M-10 3Q0 -6 10 3':'M-10 -2Q0 9 10 -2',null,3)"
+  );
+
+  // 2. Integrated full torso outfits in exact Z-order
+  const oldTorso = `scale(0,0,sx,1,()=>{
+p('M-38 119 Q-43 65 -20 58H20Q42 62 38 119Q0 130 -38 119Z',top,3.3)
+p('M-36 109Q0 120 36 109L36 118Q0 127 -36 118Z','#40274225',0)
+scale(28*s,61,Math.max(.001,v),1,()=>{p('M-27 1L-14 22L0 11L13 22L26 1Z',W,2.7);e(0,25,2,2,W,0)})
+})`;
+
+  const newTorso = `scale(0,0,sx,1,()=>{
+if(outfit==='scientist'){
+ p('M-40 133 Q-44 65 -21 58H21Q44 65 40 133 L6 133 L4 117 L-4 117 L-6 133 Z','#FBFDFC',3.3)
+ p('M-38 122 Q0 128 38 122 L38 131 Q0 136 -38 131 Z','#40556224',0)
+ scale(26*s,60,Math.max(.001,v),1,()=>{
+  p('M-16 0 L0 30 L16 0 Z','#1F5F5B',2.2)
+  p('M-4 6 L0 29 L4 6 L0 2 Z','#CF6442',1.8)
+  p('M-23 0 L-16 0 L-2 28 L-15 30 L-26 10 Z','#F2F7F6',2.3)
+  p('M23 0 L16 0 L2 28 L15 30 L26 10 Z','#F2F7F6',2.3)
+  line(0,29,0,58,2.2,'#9FB3B6')
+  e(0,39,2.4,2.4,'#4A5D66',0);e(0,51,2.4,2.4,'#4A5D66',0)
+  box(11,31,16,17,'#EEF5F4',3,2)
+  line(17,24,17,33,2.5,'#195D54');line(22,26,22,33,2.2,'#CF6442')
+ })
+}else if(outfit==='doctor'){
+ p('M-40 133 Q-44 65 -21 58H21Q44 65 40 133 L6 133 L4 117 L-4 117 L-6 133 Z','#FBFDFC',3.3)
+ p('M-38 122 Q0 128 38 122 L38 131 Q0 136 -38 131 Z','#40556224',0)
+ scale(26*s,60,Math.max(.001,v),1,()=>{
+  p('M-16 0 L0 30 L16 0 Z','#195D54',2.2)
+  p('M-22 0 L-15 0 L-2 28 L-14 30 L-25 10 Z','#F2F7F6',2.2)
+  p('M22 0 L15 0 L2 28 L14 30 L25 10 Z','#F2F7F6',2.2)
+  p('M-18 2 Q-20 34 0 38 Q20 34 18 2',null,3.4,'#34495C')
+  e(0,42,5,5,'#82BEC8',2)
+ })
+}else if(outfit==='engineer'){
+ p('M-39 122 Q-43 65 -20 58H20Q43 65 39 122 Q0 132 -39 122 Z','#34495C',3.3)
+ p('M-37 112 Q0 122 37 112 L37 121 Q0 129 -37 121 Z','#18232E44',0)
+ scale(26*s,60,Math.max(.001,v),1,()=>{
+  p('M-14 0 L0 24 L14 0 Z','#FFF3D8',2.2)
+  line(0,24,0,58,2.2,'#1D2B36')
+  line(-10,4,0,29,2,'#CF6442');line(10,4,0,29,2,'#CF6442')
+  box(-11,28,22,17,'#FFCD51',3,2)
+  line(-6,35,6,35,2,'#291C22')
+ })
+}else if(outfit==='date'){
+ let dc=k===0?'#8C434E':'#2F5E62'
+ p('M-39 122 Q-43 65 -20 58H20Q43 65 39 122 Q0 132 -39 122 Z',dc,3.3)
+ p('M-37 112 Q0 122 37 112 L37 121 Q0 129 -37 121 Z','#26182230',0)
+ scale(26*s,60,Math.max(.001,v),1,()=>{
+  p('M-15 0 L0 28 L15 0 Z','#FFF3D8',2.2)
+  p('M-22 1 L-14 0 L-2 27 L-14 29 Z',dc,2.2)
+  p('M22 1 L14 0 L2 27 L14 29 Z',dc,2.2)
+ })
+}else if(outfit==='bride'){
+ p('M-52 146 Q-44 82 -21 58 H21 Q44 82 52 146 Q0 158 -52 146 Z','#FFFDF8',3.3)
+ p('M-48 132 Q0 144 48 132 L50 144 Q0 154 -50 144 Z','#D6C8AE38',0)
+ scale(26*s,60,Math.max(.001,v),1,()=>{
+  p('M-20 4 Q0 24 20 4',null,2.4,'#D6C29C')
+  for(let px of [-10,0,10])e(px,12,2.6,2.6,'#FFF6DC',1.2)
+  line(-34,46,34,46,2.8,'#E2D2B7')
+  line(-16,48,-24,84,2,'#E5D9C3');line(16,48,24,84,2,'#E5D9C3')
+ })
+}else if(outfit==='robe'){
+ p('M-42 134 Q-44 66 -21 58 H21 Q44 66 42 134 Q0 142 -42 134 Z','#F6DCE0',3.3)
+ scale(26*s,60,Math.max(.001,v),1,()=>{
+  p('M-18 0 L0 32 L18 0 Z','#FFFDF8',2.4)
+  line(-26,42,26,42,4.5,'#DF9FA9');p('M-2 42 L-12 62 M2 42 L10 64',null,3,'#DF9FA9')
+ })
+}else if(outfit==='groom'){
+ p('M-40 124 Q-44 65 -21 58H21Q44 65 40 124 Q0 134 -40 124 Z','#25394D',3.3)
+ p('M-38 114 Q0 124 38 114 L38 123 Q0 131 -38 123 Z','#131F2B40',0)
+ scale(26*s,60,Math.max(.001,v),1,()=>{
+  p('M-15 0 L0 32 L15 0 Z','#FFFDF8',2.2)
+  p('M-23 0 L-15 0 L-2 29 L-14 31 L-25 10 Z','#1C2D3D',2.2)
+  p('M23 0 L15 0 L2 29 L14 31 L25 10 Z','#1C2D3D',2.2)
+  p('M-11 7 L0 12 L11 7 L11 17 L0 12 L-11 17 Z','#CF6442',1.8)
+  e(17,28,4.6,4.6,'#FFF6DC',1.6);line(17,33,17,38,2.2,'#83B6A5')
+ })
+}else if(outfit==='wedding_guest'){
+ let gc=(k===0||k===2)?'#D99379':'#4A8396'
+ p('M-39 124 Q-43 65 -20 58H20Q43 65 39 124 Q0 134 -39 124 Z',gc,3.3)
+ p('M-37 114 Q0 124 37 114 L37 123 Q0 131 -37 123 Z','#2A1E2428',0)
+ scale(26*s,60,Math.max(.001,v),1,()=>{
+  p('M-15 0 L0 26 L15 0 Z','#FFF6E6',2.2)
+  p('M-22 1 L-14 0 L-2 25 L-13 27 Z',gc,2.2)
+  p('M22 1 L14 0 L2 25 L13 27 Z',gc,2.2)
+  line(0,26,0,58,2,'#291C2244')
+ })
+}else if(outfit==='victorian'){
+ let vc=k===1?'#5A313B':k===2?'#3B4D50':'#3E363B'
+ p('M-41 134 Q-45 65 -21 58H21Q45 65 41 134 Q0 142 -41 134 Z',vc,3.3)
+ p('M-39 124 Q0 132 39 124 L39 133 Q0 139 -39 133 Z','#1F151835',0)
+ scale(26*s,60,Math.max(.001,v),1,()=>{
+  p('M-15 0 L-13 58 L13 58 L15 0 Z','#C9AC7C',2.2)
+  p('M-11 0 L0 22 L11 0 Z','#FAF2DF',2.2)
+  p('M-6 12 Q0 27 6 12 Q0 17 -6 12 Z','#FAF2DF',1.8)
+  p('M-12 42 Q0 52 12 42',null,2.2,'#E2B44B')
+  e(-18,24,2.6,2.6,'#FFCD51',1.4);e(-18,40,2.6,2.6,'#FFCD51',1.4)
+  e(18,24,2.6,2.6,'#FFCD51',1.4);e(18,40,2.6,2.6,'#FFCD51',1.4)
+ })
+}else{
+ p('M-38 119 Q-43 65 -20 58H20Q42 62 38 119Q0 130 -38 119Z',top,3.3)
+ p('M-36 109Q0 120 36 109L36 118Q0 127 -36 118Z','#40274225',0)
+ scale(28*s,61,Math.max(.001,v),1,()=>{p('M-27 1L-14 22L0 11L13 22L26 1Z',W,2.7);e(0,25,2,2,W,0)})
+}
+})`;
+  if (!src.includes(oldTorso)) throw new Error('hair_v2_costumes: torso anchor mismatch');
+  src = src.replace(oldTorso, newTorso);
+
+  // 3. Brow lift
+  src = src.replace(
+    "group(0,expression==='wow'?-23:-19",
+    "group(0,(expression==='wow'?-23:-19)-(j>0?brow:0)"
+  );
+
+  // 4. Ears + Headphones + Grad Cap + Bridal Floral Wreath + Fitted Victorian Top Hat
+  const earsAnchor = "for(let j of [-1,1]){\nlet z=a+j*1.39,vis=smooth((cos(z)+.26)/.61)\nscale(73*sin(z),16,vis,vis,()=>{e(0,0,13,16,skin,3);p('M-5 2Q0 -8 6 1',null,2)})\n}";
+  const newEars = `if(headphones){
+ p('M-80 12 C-90 -106 90 -106 80 12',null,9,'#35495C')
+ p('M-78 8 C-86 -100 86 -100 78 8',null,3,'#6F8A9C')
+}
+if(gradCap){
+ p('M-76 -84 L0 -114 L76 -84 L0 -58 Z','#291C22',3)
+ p('M-38 -72 L-36 -54 Q0 -44 36 -54 L38 -72 Z','#35495C',2.8)
+ p('M4 -86 Q44 -80 62 -46',null,3,'#FFCD51')
+ e(63,-42,6,8,'#FFCD51',2)
+}
+for(let j of [-1,1]){
+let z=a+j*1.39,vis=smooth((cos(z)+.26)/.61)
+scale(73*sin(z),16,vis,vis,()=>{e(0,0,13,16,skin,3);p('M-5 2Q0 -8 6 1',null,2)})
+if(headphones&&vis>.05){
+ scale(79*sin(z),16,vis,vis,()=>{
+  box(-12,-24,24,48,'#CF6442',10,3)
+  box(-6,-18,12,36,'#FFCD51',5,2)
+ })
+}
+}
+if(veil){
+ p('M-56 -64 Q0 -78 56 -64',null,4.5,'#83B6A5')
+ for(let fx of [-38,-14,14,38])e(fx,-69,7,7,'#FFFDF8',2.2)
+ e(0,-72,8,8,'#FFCD51',2.2)
+}
+if(topHat){
+ p('M-84 -66 Q0 -52 84 -66 Q72 -78 0 -75 Q-72 -78 -84 -66 Z','#2D272B',3)
+ p('M-52 -70 L-56 -134 Q0 -142 56 -134 L52 -70 Q0 -62 -52 -70 Z','#3B3439',3)
+ p('M-53 -82 Q0 -73 53 -82 L52 -70 Q0 -62 -52 -70 Z','#6B3A42',2.2)
+}`;
+  if (!src.includes(earsAnchor)) throw new Error('hair_v2_costumes: ears anchor mismatch');
+  src = src.replace(earsAnchor, newEars);
+
+  // 5. 3D Eye-projected spectacles (glasses / eyetrack) strictly at Hair-v2 eyes
+  const glassesAnchor = "if(k===2&&show>.01){let xx=80*sin(z);if(j*s<0&&side>.2)line(xx+j*21*w,11,73*sin(a+j*1.39),9,2.6);e(xx,12,23*w,21*show,null,2.8)}\n}\nif(k===2&&v>.42)line(80*sin(a-.432)+21*sqrt(Math.max(0,cos(a-.432))),12,80*sin(a+.432)-21*sqrt(Math.max(0,cos(a+.432))),12,2.6)";
+  const newGlasses = `if(eyetrack&&show>.01){
+ let xx=80*sin(z),rw=26*w,rh=20*show
+ if(j*s<=0&&side>.15)line(xx+j*rw,10,73*sin(a+j*1.39),11,3.2,'#291C22')
+ box(xx-rw,12-rh,rw*2,rh*2,'rgba(130,190,200,0.34)',8,3.2)
+ e(xx+j*(rw-5),12-rh+6,3.2*w,3.2*show,'#CF6442',0)
+}else if(glasses&&show>.01){
+ let xx=80*sin(z),rw=24*w,rh=20*show
+ if(j*s<=0&&side>.15)line(xx+j*rw,11,73*sin(a+j*1.39),11,2.8,'#291C22')
+ e(xx,12,rw,rh,'rgba(255,255,255,0.22)',3.0)
+}else if(k===2&&show>.01){let xx=80*sin(z);if(j*s<0&&side>.2)line(xx+j*21*w,11,73*sin(a+j*1.39),9,2.6);e(xx,12,23*w,21*show,null,2.8)}
+}
+if(eyetrack&&v>.35){
+ let xl=80*sin(a-.432)+25*sqrt(Math.max(0,cos(a-.432))),xr=80*sin(a+.432)-25*sqrt(Math.max(0,cos(a+.432)))
+ line(xl,10,xr,10,3.4,'#291C22')
+}else if(glasses&&v>.35){
+ let xl=80*sin(a-.432)+23*sqrt(Math.max(0,cos(a-.432))),xr=80*sin(a+.432)-23*sqrt(Math.max(0,cos(a+.432)))
+ line(xl,11,xr,11,2.8,'#291C22')
+}else if(k===2&&v>.42)line(80*sin(a-.432)+21*sqrt(Math.max(0,cos(a-.432))),12,80*sin(a+.432)-21*sqrt(Math.max(0,cos(a+.432))),12,2.6)`;
+  if (!src.includes(glassesAnchor)) throw new Error('hair_v2_costumes: glasses anchor mismatch');
+  src = src.replace(glassesAnchor, newGlasses);
+
+  const m = new Module(hairFile, module);
+  m.filename = hairFile;
+  m._compile(src, hairFile);
+  return m.exports.character;
+}
+
+// Clamped articulated interactive arm (prevents rubber-hose arm stretching beyond authentic Hair-v2 proportion!)
+// Always pair with hideLeft:true (side=+1) or hideRight:true (side=-1) on the character call.
+function drawClampedActionArm(ctx, charX, charY, sc, side, targetX, targetY, sleeveColor, skinColor, opts = {}) {
+  const sx = charX + side * 42 * sc;
+  const sy = charY + 79 * sc;
+  const rawDx = targetX - sx;
+  const rawDy = targetY - sy;
+  const rawDist = Math.hypot(rawDx, rawDy) || 1;
+  const maxLen = (opts.maxLenFactor || 76) * sc;
+  const clampDist = Math.min(rawDist, maxLen);
+  const hx = sx + (rawDx / rawDist) * clampDist;
+  const hy = sy + (rawDy / rawDist) * clampDist;
+  const bend = (opts.bend || 0.20) * clampDist * (opts.elbowDown ? 1 : -1);
+  const mx = (sx + hx) * 0.5 - ((hy - sy) / (clampDist || 1)) * bend * 0.45;
+  const my = (sy + hy) * 0.5 + Math.abs(bend) * 0.35;
+  const armW = 20 * sc;
+
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#291C22';
+  ctx.lineWidth = armW + 6 * sc;
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(mx, my, hx, hy); ctx.stroke();
+  ctx.strokeStyle = skinColor;
+  ctx.lineWidth = armW;
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(mx, my, hx, hy); ctx.stroke();
+
+  const slT = opts.longSleeve ? 0.68 : 0.44;
+  const slx = (1 - slT) * (1 - slT) * sx + 2 * (1 - slT) * slT * mx + slT * slT * hx;
+  const sly = (1 - slT) * (1 - slT) * sy + 2 * (1 - slT) * slT * my + slT * slT * hy;
+  ctx.strokeStyle = '#291C22';
+  ctx.lineWidth = armW + 9 * sc;
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(slx, sly); ctx.stroke();
+  ctx.strokeStyle = sleeveColor;
+  ctx.lineWidth = armW + 3 * sc;
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(slx, sly); ctx.stroke();
+
+  ctx.fillStyle = skinColor;
+  ctx.strokeStyle = '#291C22';
+  ctx.lineWidth = 3 * sc;
+  ctx.beginPath(); ctx.arc(hx, hy, 12 * sc, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+  if (opts.point) {
+    const ang = Math.atan2(hy - my, hx - mx);
+    ctx.save();
+    ctx.translate(hx, hy);
+    ctx.rotate(ang);
+    ctx.fillStyle = skinColor;
+    ctx.beginPath(); ctx.ellipse(10 * sc, -2 * sc, 7 * sc, 3.8 * sc, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+  return { x: hx, y: hy };
+}
+
+module.exports = { loadHairV2WithCostumes, CAST_SKIN, getSleeveColor, drawClampedActionArm };

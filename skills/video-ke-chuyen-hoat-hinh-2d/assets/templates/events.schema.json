@@ -1,0 +1,59 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "event_id",
+      "shot_id",
+      "event_type",
+      "visual_marker",
+      "target",
+      "state_before",
+      "state_after",
+      "absolute_frame",
+      "required_sfx"
+    ],
+    "properties": {
+      "event_id": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "shot_id": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "event_type": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "visual_marker": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "target": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "state_before": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "state_after": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "absolute_frame": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "required_sfx": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

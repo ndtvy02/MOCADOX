@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "from_episode": 3,
+  "name": "MOCADOX",
+  "handle": "@mocadox",
+  "tagline": "The World Is Weirder Than You Think.",
+  "language": "en",
+  "category": "Animated Edutainment",
+  "style": "Original 2D Animated Storytelling",
+  "colors": {
+    "ink": "#291C22",
+    "teal": "#195D54",
+    "yellow": "#FFCD51",
+    "cream": "#FFF3D8",
+    "sky": "#82BEC8",
+    "mint": "#83B6A5",
+    "orange": "#CF6442"
+  },
+  "palette_status": "reference",
+  "characters": "01_NHAN_VAT/hair-v2",
+  "assets": {
+    "logo": {
+      "path": "Branding/current/logo.png",
+      "status": "pending",
+      "sha256": null
+    },
+    "intro": {
+      "path": null,
+      "status": "disabled",
+      "sha256": null,
+      "frames": 0,
+      "fps": 30
+    },
+    "outro": {
+      "path": "Branding/current/outro.mp4",
+      "status": "approved",
+      "sha256": "e99da99a1db3e6c7b6517fe2e36c6e7669ab422461a0b94b23c7fc809a017094",
+      "placement": "within_timeline",
+      "version": 1,
+      "frames": 150,
+      "fps": 30,
+      "audio": true,
+      "automatic": true
+    },
+    "watermark": {
+      "path": "Branding/current/watermark.png",
+      "status": "pending",
+      "sha256": null,
+      "position": "top-right",
+      "opacity": 0.65,
+      "exclude_intro": true
+    }
+  },
+  "metadata": {
+    "title": "{topic} | {name}",
+    "description": "{summary}\n\n{tagline}\n{handle}",
+    "tags": [
+      "{name}",
+      "{category}",
+      "2D Animation"
+    ],
+    "privacy": "private"
+  },
+  "legacy": {
+    "name": "MOC Wonders",
+    "tagline": "Big questions. Little cartoons.",
+    "intro": "Moc-Wonders-Intro-v1.mp4",
+    "sha256": "0765bf82da099542017aacdbbc796b8f579bc4cef4a2f9ab76f284082037a198"
+  }
+}

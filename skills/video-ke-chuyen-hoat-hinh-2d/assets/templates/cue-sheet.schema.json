@@ -1,0 +1,54 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "cue_id",
+      "event_id",
+      "stem",
+      "asset_id",
+      "sync_requirement",
+      "source_onset_samples",
+      "intended_offset_samples",
+      "placement_sample",
+      "gain_db"
+    ],
+    "properties": {
+      "cue_id": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "event_id": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "stem": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "asset_id": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "sync_requirement": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "source_onset_samples": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "intended_offset_samples": {
+        "type": "integer"
+      },
+      "placement_sample": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "gain_db": {
+        "type": "number"
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

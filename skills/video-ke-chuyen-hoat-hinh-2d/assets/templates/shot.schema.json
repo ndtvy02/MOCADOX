@@ -1,0 +1,250 @@
+{
+  "type": "object",
+  "required": [
+    "shot_id",
+    "chapter_id",
+    "scene_id",
+    "beat_id",
+    "start_frame",
+    "end_frame",
+    "visual_type",
+    "asset_ids",
+    "event_ids",
+    "narration_word_ids",
+    "story",
+    "camera",
+    "cast",
+    "state_in",
+    "state_out",
+    "text_overlays",
+    "transition_out"
+  ],
+  "properties": {
+    "shot_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "chapter_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "scene_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "beat_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "start_frame": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "end_frame": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "visual_type": {
+      "enum": [
+        "ENV",
+        "EXPLAIN",
+        "BRAND"
+      ]
+    },
+    "asset_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "event_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "narration_word_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      }
+    },
+    "story": {
+      "type": "object",
+      "required": [
+        "objective",
+        "obstacle",
+        "action",
+        "reaction",
+        "change",
+        "focal_subject"
+      ],
+      "properties": {
+        "objective": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "obstacle": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "action": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "reaction": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "change": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "focal_subject": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "camera": {
+      "type": "object",
+      "required": [
+        "size",
+        "angle",
+        "primary_camera_tag",
+        "easing",
+        "cut_reason"
+      ],
+      "properties": {
+        "size": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "angle": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "primary_camera_tag": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "easing": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "cut_reason": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "cast": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "character_id",
+          "rig_ref",
+          "emotion_from",
+          "emotion_to",
+          "gaze_target",
+          "phases"
+        ],
+        "properties": {
+          "character_id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "rig_ref": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "emotion_from": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "emotion_to": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "gaze_target": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "phases": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "frame"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "frame": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "state_in": {
+      "type": "object"
+    },
+    "state_out": {
+      "type": "object"
+    },
+    "text_overlays": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text",
+          "start_frame",
+          "end_frame"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "start_frame": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end_frame": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "transition_out": {
+      "type": "object",
+      "required": [
+        "kind",
+        "duration_frames"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "duration_frames": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

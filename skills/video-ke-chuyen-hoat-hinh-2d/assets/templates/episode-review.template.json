@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "episode_id": "UNSET",
+  "passes": {
+    "silent": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "audio": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "frame": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "mobile": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    },
+    "normal": {
+      "status": "NOT_RUN",
+      "evidence": ""
+    }
+  },
+  "scores": {
+    "idea": null,
+    "script": null,
+    "identity": null,
+    "character": null,
+    "acting": null,
+    "props": null,
+    "environments": null,
+    "animation": null,
+    "camera": null,
+    "edit": null,
+    "transition": null,
+    "sound": null,
+    "music": null,
+    "emotion": null,
+    "retention": null
+  },
+  "issues": [],
+  "approvals": {},
+  "release_status": "REVIEW_REQUIRED"
+}

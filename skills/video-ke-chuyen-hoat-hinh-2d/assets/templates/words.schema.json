@@ -1,0 +1,51 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "word_id",
+      "token_original",
+      "start_sample",
+      "end_sample",
+      "confidence",
+      "source",
+      "verified",
+      "timeline_offset"
+    ],
+    "properties": {
+      "word_id": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "token_original": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "start_sample": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "end_sample": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "confidence": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "source": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "verified": {
+        "type": "boolean"
+      },
+      "timeline_offset": {
+        "type": "integer",
+        "minimum": 0
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,5 @@
+# Nhận diện V3
+Dùng profile moc-english-5m cho series, kể tiếng Anh quốc tế, 300 giây là mục tiêu. Khóa thời lượng theo VO và timeline được duyệt. Mở thẳng vào nội dung. Không chèn intro hoặc dịch phụ đề.
+Profile vi-long và shorts cho dự án riêng, không tự thêm intro ngang. Tôn trọng ngôn ngữ, thời lượng, khổ hình và yêu cầu riêng. Với phim dài chia 4–8 chương, với Shorts kiểm tra lại bố cục dọc. Dùng nhân vật gốc được phép.
+Nguồn duy nhất của năm vai là 01_NHAN_VAT/hair-v2. Kiểm manifest trước khi dùng. Mộc dẫn chuyện, không diễn sự kiện. Phục trang vai phụ theo niên đại và tài liệu có nguồn, giữ đầu, tóc, tỷ lệ và nhận diện. Không sao chép tranh, logo, nhạc, phim hay nhân vật bên thứ ba. Dành nền kem cho giải thích và nhận diện. Dùng colors trong brand.json cho nhận diện. Giữ màu gốc của nhân vật. Khóa màu theo chương. So silhouette, tay, chân, góc sau và tóc nghiêng với sheet.
+Từ EP003 mở trực tiếp ở frame 0, không cộng 5 giây. Outro chỉ được dùng sau khi duyệt. Bản thử nằm ở 00_DUYET.

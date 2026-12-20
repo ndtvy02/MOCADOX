@@ -1,0 +1,12 @@
+{
+  "name": "mocadox",
+  "displayName": "MOCADOX V3.2",
+  "version": "3.2.0",
+  "description": "Quy trình sản xuất hoạt hình 2D kể chuyện MOCADOX V3.2: 5 nhân vật Hair-v2 hoá thân mọi thời kỳ (không tạo nhân vật mới), đạo cụ & bối cảnh đồng bộ cel-shaded chi tiết, tương tác thật có khóa tỷ lệ tay, trang phục/phụ kiện 3D tích hợp đúng Z-order, cổng duyệt thẩm mỹ bắt buộc, đồng bộ VO/SFX, phụ đề, SEO không link <1.500 ký tự và xuất master kèm Outro V1.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Khởi tạo tập MOCADOX mới từ kịch bản và bản thu VO trong 02_DAU_VAO",
+    "Dựng bảng thiết kế trang phục, minh hoạ kịch bản và clip pilot để duyệt mỹ thuật trước",
+    "Chạy preflight, kiểm tra chất lượng thẩm mỹ/vật lý/QA và xuất bản master kèm Outro V1"
+  ]
+}

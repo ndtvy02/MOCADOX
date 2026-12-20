@@ -1,0 +1,39 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "cue_id",
+      "word_ids",
+      "text",
+      "start_frame",
+      "end_frame"
+    ],
+    "properties": {
+      "cue_id": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "word_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "text": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "start_frame": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "end_frame": {
+        "type": "integer",
+        "minimum": 1
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

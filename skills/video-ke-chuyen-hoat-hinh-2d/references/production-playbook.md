@@ -1,0 +1,35 @@
+## 3. Quy trình sản xuất: từng đầu ra phải được kiểm tra trước bước sau
+
+| Stage | Việc làm | Artifact | Gate |
+|---|---|---|---|
+| 00 Preflight | đọc project + toolchain + availability + asset rights | preflight.json | file required exists, tool usable, blockers explicit |
+| 01 Research | claim/fiction flags, source notes | research.json/md | fact/fiction separated; sources verified where required |
+| 02 Script lock | đọc/căn VO, script hash, full word timing | script.lock.json, words.json | complete coverage, locked files hash |
+| 03 Direction | emotional curve, beats, visual logic, shot list | episode.json, shots.json | complete shot coverage + anchors |
+| 04 Art | model sheet, palettes, props, backgrounds, effects | asset-manifest.json | approved references, roles, rights, no placeholders |
+| 05 Animatic | VO thật, layout & camera tạm, event markers | animatic.mp4 + report | timing, intelligibility, spoiling, key pilot beats |
+| 06 Pilot | ba đoạn khó khác nhau | pilot clips + QC | human review when possible, all required hard tests pass |
+| 07 Animate | layout, key pose, breakdown, inbetween, secondary motion | shot scenes + rendered proxies | per-shot validated, no missing dependencies |
+| 08 Composite | camera, shadows, effects, transitions, overlays | picture master | exact frame count, no clipping/flicker |
+| 09 Sound | sync events, music cues, stems, duck, mix & captions | WAV stems, captions.srt, mix report | onset sync, complete text, loudness, true peak |
+| 10 Master | H.264/AAC 1080p/30 CFR, safe defaults | preview/master | technical gate + five review passes + release decision |
+
+Do not skip Stage gates to save render time. Nếu yêu cầu là remaster, giữ nguyên stage đã locked và chỉ invalidate downstream assets khi dependency thay đổi. Nếu không đủ dữ liệu không được giả thay bằng hình cơ bản; tạo plan, placeholder có nhãn chỉ trong animatic, trạng thái BLOCKED/REVIEW_REQUIRED. Không tự gọi video master là FINAL khi còn blocker.
+
+## 4. Kịch bản, kiến thức, nhịp và hài
+
+- Tập 5 phút có cold open 5–10s, tối ưu khi intro không khóa; EP002 giữ intro 0–5s rồi bắt đầu hook ngay. 3–5 chuyện liên quan, mỗi chuyện có established rule, goal, obstacle, causal action, escalation, twist/payoff, transition. Tập 5 phút lấy ~650–750 từ như ngân sách sơ bộ chứ không phải quota; nhịp thực tế từ VO. Không cắt câu để khớp số shot. Câu cuối là payoff mạnh nhất tùy câu chuyện.
+- Storyboard không phải danh sách danh từ: mỗi beat trả lời ai muốn gì, tại sao, điều gì cản trở, quyết định nào, hành động/biểu cảm, hậu quả, người xem cần nhìn đâu, trạng thái đầu/cuối, chữ nào được phép xuất hiện, reveal anchor. Kịch bản đã approved không rewrite; nếu mâu thuẫn báo lại và đề xuất option.
+- Hài qua sự tương phản: setup nghiêm túc → hành động trái kỳ vọng → reaction → pause đủ lâu → payoff; không phóng đại đến mức mất hiểu biết. Dùng hình làm rõ nguyên nhân–hậu quả; không nhồi caption giải thích mọi lời. Hình có thể đi trước để tạo tò mò nhưng không đi trước tiết lộ chính. Với chủ đề người thật/nghiêm túc, không ép comedy hoặc thought bubble giả định.
+- Mộc không cần luôn ở màn hình; dẫn chuyện bằng VO/off-screen, chỉ vào khi chuyển ý, nâng một punchline, kết nối hoặc giải thích cần thiết. Lina, Theo, June, Sam đảm nhiệm action. Không thay đổi tính cách trái bible nếu không có lý do tình huống.
+- Định hướng giữ chân: hook đưa ra câu hỏi, chapter teaser không spoiler, stakes tăng dần, visual change có động cơ, quiet beat có chủ đích. Không dùng cắt nhanh vô nghĩa. Chưa có CTR/Audience Retention thực tế → chỉ ghi hypothesis và kế hoạch đo; sau đăng mới phân tích retention 30s, dropout time, chapter dips, thumbnail CTR và AVD, không cam kết viral.
+
+## 11. Render architecture and operational reliability
+
+- Adapter interface for backend: `preflight(config)`, `build_shot(shot, assets, events)`, `render_shot(output, frame_range, quality)`, `render_transition(handles)`, `verify_shot`, `mix_audio(cues,events,...)`, `assemble`, `probe`. Discover actual engine; prefer existing 2D layer/rig/compositing system, implement missing capabilities incrementally. FFmpeg is encoding/assembly/audio utility, not magical animator; it cannot itself create quality character rigs. Do not generate hundreds of near-identical SVG geometry icons to fake completed art. If existing engine cannot support articulated animation/contacts, choose adapter upgrade/alternate tool after pilots and cost estimate; preserve files, explain tradeoff. No expensive external generation without configured access/authorization.
+- Draft mode low resolution proxy, e.g. 960×540, full VO timing/frame cadence; final 1080p. Proxy quality cannot be passed off as final. Use approved artwork layered or generated separately with explicit asset prompts/reference images and provenance. If image generation backend unavailable, mark required art BLOCKED and export detailed prompts; never silently substitute bland placeholder in master.
+- Idempotency: `cache_key = hash(canonical_shot_json + sorted(asset hashes) + dependency versions + referenced events + renderer version + profile + seed + target quality)`. Audio cache separates VO/cues/mix; changes to one shot invalidate its clip, relevant neighboring transitions/approved sync and assemble only, not entire show. Atomic `output.tmp` rename on successful validation; corrupt/partial outputs not cached; use separate worker directories (no races). Seed only where backend deterministic; record nondeterminism; cache asset generation results.
+- Per-shot/stage state `PENDING|RUNNING|SUCCESS|FAILED|BLOCKED|REVIEW_REQUIRED|CACHED`, attempt count, duration, last update, output hash, dependencies, error next action. Persist state on each completed step; retry bounded, distinguish transient provider error vs deterministic invalid input; support resume after interruption. Separate logs for render, transcription, audio, QA; redact secrets.
+- Progress report at stage boundaries and periodically (completed/total stages, shots and elapsed; no unsupported ETA), avoid spinning on failed job. For full episode, use chunk/batch per scene/chapter with bounded parallelism based CPU/RAM/VRAM and API rate limits; don't use paid tools or downloads unexpectedly. Cap worker count after measured performance. Before full render estimate CPU/storage/cache/time, choose proxy first. A user with only Codex local may not have animation backend: deliver plan with blockers, do not claim rendering complete.
+- Exports: exact timeline frames, H.264 yuv420p, CFR 30 or requested, square pixel, 1920×1080, AAC stereo 48 kHz, MP4 faststart. Use high quality target appropriate tool (e.g. CRF 18–20 if supported; actual visually verified). No silent crop/time stretch/automatic `-shortest` to hide mismatch. Probe streams, decode whole output and detect blank/black frames except intentional, inspect shot boundary. Create two output classes preview/candidate vs approved final (no deceptive filename). Final version numbered, preserve previous. Thumbnail/Shorts are derivative jobs after master, not change original; only if user requests, reframe with actual safe area and avoid spoiler.
+
