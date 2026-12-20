@@ -1,4 +1,4 @@
-# Tiêu chuẩn Thẩm mỹ cao, Rig V3.3, Đạo diễn Hình ảnh V3.4 & An toàn AI Disclosure (MOCADOX V3.4)
+# Tiêu chuẩn Thẩm mỹ cao, Rig V3.3, Đạo diễn Hình ảnh V3.4 & Tăng trưởng YouTube V3.5 (MOCADOX V3.5)
 
 Tài liệu này là tiêu chuẩn mỹ thuật và kỹ thuật bắt buộc cho mọi tập MOCADOX, được đúc kết trực tiếp từ các đợt phê bình mỹ thuật thực tế (EP004 → EP006). Mục tiêu là đạt **tính thẩm mỹ đồng bộ cao**, **đạo cụ và minh hoạ chi tiết dễ hiểu đúng bản chất kịch bản**, **tương tác nhân vật thật và tự nhiên**, **tuyệt đối không thêm nhân vật ngoài bộ Hair-v2**, **không có lỗi tay chân/vật lý/chồng layer thô**, và **giữ phong cách hoạt hình 2D cách điệu rõ rệt để tối ưu an toàn AI Disclosure** theo chính sách YouTube.
 
@@ -80,4 +80,20 @@ Mở rộng sạch trong bộ nhớ qua `scripts/hair_v2_costumes.cjs` (100% tư
 - **Chuẩn YouTube SEO Metadata (đã kiểm chứng thực tế)**:
   - Mô tả video luôn gọn **dưới 1.500 ký tự**, có mốc chương (chapters) khớp chính xác timeline sau khi conform.
   - **Tuyệt đối không chèn đường link (`http`, `https`, tên miền `.com`/`.org`, hay dấu `/`)** trong phần mô tả để tránh bị YouTube chặn đường link đối với kênh chưa bật tính năng link ngoài; ghi nguồn tham khảo học thuật dạng văn bản thuần sạch.
-- **Kiểm tra trực quan bắt buộc trước bàn giao**: Phải đọc trực tiếp bằng mắt (`read_file`) cả **2 ảnh thumbnail (VI/EN)** và **lưới khung hình trích từ tệp MP4 cuối cùng** (bao gồm khung Outro V1) để xác nhận 0 lỗi cắt chữ, 0 lỗi tràn viền, 0 khung đen trước khi bàn giao cho người dùng.
+- **Kiểm tra trực quan bắt buộc trước bàn giao**: Phải đọc trực tiếp bằng mắt (`read_file`) cả **ảnh Thumbnail High-CTR**, **khung hình đại diện của 3 Shorts 9:16**, và **lưới khung hình trích từ tệp MP4 cuối cùng** (bao gồm Bridge End-Screen) để xác nhận 0 lỗi cắt chữ, 0 lỗi tràn viền, 0 khung đen trước khi bàn giao cho người dùng.
+
+---
+
+## 7. Công thức Thumbnail High-CTR & Cấu trúc Tăng trưởng Kênh (MOCADOX V3.5)
+
+### 7.1. Công thức Thumbnail High-CTR (`scripts/thumbnail_ctr_engine.cjs`)
+- **CẤM** thanh banner đen ngang kiểu PowerPoint và **CẤM** rải 3–4 đạo cụ rời rạc thiếu câu chuyện.
+- **Chỉ 1 hình ảnh nghịch lý đắt giá nhất trong tập**: nhìn lướt 0,3 giây trên màn hình điện thoại nhỏ là hiểu ngay nghịch lý (ví dụ EP006: chuông đồng đang rung nối sợi dây thẳng xuống quan tài gỗ đóng kín ghi năm `1868`).
+- **Biểu cảm nhân vật Rig V3.3 cực mạnh có dẫn hướng ánh nhìn (`eyeGaze`)**: gương mặt cận lớn, mắt mở to có tròng trắng liếc thẳng về phía vật thể nghịch lý để dẫn mắt người xem theo phản xạ tự nhiên, có ánh sáng viền (`drawCharacterRimGlow`) và tia cảm xúc comic (`drawComicCue`).
+- **Tối đa 2–3 chữ lớn nổi khối tự do (`drawPunchyHeadline`)**: viền đậm + bóng đổ 3D tách nền mạnh, nghiêng nhẹ năng động, dùng `measureText` tự co giãn chống tràn; **giữ trống hoàn toàn góc phải dưới** (`x > 80%`, `y > 82%`) cho nhãn thời lượng YouTube, đặt nhãn `MOCADOX` nhỏ gọn ở góc phải trên (`drawSafeBrandTag`).
+
+### 7.2. Cấu trúc Tăng trưởng & Định vị Kênh (Khóa cứng Tiếng Việt)
+- **Khóa 1 ngôn ngữ duy nhất (`brand.json`: `language: "vi"`)**: toàn bộ video, tiêu đề, mô tả, thumbnail và thoại chính dùng **Tiếng Việt** để thuật toán YouTube gom chuẩn 1 tệp khán giả; luôn xuất kèm **phụ đề Tiếng Anh (`EPxxx_en.srt`)** để phục vụ khán giả quốc tế mà không làm nhiễu thuật toán kênh.
+- **Thời lượng Long-form chuẩn 7–10 phút**: ưu tiên gom 3–5 ý cùng chủ đề thành tập **8–10 phút** (hoặc **7 phút cực chặt nhịp**) nhằm tối ưu *Session Watch Time* và mở quảng cáo giữa video (*mid-roll*).
+- **Phễu 3 Shorts dọc 9:16/tập (`scripts/build_shorts_9x16.py`)**: mỗi tập xuất kèm **3 clip Shorts 9:16 (`1080×1920`, `45–60s`)** cắt đúng 3 phân đoạn nghịch lý/hài nhất, có tiêu đề móc câu trên đầu, phụ đề tiếng Việt lớn rõ giữa vùng an toàn và thanh CTA kéo người xem sang tập đầy đủ trên kênh.
+- **Thay Outro tĩnh bằng Bridge End-Screen (`drawBridgeEndScreen`)**: ở 5 giây cuối, không cắt sang màn hình Outro tĩnh có nhạc đóng phim (tránh làm 70% khán giả tắt sớm); thay vào đó giữ Mộc sống động bên trái nói thẳng 1 câu dẫn kích thích tò mò và chỉ sang khung thẻ End-Screen YouTube bên phải để kéo lượt xem liên hoàn (*binge-watch*). Giữ `outro.mp4` V1 làm bản lưu trữ dự phòng.

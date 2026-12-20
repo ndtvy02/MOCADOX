@@ -1,12 +1,12 @@
 {
   "name": "mocadox",
-  "displayName": "MOCADOX V3.4",
-  "version": "3.4.0",
-  "description": "Quy trình sản xuất hoạt hình 2D kể chuyện MOCADOX V3.4: Rig Hair-v2 V3.3 (liếc mắt, mí mắt châm biếm, nghiêng đầu, bước chân/ngồi, lip-sync 8 khẩu hình WAV) + Engine Đạo diễn hình ảnh & Ánh sáng V3.4 (phá sân khấu phẳng bằng ECU/OTS/Insert/Dutch, texture giấy paper grain, ánh sáng định hướng, anticipation/overshoot & punchline shake), cổng duyệt thẩm mỹ bắt buộc và tự động đồng bộ GitHub.",
+  "displayName": "MOCADOX V3.5",
+  "version": "3.5.0",
+  "description": "Quy trình sản xuất hoạt hình 2D kể chuyện MOCADOX V3.5 (chốt Tiếng Việt + phụ đề Tiếng Anh, Long-form 7–10 phút + 3 Shorts 9:16/tập): Rig Hair-v2 V3.3 (liếc mắt, mí mắt châm biếm, nghiêng đầu, bước chân/ngồi, lip-sync WAV), Đạo diễn hình ảnh & Ánh sáng V3.4 (ECU/OTS/Insert/Dutch, paper grain, overshoot/shake), Thumbnail High-CTR (1 nghịch lý + 2–3 chữ), Bridge End-Screen dẫn thẳng sang video kế tiếp và tự động đồng bộ GitHub.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Khởi tạo tập MOCADOX mới từ kịch bản và bản thu VO trong 02_DAU_VAO",
-    "Dựng bảng thiết kế Rig V3.3 + góc máy điện ảnh V3.4 và clip pilot để duyệt mỹ thuật trước",
-    "Chạy preflight, kiểm tra tỷ lệ góc máy/thẩm mỹ/vật lý/QA và xuất bản master kèm Outro V1"
+    "Khởi tạo tập MOCADOX tiếng Việt 7–10 phút mới từ kịch bản và bản thu VO trong 02_DAU_VAO",
+    "Dựng bảng Rig V3.3 + góc máy điện ảnh V3.4 + Thumbnail High-CTR V3.5 và clip pilot để duyệt trước",
+    "Xuất bản master kèm Bridge End-Screen, 3 Shorts 9:16 kéo traffic và phụ đề Việt/Anh"
   ]
 }

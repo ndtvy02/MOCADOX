@@ -1,12 +1,18 @@
 {
-  "version": 1,
+  "version": 2,
   "from_episode": 3,
   "name": "MOCADOX",
   "handle": "@mocadox",
-  "tagline": "The World Is Weirder Than You Think.",
-  "language": "en",
+  "tagline": "Thế Giới Kỳ Quặc Hơn Bạn Nghĩ.",
+  "tagline_en": "The World Is Weirder Than You Think.",
+  "language": "vi",
+  "secondary_captions": [
+    "en"
+  ],
   "category": "Animated Edutainment",
   "style": "Original 2D Animated Storytelling",
+  "target_longform_minutes": "7-10",
+  "shorts_per_episode": 3,
   "colors": {
     "ink": "#291C22",
     "teal": "#195D54",
@@ -34,9 +40,12 @@
     "outro": {
       "path": "Branding/current/outro.mp4",
       "status": "approved",
+      "mode": "bridge_endscreen",
+      "bridge_seconds": 5,
+      "fallback_static_outro": "Branding/current/outro.mp4",
       "sha256": "e99da99a1db3e6c7b6517fe2e36c6e7669ab422461a0b94b23c7fc809a017094",
       "placement": "within_timeline",
-      "version": 1,
+      "version": 2,
       "frames": 150,
       "fps": 30,
       "audio": true,
@@ -56,8 +65,9 @@
     "description": "{summary}\n\n{tagline}\n{handle}",
     "tags": [
       "{name}",
-      "{category}",
-      "2D Animation"
+      "Kiến Thức Thú Vị",
+      "Hoạt Hình 2D",
+      "Lịch Sử Kỳ Lạ"
     ],
     "privacy": "private"
   },
