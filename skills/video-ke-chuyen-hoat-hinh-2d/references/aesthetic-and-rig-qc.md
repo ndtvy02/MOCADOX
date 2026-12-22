@@ -97,3 +97,15 @@ Mở rộng sạch trong bộ nhớ qua `scripts/hair_v2_costumes.cjs` (100% tư
 - **Thời lượng Long-form chuẩn 7–10 phút**: ưu tiên gom 3–5 ý cùng chủ đề thành tập **8–10 phút** (hoặc **7 phút cực chặt nhịp**) nhằm tối ưu *Session Watch Time* và mở quảng cáo giữa video (*mid-roll*).
 - **Phễu 3 Shorts dọc 9:16/tập (`scripts/build_shorts_9x16.py`)**: mỗi tập xuất kèm **3 clip Shorts 9:16 (`1080×1920`, `45–60s`)** cắt đúng 3 phân đoạn nghịch lý/hài nhất, có tiêu đề móc câu trên đầu, phụ đề tiếng Việt lớn rõ giữa vùng an toàn và thanh CTA kéo người xem sang tập đầy đủ trên kênh.
 - **Thay Outro tĩnh bằng Bridge End-Screen (`drawBridgeEndScreen`)**: ở 5 giây cuối, không cắt sang màn hình Outro tĩnh có nhạc đóng phim (tránh làm 70% khán giả tắt sớm); thay vào đó giữ Mộc sống động bên trái nói thẳng 1 câu dẫn kích thích tò mò và chỉ sang khung thẻ End-Screen YouTube bên phải để kéo lượt xem liên hoàn (*binge-watch*). Giữ `outro.mp4` V1 làm bản lưu trữ dự phòng.
+
+### 7.3. Công thức Tiêu đề & Mô tả tự nhiên, kích thích tò mò (phong cách gần gũi kiểu kênh "Vui Vẻ")
+Áp dụng cho mọi tiêu đề & mô tả video dài lẫn Shorts tiếng Việt:
+- **Tiêu đề tự nhiên như lời rủ xem (KHÔNG viết hoa từng chữ kiểu báo chí, KHÔNG gắn đuôi `| Mocadox` rườm rà):**
+  - Chỉ viết hoa chữ cái đầu câu và danh từ riêng.
+  - Kết hợp chủ đề lịch sử/khoa học lớn với **tính từ đời thường trẻ trung** (*kì quái nhất, cồng kềnh nhất, khó đỡ nhất, bất ổn nhất, nghe như đùa*), có thể kèm **cú twist duyên trong ngoặc đơn** — ví dụ: `Những tập tục và phát minh kì quái nhất trong lịch sử nhân loại (nhưng lý do lại cực kỳ hợp lý)` hoặc `Những nghề shipper kì quái nhất lịch sử Á Đông (có nghề vô tình tạo ra truyền thuyết cương thi)`.
+  - **Cộng hưởng với Thumbnail, không lặp nguyên văn chữ trên Thumbnail:** nếu Thumbnail đã ghi `CHUÔNG QUAN TÀI?!` thì tiêu đề mở rộng sang nghịch lý tổng thể để tạo khoảng trống tò mò mạnh nhất.
+  - Tránh từ nhạy cảm dễ vàng tiền (không dùng *"xác chết"*, *"tự tử"*, *"máu me"*).
+- **Mô tả video giọng kể hài tỉnh bơ, gần gũi (dưới 1.500 ký tự, 0 đường link, 0 dấu `/`):**
+  - **2–3 dòng đầu (hiển thị trước nút "Xem thêm"):** mở thẳng bằng một câu cà khịa/tự trào hài hước hoặc sự thật gây sốc nhất của tập thay vì viết kiểu giới thiệu sách giáo khoa.
+  - **Timeline mốc chương hài hước:** đặt tên từng mốc `00:00`, `00:12`... như tiêu đề nhỏ kích thích tò mò (`Timeline cho ai thích tua...`).
+  - **Khối minh bạch gọn cuối mô tả:** trích dẫn nguồn tham khảo học thuật dạng văn bản thuần (không URL, không tên miền, không dấu `/`), ghi rõ hình ảnh là hoạt hình 2D cách điệu, kèm lời rủ đăng ký `@mocadox` và 4–6 hashtag tiếng Việt gọn gàng.
