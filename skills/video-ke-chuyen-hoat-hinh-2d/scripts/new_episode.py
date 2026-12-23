@@ -66,6 +66,16 @@ def main():
     elif moc:print('Direct opening at frame 0')
     data=dict(legacy_script_lines=hits,episode=code,script=script,audio=files,profile=args.profile,alignment='pending')
     (out/'inputs.json').write_text(json.dumps(data,ensure_ascii=False,indent=2))
+    if moc and args.frames>=900:
+        from story_plan import draft
+        import hashlib
+        raw=(out/script).read_bytes()
+        try:
+            plan=draft(raw.decode('utf-8-sig'),args.frames/30)
+            plan['source_hash']=hashlib.sha256(raw).hexdigest()
+            (out/'production/story-plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2))
+        except (UnicodeError,ValueError):
+            print('REVIEW_REQUIRED story plan requires a readable UTF-8 script')
     print(out)
 
 if __name__ == '__main__':

@@ -31,7 +31,7 @@ def index(rows,k):
     out={x[k]:x for x in rows};check(len(out)==len(rows),'duplicate '+k);return out
 def clock(f):return Fraction(f['audio_sample_rate']*f['fps_den'],f['fps_num'])
 def profile(name='moc-english-5m',**fmt):
-    check(name in ['moc-english-5m','vi-long','shorts'],'unknown profile')
+    check(name in ['moc-vi-8m','moc-english-5m','vi-long','shorts'],'unknown profile')
     p=read(T/('profile.'+name+'.json'));p['format'].update(fmt);return p
 def hair(root):
     data=read(T/'hair-v2.json')

@@ -17,6 +17,6 @@ if [ -z "${MOC_PYTHON:-}" ] && [ -x "$HOME/.cache/codex-runtimes/codex-primary-r
  python_bin="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python"
 fi
 case "$1" in
- brand|new_episode|preflight|validate_episode|validate_sync|alignment|audio_tools|render_or_resume|qa_report|master|tests/test_v3) command=$1;shift;exec "$python_bin" "$here/$command.py" "$@";;
+ story_plan|sound_library|storyboard_coverage|visual_repetition|motion_audit|contact_audit|camera_audit|continuity_audit|dialogue_audit|audio_audit|mobile_preview|quality_report|tests/test_studio|brand|new_episode|preflight|validate_episode|validate_sync|alignment|audio_tools|render_or_resume|qa_report|master|tests/test_v3) command=$1;shift;exec "$python_bin" "$here/$command.py" "$@";;
  *) echo "Unknown V3 command" >&2;exit 2;;
 esac

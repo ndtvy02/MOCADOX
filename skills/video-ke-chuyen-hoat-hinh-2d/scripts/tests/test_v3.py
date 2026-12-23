@@ -9,6 +9,7 @@ from qa_report import media,levels,review_gate,qa
 from init_v3 import init
 from preflight import preflight
 def fixture(r):
+    shutil.copytree("01_NHAN_VAT/hair-v2",r/"references/hair-v2",ignore=shutil.ignore_patterns("*.zip"))
     (r/'story').write_text('Gold returns')
     with wave.open(str(r/'test.wav'),'wb') as w:
         w.setparams((1,2,48000,0,'NONE',''));w.writeframes(b'\0\0'*2000+b'\0\x21'*46000)

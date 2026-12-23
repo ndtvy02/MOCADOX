@@ -37,8 +37,8 @@ def validate(root,d,mode='draft'):
     if locks['intro_frames']:
         check(f['audio_sample_rate']==48000 and f['fps_num']==30*f['fps_den'] and (f['width'],f['height'])==(1920,1080),'frozen intro format')
         check(clock(f)*locks['intro_frames']==5*f['audio_sample_rate'] and cfg['voiceover_start_frame']>=locks['intro_frames'],'intro duration')
-    check(cfg['profile'] in ('moc-english-5m','vi-long','shorts'),'profile')
-    if cfg['profile']=='moc-english-5m':check(locks['character_set']=='hair-v2','series identity')
+    check(cfg['profile'] in ('moc-vi-8m','moc-english-5m','vi-long','shorts'),'profile')
+    if cfg['profile']!='shorts':check(locks['character_set']=='hair-v2','series identity')
     if locks.get('character_set')=='hair-v2':hair(root/'references/hair-v2')
     if strict or d['words']:
         script=next(x for x in base['files'] if x['role']=='script')

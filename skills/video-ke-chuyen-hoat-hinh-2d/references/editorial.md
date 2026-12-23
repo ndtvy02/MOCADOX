@@ -19,9 +19,9 @@ Ví dụ chuyển thể (chỉ dùng khi đúng nội dung):
 Tỷ lệ định hướng: 65% kiến thức, 20% hài/châm biếm, 10% liên tưởng bất ngờ, 5% tiếng lóng/meme (không phải quota cứng). Viết **100% bằng văn nói tự nhiên như một người bạn thông minh đang ngồi cà phê kể chuyện** — tuyệt đối **CẤM** giọng văn viết sách giáo khoa, văn dịch cứng hay kiểu MC sân khấu (*“Hôm nay chúng ta hãy cùng khám phá…”, “Điểm dừng chân đầu tiên là…”, “Qua đó ta thấy…”*).
 
 ### 1. Luật văn nói tự nhiên & xưng hô ngang hàng
-- **Mở đầu đời thường, vào thẳng chuyện sau 10–20s:** mở bằng một câu rủ rỉ/tự hỏi gần gũi (*“Ê nhá, nếu mà…”, “Thử nghĩ mà xem…”*), có thể tự thừa nhận tỉnh bơ trước khi bẻ lái vào chủ đề.
+- Mở bằng hành động gây tò mò nhất trên thumbnail. Không dùng mẫu câu mở cố định.
 - **Xưng hô thân mật:** xưng `tôi`, gọi người xem là `anh em` / `mình` / `bạn`; gọi nhân vật lịch sử như người quen gần gũi (`ông này`, `bà này`, `ông kia`, `hai vợ chồng nhà này`) thay vì mỹ từ hàn lâm.
-- **Từ đệm văn nói đúng nhịp thở (dùng tiết chế, tự nhiên):** `nhá`, `ấy`, `phết`, `đấy`, `nhỉ`, `chứ`, `cơ`, `xong rồi`, `tức là`, `cơ mà`, `thành ra là`. Xen kẽ câu dài – câu ngắn, đôi khi tự vặn lại chính mình rồi gật gù.
+- **Từ đệm văn nói đúng nhịp thở (dùng tiết chế, tự nhiên):** `nhá`, `ấy`, `phết`, `đấy`, `nhỉ`, `chứ`, `cơ`, `xong rồi`, `tức là`, `thành ra là`. Xen kẽ câu dài – câu ngắn, đôi khi tự vặn lại chính mình rồi gật gù.
 - **Sạch quảng cáo (Xanh tiền `answer/6162278`):** giữ nguyên độ đời thường và độ lầy nhưng **tránh từ thô tục nặng**; thay bằng từ ngang lực an toàn (*chịu thật, đỉnh thật sự, choáng thật, quá gắt, tốn kém phết, hơi xấu tính một tí*).
 
 ### 2. Công thức 4 nhịp cho MỌI câu chuyện
@@ -38,7 +38,7 @@ Tỷ lệ định hướng: 65% kiến thức, 20% hài/châm biếm, 10% liên 
 Ví dụ giọng kể: Ê nhá, bây giờ anh em đi mua đồ mà quên ví thì rút điện thoại chuyển khoản cái rẹt là xong đúng không? Cơ mà nếu sống trên đảo Yap ngày xưa ấy, cái ví của bạn có khi nặng tận vài tấn đá. Người ở đây từng dùng hẳn những tảng đá khổng lồ để làm tiền. Mà cái ảo nhất là lúc mua bán xong, họ chả thèm khiêng đá đi đâu cả — cứ để nguyên ngoài sân rồi cả làng tự nhớ với nhau là đá này đổi chủ rồi. Nghe quen phết đấy chứ, khác gì sổ cái chuyển khoản thời nay đâu. (Xác minh chi tiết trước khi sản xuất.)
 
 ## Cấu trúc 8 phút
-0–3s: sự thật gây chú ý; 3–10s: nghịch lý; 10–20s: lời hứa nội dung; trước 30s: vào câu chuyện. Không intro logo dài hoặc CTA sớm. 30s–2:00 câu chuyện 1; 2:00–3:30 câu 2; 3:30–5:00 câu 3; 5:00–6:20 câu 4; 6:20–7:40 cao trào; 7:40–8:00 callback/kết. Điều chỉnh theo nội dung. Mỗi phần có bối cảnh, giải thích, twist, hài và chuyển tiếp. Câu cuối thuộc nhóm mạnh nhất.
+0–3s tò mò → 3–8s nghịch lý → 8–15s hé đáp án → 15–25s câu hỏi mới → 25–30s vào chuyện chính. 30s–2:00 câu chuyện 1; 2:00–3:30 câu 2; 3:30–5:00 câu 3; 5:00–6:20 câu 4; 6:20–7:40 cao trào; 7:40–8:00 callback/kết. Điều chỉnh theo nội dung. Mỗi phần có bối cảnh, giải thích, twist, hài và chuyển tiếp. Câu cuối thuộc nhóm mạnh nhất.
 
 ## Ngân hàng ý tưởng (chưa xác minh)
 1. Những công việc lmao nhất từng tồn tại trong lịch sử

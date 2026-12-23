@@ -4,11 +4,11 @@ Giữ 5 nhân vật gốc, xác minh file Hair-v2 đã duyệt, tạo registry `
 
 | Nhân vật | Tính cách | Khuynh hướng diễn (không thay hình chuẩn) |
 |---|---|---|
-| Mộc | tò mò, thông minh, hài tinh tế | liếc camera, deadpan, quan sát, chỉ dẫn |
-| Lina | nhanh trí, quyết đoán | nhìn mục tiêu, thế đứng vững, phản ứng nhanh |
-| Theo | nhiệt tình, hấp tấp | chuyển trọng lượng nhanh, overreach, khựng lại |
-| June | logic, cẩn thận | nhìn chi tiết, kiểm tra, dừng suy nghĩ |
-| Sam | tự tin, tinh nghịch | pose mở, đắc ý, tự tin chuyển sang bối rối |
+| Mộc | tò mò, tự tin, hay hiểu sai | dẫn chuyện và trải nghiệm |
+| Lina | thông minh, sắc sảo, thực tế | phản biện tỉnh bơ |
+| Theo | logic, cầu toàn, mê kiến thức | giải thích quá mức |
+| June | điềm tĩnh, quan sát tốt | nhận ra điều vô lý |
+| Sam | nhiệt tình, hành động trước khi nghĩ | hài hình thể, tình huống |
 
 ### 5.1. Asset library bắt buộc
 - 24 mặt: smile, happy, excited, proud; sad, disappointed, bored, tired; surprised, amazed, shocked, panic; curious, skeptical, focused, confused; helpless, awkward-smile, smug, embarrassed; anxious, afraid, angry, determined. Neutral riêng. Không chỉ thay miệng: define eyebrow, eyelid, gaze, mouth corners, head tilt, torso, shoulder, hand pose, silhouette; intensity low/med/high khi cần. Tạo contact sheet theo character và angle. Không cần nhân 24×360 ở mọi góc khi chưa dùng; ưu tiên pose chính và thêm theo shot, đồng nhất bằng references.

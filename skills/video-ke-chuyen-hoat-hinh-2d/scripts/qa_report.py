@@ -27,6 +27,8 @@ def pilots(root,d):
     review=read(root/'qa/review.json')
     check(review['production_hash']==digest(d),'stale approval')
     for k in ('animatic','pilotA','pilotB','pilotC'):evidence(root,review['approvals'][k])
+    from studio_gate import production
+    production(root,d,review)
 def review_gate(root,r):
     check(not any(i['severity'] in ('critical','major','P0','P1') and i['status']!='resolved' for i in r['issues']),'open defects')
     for k in read(T/'episode-review.template.json')['passes']:evidence(root,r['passes'][k])

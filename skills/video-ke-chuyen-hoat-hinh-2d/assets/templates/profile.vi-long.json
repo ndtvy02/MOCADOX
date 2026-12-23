@@ -11,7 +11,7 @@
     "language": "vi"
   },
   "locks": {
-    "intro_frames": 0
+    "intro_frames": 0, "character_set": "hair-v2"
   },
   "targets": {
     "shots_min": 1,
