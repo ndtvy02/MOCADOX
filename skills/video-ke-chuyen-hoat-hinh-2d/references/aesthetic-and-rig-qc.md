@@ -73,9 +73,10 @@ Mở rộng sạch trong bộ nhớ qua `scripts/hair_v2_costumes.cjs` (100% tư
 ### 5.1. Quy chuẩn Đồng bộ Lời thoại 100%, Mô tả Hoạt hình Cực kỳ Chi tiết & 5 Nguyên tắc Khắc phục Cứng (Đúc kết từ EP008)
 1. **Đồng bộ chất lượng 100% từ giây đầu tới giây cuối (CẤM "đầu voi đuôi chuột"):**
    - Tuyệt đối không được chỉ làm kỹ đoạn Pilot mở đầu rồi làm ẩu nửa sau thành slide tĩnh hoặc lặp zoom. Mọi phút trong tập 8–12 phút phải giữ cùng một tiêu chuẩn chuyển động, ánh sáng và sáng tạo. Với tập dài, khuyến nghị dựng và tự kiểm duyệt cuốn chiếu theo từng đợt 2–3 phút rồi mới ghép Master liền mạch.
-2. **Mỗi câu thoại phải có mô tả hoạt hình cực kỳ chi tiết & khớp khung hình 100% với audio:**
-   - Trước khi dựng hình, bắt buộc khóa mốc giây chính xác cho **từng câu thoại thực tế** trong audio (tuyệt đối không ước lượng chừng làm lệch 3–6 giây).
-   - Mỗi câu thoại phải đi kèm mô tả hoạt hình cụ thể: bối cảnh 3 lớp, nhân vật Hair-v2 đóng vai gì, hành động/cử chỉ gì, biểu cảm Rig V3.3 (`eyeGaze`, `eyelid`, `headTilt`, `viseme`), đạo cụ cel-shading chi tiết và chuyển động máy quay khớp đúng từng từ/cú đùa.
+2. **Storyboard cực kỳ chi tiết phủ 100% lời thoại & khớp khung hình 100% với audio (0% bỏ trống, 0% lệch nhịp):**
+   - Ngay sau khi chốt ý tưởng và lời thoại, **bắt buộc lập Bảng Storyboard cực kỳ chi tiết đi kèm nguyên văn từng câu thoại** — tuyệt đối không bỏ trống bất kỳ câu thoại nào và không gộp nhiều câu vào một mô tả chung chung.
+   - Khi có audio thực tế, khóa mốc giây chính xác cho **từng câu thoại** (tuyệt đối không ước lượng chừng làm lệch 3–6 giây).
+   - Mỗi câu thoại bắt buộc mô tả cực kỳ chi tiết: bối cảnh 3 lớp, nhân vật Hair-v2 đóng vai gì + trang phục/phụ kiện tương ứng, hành động/cử chỉ/dáng đi, biểu cảm Rig V3.3 (`eyeGaze`, `eyelid`, `headTilt`, `viseme`), đạo cụ cel-shading chi tiết, chuyển động máy quay V3.4 và điểm nhấn hài/SFX khớp đúng từng nhịp thoại.
 3. **5 nhân vật Hair-v2 tự đóng mọi vai với đầy đủ trang phục & phụ kiện tương ứng:**
    - Giữ bất di bất dịch 5 nhân vật (`Mộc`, `Lina`, `Theo`, `June`, `Sam`), nhưng mỗi vai diễn trong kịch bản (điệp viên, sếp tổng, kỹ sư, nhà khoa học, nhân viên siêu thị, chủ nhà, nhân vật lịch sử...) phải mặc đúng trang phục & phụ kiện đặc trưng tích hợp liền khối đúng Z-order (ẩn phụ kiện hiện đại lạc quẻ như mũ len khi mặc vest/cổ trang).
 4. **Kỷ luật dáng đi, cắt lớp vật lý & đo chữ tự động — CẤM emoji Unicode lỗi font:**
