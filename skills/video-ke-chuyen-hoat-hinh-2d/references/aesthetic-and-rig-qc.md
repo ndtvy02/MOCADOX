@@ -70,6 +70,21 @@ Mở rộng sạch trong bộ nhớ qua `scripts/hair_v2_costumes.cjs` (100% tư
   - Chân nhân vật luôn chạm mặt sàn kèm bóng tiếp đất; vật đặt trên bàn/bệ khớp đúng mặt phẳng tiếp xúc; không xuyên vật thể, không che mặt nhân vật.
   - **Chống tràn chữ & cắt chữ trong pill/banner/thumbnail**: mọi nhãn chữ, tiêu đề thumbnail, thanh header (`BẰNG SÁNG CHẾ`, `TƯỞNG TƯỢNG`, tiêu đề VI/EN...) phải đo chiều rộng thực tế bằng `ctx.measureText(text).width` và tự động co giãn `fontSize` hoặc mở rộng khung pill để luôn có lề thoáng hai bên, không tràn viền hay đè lên logo `MOCADOX`.
 
+### 5.1. Quy chuẩn Đồng bộ Lời thoại 100%, Mô tả Hoạt hình Cực kỳ Chi tiết & 5 Nguyên tắc Khắc phục Cứng (Đúc kết từ EP008)
+1. **Đồng bộ chất lượng 100% từ giây đầu tới giây cuối (CẤM "đầu voi đuôi chuột"):**
+   - Tuyệt đối không được chỉ làm kỹ đoạn Pilot mở đầu rồi làm ẩu nửa sau thành slide tĩnh hoặc lặp zoom. Mọi phút trong tập 8–12 phút phải giữ cùng một tiêu chuẩn chuyển động, ánh sáng và sáng tạo. Với tập dài, khuyến nghị dựng và tự kiểm duyệt cuốn chiếu theo từng đợt 2–3 phút rồi mới ghép Master liền mạch.
+2. **Mỗi câu thoại phải có mô tả hoạt hình cực kỳ chi tiết & khớp khung hình 100% với audio:**
+   - Trước khi dựng hình, bắt buộc khóa mốc giây chính xác cho **từng câu thoại thực tế** trong audio (tuyệt đối không ước lượng chừng làm lệch 3–6 giây).
+   - Mỗi câu thoại phải đi kèm mô tả hoạt hình cụ thể: bối cảnh 3 lớp, nhân vật Hair-v2 đóng vai gì, hành động/cử chỉ gì, biểu cảm Rig V3.3 (`eyeGaze`, `eyelid`, `headTilt`, `viseme`), đạo cụ cel-shading chi tiết và chuyển động máy quay khớp đúng từng từ/cú đùa.
+3. **5 nhân vật Hair-v2 tự đóng mọi vai với đầy đủ trang phục & phụ kiện tương ứng:**
+   - Giữ bất di bất dịch 5 nhân vật (`Mộc`, `Lina`, `Theo`, `June`, `Sam`), nhưng mỗi vai diễn trong kịch bản (điệp viên, sếp tổng, kỹ sư, nhà khoa học, nhân viên siêu thị, chủ nhà, nhân vật lịch sử...) phải mặc đúng trang phục & phụ kiện đặc trưng tích hợp liền khối đúng Z-order (ẩn phụ kiện hiện đại lạc quẻ như mũ len khi mặc vest/cổ trang).
+4. **Kỷ luật dáng đi, cắt lớp vật lý & đo chữ tự động — CẤM emoji Unicode lỗi font:**
+   - Nhân vật đi ngang bắt buộc xoay thân đúng góc nghiêng bước đi (`deg: 68°–72°`), chấm dứt hoàn toàn kiểu "đi cua trượt ngang" ở góc `+26°`.
+   - Mọi hành động (chạy bộ, ngồi thuyền, nằm giường, đẩy xe hàng...) phải có đạo cụ nâng đỡ thực tế (máy chạy bộ có băng chuyền, cắt lớp gọn trong lòng thuyền/sau chăn gấp, bánh xe tiếp đất) — không hở chân hay lơ lửng.
+   - 100% tờ lịch, dấu đóng đỏ, biểu đồ cột, thẻ UI phải đo `measureText` tự co giãn và chừa khoảng thở an toàn chống đè chữ; **tuyệt đối cấm chèn emoji Unicode (`⚠`, `⚡`...)** vào font `Be Vietnam Pro` — mọi biểu tượng phải vẽ vector cel-shading sạch.
+5. **Soi mắt trực quan từng đợt — không tin mù quáng vào chỉ số `PASS` tự động:**
+   - Không coi kết quả `auditCameraMix PASS` là đủ; bắt buộc soi trực tiếp khung hình từng đợt dựng bằng `read_file` để phát hiện lỗi lặp cảnh, lệch nhịp thoại, lỗi chữ hay dáng đi trước khi bàn giao.
+
 ---
 
 ## 6. An toàn AI Disclosure & chuẩn Metadata YouTube SEO
