@@ -19,11 +19,13 @@ ROOT=_resolve_root()
 
 def config():
     b=read(ROOT/'brand.json')
-    check(b['version']==1 and b['from_episode']==3 and b['characters']=='01_NHAN_VAT/hair-v2','brand contract')
+    check(b['version'] in (1,2) and b['from_episode']==3 and b['characters']=='01_NHAN_VAT/hair-v2','brand contract')
     check(all(b[x].strip() for x in ('name','handle','tagline','style','category','language')),'identity')
     check(re.fullmatch('@[a-zA-Z0-9_.-]+',b['handle']),'handle')
     check(all(re.fullmatch('#[a-fA-F0-9]{6}',x) for x in b['colors'].values()),'palette')
-    check(set(b['assets'])=={'logo','intro','outro','watermark'},'brand slots')
+    required_slots={'logo','intro','outro','watermark'}
+    allowed_slots=required_slots|{'banner'}
+    check(required_slots.issubset(set(b['assets'])) and set(b['assets']).issubset(allowed_slots),'brand slots')
     for role,x in b['assets'].items():
         if role=='intro':
             check(x['status']=='disabled' and x['path'] is None,'intro disabled')

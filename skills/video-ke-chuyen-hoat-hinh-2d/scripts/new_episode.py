@@ -13,12 +13,12 @@ def main():
     parser.add_argument('audio', nargs='+', type=Path)
     parser.add_argument('--root', type=Path, default=Path.cwd())
     parser.add_argument('--episode')
-    parser.add_argument('--profile',choices=['moc-english-5m','vi-long','shorts'],default='moc-english-5m')
+    parser.add_argument('--profile',choices=['moc-vi-8m','moc-english-5m','vi-long','shorts'],default='moc-vi-8m')
     parser.add_argument('--language')
     parser.add_argument('--frames',type=int)
     args = parser.parse_args()
     from init_v3 import init,hair
-    moc=args.profile=='moc-english-5m'
+    moc=args.profile in ('moc-vi-8m','moc-english-5m')
     if args.frames is not None and args.frames<1:parser.error('invalid frame budget')
     root = args.root.resolve(strict=True)
     numbers = [int(p.name[2:]) for p in root.iterdir() if re.fullmatch('EP[0-9]{3,}', p.name)]

@@ -11,8 +11,11 @@
   ],
   "category": "Animated Edutainment",
   "style": "Original 2D Animated Storytelling",
-  "target_longform_minutes": "7-10",
-  "shorts_per_episode": 3,
+  "target_longform_minutes": "8",
+  "target_longform_range": "8-12 (when justified and approved)",
+  "audience_vi": "Vietnam 16-35 (experimental)",
+  "reference_strategy": "@VuiVe (strategic reference only, zero copying)",
+  "shorts_per_episode": "3-5",
   "colors": {
     "ink": "#291C22",
     "teal": "#195D54",

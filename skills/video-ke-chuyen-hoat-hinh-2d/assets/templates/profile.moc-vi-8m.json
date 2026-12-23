@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "profile": "moc-vi-8m",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 30,
+    "fps_den": 1,
+    "audio_sample_rate": 48000,
+    "frames": 14400,
+    "language": "vi"
+  },
+  "locks": {
+    "intro_frames": 0
+  },
+  "targets": {
+    "shots_min": 1,
+    "shots_max": 600,
+    "environment_duration_ratio": 0.7,
+    "explain_duration_ratio": 0.2,
+    "brand_duration_ratio": 0.1,
+    "integrated_lufs_min": -16,
+    "integrated_lufs_max": -14,
+    "true_peak_dbtp_max": -1,
+    "impact_tolerance_frames": 1
+  },
+  "release_policy": {
+    "allow_placeholder_final": false,
+    "require_review": true
+  },
+  "backend": {
+    "animation_adapter": "canvas",
+    "audio_adapter": "ffmpeg"
+  },
+  "status": "planned",
+  "voiceover_start_frame": 0,
+  "seed": 1,
+  "workers": 1,
+  "timeout": 120
+}

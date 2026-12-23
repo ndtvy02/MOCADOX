@@ -1,7 +1,7 @@
 interface:
-  display_name: "MOCADOX V3.0 • Hoạt hình 2D"
-  short_description: "Lập storyboard, dựng pilot và kiểm tra đồng bộ 2D"
-  default_prompt: "Dùng $video-ke-chuyen-hoat-hinh-2d để kiểm tra đầu vào, khóa nguồn, lập kế hoạch theo shot và thực hiện đúng phạm vi được yêu cầu. Chờ duyệt pilot trước khi dựng toàn tập."
+  display_name: "MOCADOX V3.6 • Hoạt hình 2D Tiếng Việt"
+  short_description: "Ý tưởng /100, kịch bản tiếng Việt, Rig V3.3, Đạo diễn V3.4 & QA /100"
+  default_prompt: "Dùng $video-ke-chuyen-hoat-hinh-2d theo quy chuẩn MOCADOX V3.6 (mặc định tiếng Việt 8 phút, tham chiếu chiến lược @VuiVe không sao chép, giữ bản sắc MOCADOX & Hair-v2). Tuân thủ đầy đủ bước duyệt ý tưởng, lời thoại và pilot trước khi xuất master."
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

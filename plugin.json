@@ -1,12 +1,12 @@
 {
   "name": "mocadox",
-  "displayName": "MOCADOX V3.5",
-  "version": "3.5.0",
-  "description": "Quy trình sản xuất hoạt hình 2D kể chuyện MOCADOX V3.5 (chốt Tiếng Việt + phụ đề Tiếng Anh, Long-form 7–10 phút + 3 Shorts 9:16/tập): Rig Hair-v2 V3.3 (liếc mắt, mí mắt châm biếm, nghiêng đầu, bước chân/ngồi, lip-sync WAV), Đạo diễn hình ảnh & Ánh sáng V3.4 (ECU/OTS/Insert/Dutch, paper grain, overshoot/shake), Thumbnail High-CTR (1 nghịch lý + 2–3 chữ), Bridge End-Screen dẫn thẳng sang video kế tiếp và tự động đồng bộ GitHub.",
+  "displayName": "MOCADOX V3.6",
+  "version": "3.6.0",
+  "description": "Quy chuẩn sản xuất hoạt hình 2D kiến thức tiếng Việt MOCADOX V3.6 (khán giả Việt Nam 16–35, tham chiếu chiến lược @VuiVe không sao chép, mặc định 8 phút profile moc-vi-8m + phụ đề Tiếng Anh + 3–5 Shorts 9:16): nghiên cứu & chấm 30 ý tưởng /100, kịch bản giọng kể 65/20/10/5, ElevenLabs chuẩn sạch tag, Rig Hair-v2 V3.3, Đạo diễn hình ảnh & Ánh sáng V3.4, 3 concept Thumbnail 1920×1080, Bridge End-Screen, kiểm duyệt QA /100 và tự động đồng bộ GitHub.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "Khởi tạo tập MOCADOX tiếng Việt 7–10 phút mới từ kịch bản và bản thu VO trong 02_DAU_VAO",
-    "Dựng bảng Rig V3.3 + góc máy điện ảnh V3.4 + Thumbnail High-CTR V3.5 và clip pilot để duyệt trước",
-    "Xuất bản master kèm Bridge End-Screen, 3 Shorts 9:16 kéo traffic và phụ đề Việt/Anh"
+    "Đề xuất 30 ý tưởng tập MOCADOX tiếng Việt mới theo thang chấm /100 để duyệt",
+    "Viết lời thoại 8 phút, 3 tiêu đề và 3 concept thumbnail 1920×1080 cho ý tưởng đã duyệt",
+    "Dựng bảng Rig V3.3 + góc máy điện ảnh V3.4 + clip pilot để duyệt trước khi xuất master & QA /100"
   ]
 }

@@ -1,4 +1,4 @@
-# Tiêu chuẩn Thẩm mỹ cao, Rig V3.3, Đạo diễn Hình ảnh V3.4 & Tăng trưởng YouTube V3.5 (MOCADOX V3.5)
+# Tiêu chuẩn Thẩm mỹ cao, Rig V3.3, Đạo diễn Hình ảnh V3.4 & Quy chuẩn Tiếng Việt V3.6 (MOCADOX V3.6)
 
 Tài liệu này là tiêu chuẩn mỹ thuật và kỹ thuật bắt buộc cho mọi tập MOCADOX, được đúc kết trực tiếp từ các đợt phê bình mỹ thuật thực tế (EP004 → EP006). Mục tiêu là đạt **tính thẩm mỹ đồng bộ cao**, **đạo cụ và minh hoạ chi tiết dễ hiểu đúng bản chất kịch bản**, **tương tác nhân vật thật và tự nhiên**, **tuyệt đối không thêm nhân vật ngoài bộ Hair-v2**, **không có lỗi tay chân/vật lý/chồng layer thô**, và **giữ phong cách hoạt hình 2D cách điệu rõ rệt để tối ưu an toàn AI Disclosure** theo chính sách YouTube.
 
@@ -84,19 +84,20 @@ Mở rộng sạch trong bộ nhớ qua `scripts/hair_v2_costumes.cjs` (100% tư
 
 ---
 
-## 7. Công thức Thumbnail High-CTR & Cấu trúc Tăng trưởng Kênh (MOCADOX V3.5)
+## 7. Công thức Thumbnail, Biên tập & Cấu trúc Tăng trưởng Kênh (MOCADOX V3.6 — Đồng bộ `editorial.md` & `quality.md`)
 
-### 7.1. Công thức Thumbnail High-CTR (`scripts/thumbnail_ctr_engine.cjs`)
-- **CẤM** thanh banner đen ngang kiểu PowerPoint và **CẤM** rải 3–4 đạo cụ rời rạc thiếu câu chuyện.
-- **Chỉ 1 hình ảnh nghịch lý đắt giá nhất trong tập**: nhìn lướt 0,3 giây trên màn hình điện thoại nhỏ là hiểu ngay nghịch lý (ví dụ EP006: chuông đồng đang rung nối sợi dây thẳng xuống quan tài gỗ đóng kín ghi năm `1868`).
-- **Biểu cảm nhân vật Rig V3.3 cực mạnh có dẫn hướng ánh nhìn (`eyeGaze`)**: gương mặt cận lớn, mắt mở to có tròng trắng liếc thẳng về phía vật thể nghịch lý để dẫn mắt người xem theo phản xạ tự nhiên, có ánh sáng viền (`drawCharacterRimGlow`) và tia cảm xúc comic (`drawComicCue`).
-- **Tối đa 2–3 chữ lớn nổi khối tự do (`drawPunchyHeadline`)**: viền đậm + bóng đổ 3D tách nền mạnh, nghiêng nhẹ năng động, dùng `measureText` tự co giãn chống tràn; **giữ trống hoàn toàn góc phải dưới** (`x > 80%`, `y > 82%`) cho nhãn thời lượng YouTube, đặt nhãn `MOCADOX` nhỏ gọn ở góc phải trên (`drawSafeBrandTag`).
+### 7.1. Công thức Thumbnail (`references/editorial.md` + `scripts/thumbnail_ctr_engine.cjs`)
+- **Thiết kế 16:9 ở độ phân giải `1920×1080` (tương thích xuất `1280×720` hoặc `1920×1080`) và thử 3 concept khác nhau** trước khi chốt.
+- **CẤM** thanh banner đen ngang kiểu PowerPoint, **CẤM** sao chép thumbnail tham chiếu, **CẤM** hình gây hiểu lầm.
+- **Điểm nhìn rõ trên điện thoại, ít chữ (`0–5` từ), tương phản cao, biểu cảm Rig V3.3 mạnh**: có thể dùng 1 hình ảnh nghịch lý trung tâm hoặc nhiều vật thể đại diện miễn vẫn đọc rõ ngay khi thu nhỏ; **không bắt buộc nền vàng/xanh hay một bố cục cố định**; giữ tạo hình `Mộc` Hair-v2 nhưng thay đổi pose, góc máy, hướng nhìn (`eyeGaze`) và tương tác linh hoạt giữa các tập.
+- **Giữ trống góc phải dưới** (`x > 80%`, `y > 82%`) cho nhãn thời lượng YouTube; mọi nhãn chữ phải đo `measureText` chống tràn.
 
-### 7.2. Cấu trúc Tăng trưởng & Định vị Kênh (Khóa cứng Tiếng Việt)
-- **Khóa 1 ngôn ngữ duy nhất (`brand.json`: `language: "vi"`)**: toàn bộ video, tiêu đề, mô tả, thumbnail và thoại chính dùng **Tiếng Việt** để thuật toán YouTube gom chuẩn 1 tệp khán giả; luôn xuất kèm **phụ đề Tiếng Anh (`EPxxx_en.srt`)** để phục vụ khán giả quốc tế mà không làm nhiễu thuật toán kênh.
-- **Thời lượng Long-form chuẩn 7–10 phút**: ưu tiên gom 3–5 ý cùng chủ đề thành tập **8–10 phút** (hoặc **7 phút cực chặt nhịp**) nhằm tối ưu *Session Watch Time* và mở quảng cáo giữa video (*mid-roll*).
-- **Phễu 3 Shorts dọc 9:16/tập (`scripts/build_shorts_9x16.py`)**: mỗi tập xuất kèm **3 clip Shorts 9:16 (`1080×1920`, `45–60s`)** cắt đúng 3 phân đoạn nghịch lý/hài nhất, có tiêu đề móc câu trên đầu, phụ đề tiếng Việt lớn rõ giữa vùng an toàn và thanh CTA kéo người xem sang tập đầy đủ trên kênh.
-- **Thay Outro tĩnh bằng Bridge End-Screen (`drawBridgeEndScreen`)**: ở 5 giây cuối, không cắt sang màn hình Outro tĩnh có nhạc đóng phim (tránh làm 70% khán giả tắt sớm); thay vào đó giữ Mộc sống động bên trái nói thẳng 1 câu dẫn kích thích tò mò và chỉ sang khung thẻ End-Screen YouTube bên phải để kéo lượt xem liên hoàn (*binge-watch*). Giữ `outro.mp4` V1 làm bản lưu trữ dự phòng.
+### 7.2. Cấu trúc Tăng trưởng & Định vị Kênh (Khóa mặc định Tiếng Việt)
+- **Khóa mặc định Tiếng Việt (`brand.json`: `language: "vi"`, `profile: moc-vi-8m`)**: hướng tới khán giả Việt Nam (16–35 tuổi), luôn xuất kèm **phụ đề Tiếng Anh (`EPxxx_en.srt`)** để phục vụ khán giả quốc tế mà không làm nhiễu thuật toán. Không tự ý xóa, ẩn hay đổi chế độ hiển thị video cũ (việc chuyển video tiếng Anh cũ sang Không công khai do chủ kênh tự quyết định; lưu ý video Không công khai không tính giờ xem công khai cho ngưỡng YPP).
+- **Thời lượng mục tiêu 8 phút (8–12 phút chỉ khi đủ chất liệu và được duyệt — không kéo dài giả tạo)**: theo cấu trúc giữ chân tại `references/editorial.md` (`0–3s` sự thật gây chú ý → `3–10s` nghịch lý → `10–20s` lời hứa → `<30s` vào câu chuyện 1 → câu 2–4 → cao trào → callback/kết mạnh) và nhịp `~180–240` shot nếu phù hợp.
+- **Phễu 3–5 Shorts dọc 9:16/tập (`scripts/build_shorts_9x16.py`)**: chỉ xuất khi đủ chất lượng, cắt đúng phân đoạn nghịch lý/hài nhất (`1080×1920`, `45–60s`), có tiêu đề móc câu trên đầu, phụ đề tiếng Việt lớn rõ giữa vùng an toàn và thanh CTA kéo về tập đầy đủ.
+- **Bridge End-Screen (`drawBridgeEndScreen`)**: ở 5 giây cuối dẫn trực tiếp sang video liên quan trên End-Screen YouTube để tối ưu xem liên hoàn (*binge-watch*); giữ `outro.mp4` V1 làm bản lưu trữ dự phòng.
+- **KPI thử nghiệm & Kiểm duyệt QA `/100`**: chấm và theo dõi đầy đủ theo `references/quality.md` (không coi KPI thử nghiệm là ngưỡng cứng của thuật toán, không hứa viral hay đảm bảo YPP).
 
 ### 7.3. Công thức Tiêu đề & Mô tả tự nhiên, kích thích tò mò (phong cách gần gũi kiểu kênh "Vui Vẻ")
 Áp dụng cho mọi tiêu đề & mô tả video dài lẫn Shorts tiếng Việt:
