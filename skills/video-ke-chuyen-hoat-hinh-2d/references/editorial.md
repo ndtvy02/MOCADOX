@@ -15,10 +15,27 @@ Ví dụ chuyển thể (chỉ dùng khi đúng nội dung):
 ## Thumbnail
 16:9, thiết kế 1920×1080; thử 3 concept. Có thể dùng nhiều vật thể đại diện nếu đọc rõ trên điện thoại; ưu tiên điểm nhìn rõ, ít chữ (0–5 từ), tương phản, biểu cảm mạnh. Không bắt buộc nền vàng/xanh hoặc bố cục cố định. Giữ tạo hình Mộc, thay đổi pose, góc máy, tương tác. Không sao chép thumbnail tham chiếu; không dùng hình gây hiểu lầm.
 
-## Giọng kể
-Tỷ lệ định hướng: 65% kiến thức, 20% hài/châm biếm, 10% liên tưởng bất ngờ, 5% tiếng lóng/meme. Không phải quota bắt buộc. Hài xuất phát từ sự thật, không chế giễu nạn nhân, không cố đùa mọi câu. Dùng deadpan, callback, so sánh đời thường, phản ứng nhân vật. Ví dụ: “Ủa, rồi ai duyệt cái ý tưởng này vậy?”, “Nghe rất thông minh, cho đến khi họ thực sự làm thử.” Không lặp thành câu cửa miệng máy móc.
+## Giọng kể & Công thức văn nói 4 nhịp (Bắt buộc cho 100% lời thoại mới)
+Tỷ lệ định hướng: 65% kiến thức, 20% hài/châm biếm, 10% liên tưởng bất ngờ, 5% tiếng lóng/meme (không phải quota cứng). Viết **100% bằng văn nói tự nhiên như một người bạn thông minh đang ngồi cà phê kể chuyện** — tuyệt đối **CẤM** giọng văn viết sách giáo khoa, văn dịch cứng hay kiểu MC sân khấu (*“Hôm nay chúng ta hãy cùng khám phá…”, “Điểm dừng chân đầu tiên là…”, “Qua đó ta thấy…”*).
 
-Ví dụ giọng kể: Ngày nay, đi mua đồ mà quên mang ví thì bạn có thể chuyển khoản. Nhưng nếu sống trên đảo Yap ngày xưa, cái ví của bạn có khi nặng vài tấn. Người dân ở đây từng sử dụng những tảng đá khổng lồ làm tiền. Điều thú vị là quyền sở hữu có thể thay đổi mà không cần di chuyển đá. Nghe hơi quen với thời đại chuyển khoản bây giờ nhỉ? (Xác minh chi tiết trước khi sản xuất.)
+### 1. Luật văn nói tự nhiên & xưng hô ngang hàng
+- **Mở đầu đời thường, vào thẳng chuyện sau 10–20s:** mở bằng một câu rủ rỉ/tự hỏi gần gũi (*“Ê nhá, nếu mà…”, “Thử nghĩ mà xem…”*), có thể tự thừa nhận tỉnh bơ trước khi bẻ lái vào chủ đề.
+- **Xưng hô thân mật:** xưng `tôi`, gọi người xem là `anh em` / `mình` / `bạn`; gọi nhân vật lịch sử như người quen gần gũi (`ông này`, `bà này`, `ông kia`, `hai vợ chồng nhà này`) thay vì mỹ từ hàn lâm.
+- **Từ đệm văn nói đúng nhịp thở (dùng tiết chế, tự nhiên):** `nhá`, `ấy`, `phết`, `đấy`, `nhỉ`, `chứ`, `cơ`, `xong rồi`, `tức là`, `cơ mà`, `thành ra là`. Xen kẽ câu dài – câu ngắn, đôi khi tự vặn lại chính mình rồi gật gù.
+- **Sạch quảng cáo (Xanh tiền `answer/6162278`):** giữ nguyên độ đời thường và độ lầy nhưng **tránh từ thô tục nặng**; thay bằng từ ngang lực an toàn (*chịu thật, đỉnh thật sự, choáng thật, quá gắt, tốn kém phết, hơi xấu tính một tí*).
+
+### 2. Công thức 4 nhịp cho MỌI câu chuyện
+1. **Nhịp 1 — Đặt sự thật lịch sử cực gọn (1–2 câu):** nói thẳng chuyện gì đã xảy ra, không nhồi năm tháng khô khan.
+2. **Nhịp 2 — Bóc tách hậu cần / con số thực tế:** tính nhẩm chi phí, công sức, số người, quy mô thật để người nghe tự thấy sự cồng kềnh hoặc vô lý.
+3. **Nhịp 3 — Quy đổi thẳng về đời sống hiện đại (16–35 tuổi):** so sánh trực diện với trải nghiệm quen thuộc ngày nay (đi làm văn phòng, uống trà sữa, chuyển khoản, quán cà phê, đồng hồ, mạng xã hội…).
+4. **Nhịp 4 — Chốt tỉnh bơ (Deadpan Drop 1–5 từ) hoặc Hoài nghi nguồn sử:** buông một câu bình luận cực ngắn (*“Ok, chất chơi đấy.”*, *“Tốn kém thế nhỉ.”*, *“Nghe hơi điêu nhưng có thật.”*), hoặc vặn ngược lại logic/nguồn tư liệu để vừa gây cười vừa tách bạch rõ **sự thật vs. giai thoại**.
+
+### 3. Chuyển cảnh móc xích & Callback (CẤM đếm “Số 1, Số 2, Số 3”)
+- Mọi phân cảnh nối nhau bằng **1 chi tiết chung** hoặc **1 cú đối lập/lật ngược** (*“Mấy ông bà vừa rồi ít nhất còn vì… Còn có kiểu ngược hẳn lại…”*).
+- Tận dụng **callback** nhắc lại nhân vật/chi tiết ở đầu video để tạo dòng chảy liền mạch và cảm giác thông minh.
+- Hài xuất phát từ sự thật, không chế giễu nạn nhân, không giảng đạo dài dòng, không lặp câu cửa miệng máy móc.
+
+Ví dụ giọng kể: Ê nhá, bây giờ anh em đi mua đồ mà quên ví thì rút điện thoại chuyển khoản cái rẹt là xong đúng không? Cơ mà nếu sống trên đảo Yap ngày xưa ấy, cái ví của bạn có khi nặng tận vài tấn đá. Người ở đây từng dùng hẳn những tảng đá khổng lồ để làm tiền. Mà cái ảo nhất là lúc mua bán xong, họ chả thèm khiêng đá đi đâu cả — cứ để nguyên ngoài sân rồi cả làng tự nhớ với nhau là đá này đổi chủ rồi. Nghe quen phết đấy chứ, khác gì sổ cái chuyển khoản thời nay đâu. (Xác minh chi tiết trước khi sản xuất.)
 
 ## Cấu trúc 8 phút
 0–3s: sự thật gây chú ý; 3–10s: nghịch lý; 10–20s: lời hứa nội dung; trước 30s: vào câu chuyện. Không intro logo dài hoặc CTA sớm. 30s–2:00 câu chuyện 1; 2:00–3:30 câu 2; 3:30–5:00 câu 3; 5:00–6:20 câu 4; 6:20–7:40 cao trào; 7:40–8:00 callback/kết. Điều chỉnh theo nội dung. Mỗi phần có bối cảnh, giải thích, twist, hài và chuyển tiếp. Câu cuối thuộc nhóm mạnh nhất.
