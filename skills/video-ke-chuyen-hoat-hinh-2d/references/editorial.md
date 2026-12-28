@@ -12,13 +12,22 @@ Ví dụ chuyển thể (chỉ dùng khi đúng nội dung):
 - Những nghiên cứu khoa học vô tri từng thực sự đoạt giải
 - Những cách đọc sách mà không cần mở sách
 
-## Thumbnail (Chiến lược A/B Test CTR từ EP014)
-16:9, thiết kế `1920×1080`; bắt buộc xuất **3 concept** khác biệt để chạy **Test & Compare (A/B Test)** trên YouTube Studio:
-1. **Concept A — Chữ cực ngắn (`2–3 từ`):** Tập trung 1 nghịch lý thị giác mạnh + biểu cảm Rig V3.3 phóng đại, dễ đọc tức thì trên điện thoại.
-2. **Concept B — `0 chữ` (kiểu "Mộc hóa trang + Vòng tròn tư liệu thật"):** Nhân vật Mộc (hoặc dàn Hair-v2) hóa trang đúng vai trung tâm + các vòng tròn ảnh tư liệu thật/đạo cụ sắc nét xếp gọn trên **nền trắng `#FFFFFF` tương phản mạnh với Dark Mode** hoặc **nền chủ đề đậm kịch tính**, để tiêu đề gánh 100% phần chữ.
-3. **Concept C — Nghịch lý/Đối đầu khác:** Đổi góc máy, bố cục hoặc tương tác giữa 2 nhân vật Hair-v2.
+## Thumbnail (Chuẩn V8 Editorial — Thần thái Kênh Triệu View Lâu Năm)
+16:9, thiết kế `1920×1080`, mục tiêu **kéo khán giả lạnh (người lạ chưa biết kênh) bấm ngay trong 0,2 giây** mà **0% nhìn như vẽ bằng code & 0% sao chép `@VuiVe`**.
 
-Giữ tạo hình Hair-v2 nguyên bản, góc phải dưới sạch cho mốc thời lượng YouTube, cấm thanh banner đen PowerPoint, không sao chép thumbnail tham chiếu và không dùng hình gây hiểu lầm.
+### 5 nguyên tắc thiết kế bắt buộc của chuẩn V8 Editorial
+1. **Ảnh tư liệu gốc siêu nét (`>=960px–2000px`):** Tải ảnh gốc độ phân giải cao (Wikimedia Commons / tư liệu sạch bản quyền), **tuyệt đối cấm phóng to ảnh cắt mờ**; xử lý đen trắng tương phản cao kiểu ảnh phim bạc (`toArchivalBW`) kết hợp hạt phim 35mm mịn (`applyFineFilmGrain`).
+2. **Kỷ luật màu sắc & bố cục biên tập:** Chỉ dùng **1 màu nhấn duy nhất** (Đỏ thẫm hồ sơ `#D91E36` hoặc Vàng đồng `#F2B830`) trên nền đen mờ `#0B0D12` hoặc giấy tạp chí kem ấm `#F4EFE4`.
+3. **Cấm hiệu ứng "kênh mới làm":** Tuyệt đối **KHÔNG** vẽ hào quang nổi khối/viền phát sáng quanh nhân vật, **KHÔNG** dùng mũi tên đỏ neon lòe loẹt, **KHÔNG** dùng thanh banner đen PowerPoint, **KHÔNG** xoay nghiêng chữ hoạt hình viền dày, và **KHÔNG** vẽ icon hình học code đơn giản.
+4. **Chữ thẳng `0°` tối giản & Thanh che mắt đỏ (`drawCensorBar`):** Đặt thanh đỏ phẳng cắt ngang mắt nhân vật/tâm điểm nghịch lý (mang 1–3 từ hoặc con số gây sốc như `$9,000,000,000`, `GIẢ 100%`, `ĐẤT NƯỚC ẢO`); chữ tiêu đề phụ đặt thẳng hàng `0°`, gọn gàng, khoảng thở rộng.
+5. **Mộc Hair-v2 đặt phẳng làm dấu ấn kênh:** Nhân vật Mộc (hoặc dàn Hair-v2 hóa trang đúng tập) đặt phẳng sắc nét ở góc/cột trái nhìn về phía tâm điểm nghịch lý (`skeptical` / `smug`, miệng nguyên bản Hair-v2), không hào quang giả tạo.
+
+### Bộ 3 Concept A/B/C Test bắt buộc cho YouTube Studio (*Test & Compare*)
+1. **V8-A — *4-Panel Redacted Lineup (Tối):*** 3–4 lát cắt dọc ảnh tư liệu gốc siêu nét kèm thanh che mắt đỏ sắc lẹm + năm mốc tối giản + chữ thẳng `2–3` từ + Mộc Hair-v2 ló mặt góc dưới trái.
+2. **V8-B — *Single-Face Documentary Minimalism (Tối):*** 1 chân dung/vật thể gốc siêu nét chiếm 60% bên phải hòa vào nền đen mờ `#0B0D12` + thanh đỏ ngang mắt mang con số nghịch lý + 2 từ chốt thẳng bên trái + Mộc Hair-v2 đặt phẳng góc dưới trái.
+3. **V8-C — *Editorial Magazine Cover (Sáng — Giấy kem `#F4EFE4`):*** Phong cách bìa tạp chí *Vox / The New Yorker* (nổi bật tuyệt đối trên Dark Mode YouTube mà 0% giống `@VuiVe`): cột trái Mộc Hair-v2 cao rõ nét, cột phải 2–3 khung ảnh tư liệu đen trắng che mắt đỏ + 1 dòng chữ gắt (`GIẢ 100%.` + 1 câu phụ tinh tế).
+
+Giữ góc phải dưới sạch cho mốc thời lượng YouTube; không dùng hình gây hiểu lầm.
 
 ## Giọng kể & Công thức văn nói 4 nhịp (Bắt buộc cho 100% lời thoại mới)
 Tỷ lệ định hướng: 65% kiến thức, 20% hài/châm biếm, 10% liên tưởng bất ngờ, 5% tiếng lóng/meme (không phải quota cứng). Viết **100% bằng văn nói tự nhiên như một người bạn thông minh đang ngồi cà phê kể chuyện** — tuyệt đối **CẤM** giọng văn viết sách giáo khoa, văn dịch cứng hay kiểu MC sân khấu (*“Hôm nay chúng ta hãy cùng khám phá…”, “Điểm dừng chân đầu tiên là…”, “Qua đó ta thấy…”*).

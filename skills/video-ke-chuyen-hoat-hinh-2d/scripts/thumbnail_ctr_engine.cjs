@@ -9,7 +9,7 @@
 // - Includes drawBridgeEndScreen() replacing static 5s Outros with live next-video lead-ins!
 
 const path = require('path');
-const { GlobalFonts } = require('/Users/elank/.gemini/config/plugins/mocadox/bundle/node_modules/@napi-rs/canvas');
+const { createCanvas, GlobalFonts } = require('/Users/elank/.gemini/config/plugins/mocadox/bundle/node_modules/@napi-rs/canvas');
 const cine = require('./cinematic_engine.cjs');
 
 let _fontsLoaded = false;
@@ -288,6 +288,76 @@ function drawCircleBadge(ctx, imgOrDrawFn, cx, cy, r, {
   ctx.restore();
 }
 
+// ============================================================================
+// V8 EDITORIAL HELPERS (Veteran Million-View Documentary Thumbnail Standard)
+// - High-contrast silver-gelatin archival monochrome (toArchivalBW)
+// - Flat matte crimson redaction bar across eyes/paradox (drawCensorBar)
+// - Authentic subtle 35mm film grain (applyFineFilmGrain)
+// ============================================================================
+function toArchivalBW(img, { contrast = 1.30, brightness = -5, warmTint = 0 } = {}) {
+  const c = createCanvas(img.width, img.height);
+  const ctx = c.getContext('2d');
+  ctx.drawImage(img, 0, 0);
+  const id = ctx.getImageData(0, 0, c.width, c.height);
+  const d = id.data;
+  for (let i = 0; i < d.length; i += 4) {
+    let l = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    l = Math.max(0, Math.min(255, (l - 128) * contrast + 128 + brightness));
+    d[i] = Math.min(255, l + warmTint * 10);
+    d[i + 1] = Math.min(255, l + warmTint * 4);
+    d[i + 2] = Math.max(0, l - warmTint * 8);
+  }
+  ctx.putImageData(id, 0, 0);
+  return c;
+}
+
+function drawCensorBar(ctx, cx, cy, w, h, text = '', {
+  bg = '#D91E36',
+  fg = '#FFFFFF',
+  rot = -0.018,
+  fontSize = 42,
+} = {}) {
+  ensureThumbFonts();
+  const family = GlobalFonts.has('MocadoxDisplay') ? 'MocadoxDisplay' : 'Arial Black, sans-serif';
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(rot);
+  ctx.fillStyle = bg;
+  ctx.fillRect(-w / 2, -h / 2, w, h);
+  if (text) {
+    let sz = fontSize;
+    ctx.font = `900 ${sz}px "${family}"`;
+    while (ctx.measureText(text).width > w - 24 && sz > 18) {
+      sz -= 2;
+      ctx.font = `900 ${sz}px "${family}"`;
+    }
+    ctx.fillStyle = fg;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, 0, 2);
+  }
+  ctx.restore();
+}
+
+function applyFineFilmGrain(ctx, W, H, alpha = 0.04) {
+  const g = createCanvas(320, 180);
+  const gctx = g.getContext('2d');
+  const id = gctx.createImageData(320, 180);
+  const d = id.data;
+  let s = 1337;
+  for (let i = 0; i < d.length; i += 4) {
+    s = (s * 16807) % 2147483647;
+    const v = s & 255;
+    d[i] = d[i + 1] = d[i + 2] = v;
+    d[i + 3] = Math.round(255 * alpha);
+  }
+  gctx.putImageData(id, 0, 0);
+  ctx.save();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(g, 0, 0, W, H);
+  ctx.restore();
+}
+
 module.exports = {
   ensureThumbFonts,
   drawHighCtrBackdrop,
@@ -295,5 +365,8 @@ module.exports = {
   drawCharacterRimGlow,
   drawSafeBrandTag,
   drawCircleBadge,
+  toArchivalBW,
+  drawCensorBar,
+  applyFineFilmGrain,
   drawBridgeEndScreen,
 };
