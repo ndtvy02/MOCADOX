@@ -242,11 +242,58 @@ function drawBridgeEndScreen(ctx, charFn, W, H, t, {
   cine.applyPaperGrain(ctx, W, H, { opacity: 0.34, boilFrame: Math.floor(t * 7.5) });
 }
 
+// Draw a crisp circular archival/prop badge (for EP014+ Zero-Text A/B Test Thumbnails!)
+function drawCircleBadge(ctx, imgOrDrawFn, cx, cy, r, {
+  ringColor = '#23171D',
+  ringWidth = 8,
+  bgColor = '#FFFDF8',
+  shadow = true,
+  microLabel = '',
+  labelColor = '#181014',
+} = {}) {
+  ensureThumbFonts();
+  const boldFam = GlobalFonts.has('MocadoxBold') ? 'MocadoxBold' : 'Arial, sans-serif';
+  ctx.save();
+  if (shadow) {
+    ctx.fillStyle = 'rgba(10, 14, 22, 0.28)';
+    ctx.beginPath(); ctx.arc(cx + 5, cy + 7, r + ringWidth * 0.5, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = bgColor;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, r - 2, 0, Math.PI * 2); ctx.clip();
+  if (typeof imgOrDrawFn === 'function') {
+    imgOrDrawFn(ctx, cx, cy, r);
+  } else if (imgOrDrawFn && imgOrDrawFn.width && imgOrDrawFn.height) {
+    const ir = imgOrDrawFn.width / imgOrDrawFn.height;
+    const d = r * 2;
+    let dw = d, dh = d;
+    if (ir > 1) dw = d * ir; else dh = d / ir;
+    ctx.drawImage(imgOrDrawFn, cx - dw / 2, cy - dh / 2, dw, dh);
+  }
+  ctx.restore();
+
+  ctx.strokeStyle = ringColor;
+  ctx.lineWidth = ringWidth;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+
+  if (microLabel) {
+    ctx.fillStyle = labelColor;
+    ctx.font = `700 20px "${boldFam}"`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText(microLabel, cx, cy + r + 10);
+  }
+  ctx.restore();
+}
+
 module.exports = {
   ensureThumbFonts,
   drawHighCtrBackdrop,
   drawPunchyHeadline,
   drawCharacterRimGlow,
   drawSafeBrandTag,
+  drawCircleBadge,
   drawBridgeEndScreen,
 };

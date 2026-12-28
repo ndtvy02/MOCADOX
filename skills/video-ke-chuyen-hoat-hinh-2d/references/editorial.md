@@ -12,8 +12,13 @@ Ví dụ chuyển thể (chỉ dùng khi đúng nội dung):
 - Những nghiên cứu khoa học vô tri từng thực sự đoạt giải
 - Những cách đọc sách mà không cần mở sách
 
-## Thumbnail
-16:9, thiết kế 1920×1080; thử 3 concept. Có thể dùng nhiều vật thể đại diện nếu đọc rõ trên điện thoại; ưu tiên điểm nhìn rõ, ít chữ (0–5 từ), tương phản, biểu cảm mạnh. Không bắt buộc nền vàng/xanh hoặc bố cục cố định. Giữ tạo hình Mộc, thay đổi pose, góc máy, tương tác. Không sao chép thumbnail tham chiếu; không dùng hình gây hiểu lầm.
+## Thumbnail (Chiến lược A/B Test CTR từ EP014)
+16:9, thiết kế `1920×1080`; bắt buộc xuất **3 concept** khác biệt để chạy **Test & Compare (A/B Test)** trên YouTube Studio:
+1. **Concept A — Chữ cực ngắn (`2–3 từ`):** Tập trung 1 nghịch lý thị giác mạnh + biểu cảm Rig V3.3 phóng đại, dễ đọc tức thì trên điện thoại.
+2. **Concept B — `0 chữ` (kiểu "Mộc hóa trang + Vòng tròn tư liệu thật"):** Nhân vật Mộc (hoặc dàn Hair-v2) hóa trang đúng vai trung tâm + các vòng tròn ảnh tư liệu thật/đạo cụ sắc nét xếp gọn trên **nền trắng `#FFFFFF` tương phản mạnh với Dark Mode** hoặc **nền chủ đề đậm kịch tính**, để tiêu đề gánh 100% phần chữ.
+3. **Concept C — Nghịch lý/Đối đầu khác:** Đổi góc máy, bố cục hoặc tương tác giữa 2 nhân vật Hair-v2.
+
+Giữ tạo hình Hair-v2 nguyên bản, góc phải dưới sạch cho mốc thời lượng YouTube, cấm thanh banner đen PowerPoint, không sao chép thumbnail tham chiếu và không dùng hình gây hiểu lầm.
 
 ## Giọng kể & Công thức văn nói 4 nhịp (Bắt buộc cho 100% lời thoại mới)
 Tỷ lệ định hướng: 65% kiến thức, 20% hài/châm biếm, 10% liên tưởng bất ngờ, 5% tiếng lóng/meme (không phải quota cứng). Viết **100% bằng văn nói tự nhiên như một người bạn thông minh đang ngồi cà phê kể chuyện** — tuyệt đối **CẤM** giọng văn viết sách giáo khoa, văn dịch cứng hay kiểu MC sân khấu (*“Hôm nay chúng ta hãy cùng khám phá…”, “Điểm dừng chân đầu tiên là…”, “Qua đó ta thấy…”*).
@@ -37,8 +42,8 @@ Tỷ lệ định hướng: 65% kiến thức, 20% hài/châm biếm, 10% liên 
 
 Ví dụ giọng kể: Ê nhá, bây giờ anh em đi mua đồ mà quên ví thì rút điện thoại chuyển khoản cái rẹt là xong đúng không? Cơ mà nếu sống trên đảo Yap ngày xưa ấy, cái ví của bạn có khi nặng tận vài tấn đá. Người ở đây từng dùng hẳn những tảng đá khổng lồ để làm tiền. Mà cái ảo nhất là lúc mua bán xong, họ chả thèm khiêng đá đi đâu cả — cứ để nguyên ngoài sân rồi cả làng tự nhớ với nhau là đá này đổi chủ rồi. Nghe quen phết đấy chứ, khác gì sổ cái chuyển khoản thời nay đâu. (Xác minh chi tiết trước khi sản xuất.)
 
-## Cấu trúc 8 phút
-0–3s tò mò → 3–8s nghịch lý → 8–15s hé đáp án → 15–25s câu hỏi mới → 25–30s vào chuyện chính. 30s–2:00 câu chuyện 1; 2:00–3:30 câu 2; 3:30–5:00 câu 3; 5:00–6:20 câu 4; 6:20–7:40 cao trào; 7:40–8:00 callback/kết. Điều chỉnh theo nội dung. Mỗi phần có bối cảnh, giải thích, twist, hài và chuyển tiếp. Câu cuối thuộc nhóm mạnh nhất.
+## Cấu trúc 8 phút (Hook tốc độ cao & Thế mạnh hoạt hình 2D Hair-v2)
+**`00:00–00:03` khớp trực tiếp hình ảnh Thumbnail** (tạo cảm giác "đúng hàng" ngay lập tức, giảm thoát 5s đầu) → `00:03–00:08` nghịch lý gây tò mò → **cắt thẳng vào Ví dụ / Câu chuyện 1 trước giây thứ `20–25`** kèm ngay **1 câu cà khịa đời thường sắc gọn** (không kéo dài mở bài lan man). Toàn bộ các phân cảnh tiếp theo (`0:25–2:00` câu chuyện 1; `2:00–3:30` câu 2; `3:30–5:00` câu 3; `5:00–6:20` câu 4; `6:20–7:40` cao trào; `7:40–8:00` callback/Bridge End-Screen) khai thác trọn thế mạnh **hoạt hình 2D 5 nhân vật Hair-v2 tự đóng vai thật theo cốt truyện** trên bối cảnh 3 lớp sống động (giữ vùng nhân vật sạch, không đè chữ lên mặt). Điều chỉnh linh hoạt theo chất liệu. Câu cuối thuộc nhóm mạnh nhất.
 
 ## Ngân hàng ý tưởng (chưa xác minh)
 1. Những công việc lmao nhất từng tồn tại trong lịch sử
