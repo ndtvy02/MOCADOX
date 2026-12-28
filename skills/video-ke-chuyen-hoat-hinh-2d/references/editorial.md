@@ -49,6 +49,14 @@ Tỷ lệ định hướng: 65% kiến thức, 20% hài/châm biếm, 10% liên 
 - Tận dụng **callback** nhắc lại nhân vật/chi tiết ở đầu video để tạo dòng chảy liền mạch và cảm giác thông minh.
 - Hài xuất phát từ sự thật, không chế giễu nạn nhân, không giảng đạo dài dòng, không lặp câu cửa miệng máy móc.
 
+### 4. Luật khử 100% mùi AI cho ElevenLabs (Bắt buộc — Giọng người thật kiểu `@VuiVe`)
+Mục tiêu: thả văn bản vào ElevenLabs là đọc ra **giọng người Việt thật 100%**, không cứng, không "diễn", không mùi ChatGPT/AI.
+- **Tách câu ngắn + ngắt đúng chỗ thở:** Mỗi câu chỉ dài **1–2 nhịp thở (`8–16` chữ)**, dùng dấu `.` và `,` tự nhiên (tuyệt đối **cấm câu dài ngoằng dùng dấu gạch ngang `—`** và **cấm cấu trúc đối xứng kiểu AI** như *"Giả sử bây giờ..."*, *"Thực tế là suốt..."*, *"Không chỉ A mà còn B"*, *"Mà đỉnh cao nhất phải kể tới..."*). Xen kẽ câu hỏi tự nhiên (`đúng không?`, `nhỉ?`) và vài câu phản ứng cực ngắn (`Thật luôn.`, `Ảo phết.`, `Chịu thật.`).
+- **Tự ngập ngừng nhẹ 1–2 chỗ rất đời:** Chêm tự nhiên các cụm tự nghĩ thành tiếng như *"nghe nó cứ bị vô lý ấy nhỉ"*, *"thực ra hồi đầu tôi nghe tôi cũng bảo điêu"*, *"xong lúc tra lại thì... ừ, có thật"* để xóa sạch cảm giác AI đọc bài.
+- **Không đọc năm tháng hay con số quá dày liên tục:** Viết thành chữ và phiên âm mềm ở những chỗ giọng Việt ElevenLabs dễ vấp (ví dụ: `bốn lăm ngày`, `chín tỷ đô`, `phây-búc`, `Luân Đôn`, `Xi-Ai-Ây`).
+- **Hook mẫu đã duyệt (Mẫu 2 — Vào thẳng vấn đề, cà khịa nhẹ, giữ người lạ cực tốt):**
+  > *"Anh em có bao giờ tự hỏi là sao mấy người cực kỳ giỏi, cực kỳ giàu, lại vẫn bị lừa mấy quả nghe rất là... ngây thơ không? Kiểu mình ngồi ngoài nghe kể lại thì thấy lộ liễu vãi, thế mà hồi đấy cả trăm ông tỷ phú vẫn xếp hàng đưa tiền. Thậm chí có bà chế ra cái hộp xét nghiệm chả chạy được cái gì cả, mà vẫn lừa cả nước Mỹ định giá lên tận chín tỷ đô. Nghe nó cứ bị vô lý ấy nhỉ? Nhưng mà hôm nay mình thử bóc bốn quả lừa to nhất lịch sử ra xem, bọn họ nói kiểu gì mà mấy ông tiến sĩ cũng tin sái cổ được."*
+
 Ví dụ giọng kể: Ê nhá, bây giờ anh em đi mua đồ mà quên ví thì rút điện thoại chuyển khoản cái rẹt là xong đúng không? Cơ mà nếu sống trên đảo Yap ngày xưa ấy, cái ví của bạn có khi nặng tận vài tấn đá. Người ở đây từng dùng hẳn những tảng đá khổng lồ để làm tiền. Mà cái ảo nhất là lúc mua bán xong, họ chả thèm khiêng đá đi đâu cả — cứ để nguyên ngoài sân rồi cả làng tự nhớ với nhau là đá này đổi chủ rồi. Nghe quen phết đấy chứ, khác gì sổ cái chuyển khoản thời nay đâu. (Xác minh chi tiết trước khi sản xuất.)
 
 ## Cấu trúc 8 phút (Hook tốc độ cao & Thế mạnh hoạt hình 2D Hair-v2)
