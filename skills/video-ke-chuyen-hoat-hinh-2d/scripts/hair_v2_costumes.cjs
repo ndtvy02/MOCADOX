@@ -57,7 +57,8 @@ function loadHairV2WithCostumes(hairDrawPath) {
     headTilt=0,torsoLean=0,squash=0,headScaleX=1,headScaleY=1,bodySkew=0,
     walkPhase=0,walkAmp=0,sit=0,leftLeg=0,rightLeg=0,
     viseme='rest',mouthOpen=0,
-    outfit='default',glasses=false,eyetrack=false,headphones=false,gradCap=false,topHat=false,veil=false,hideBeanie=false
+    outfit='default',glasses=false,eyetrack=false,headphones=false,gradCap=false,topHat=false,veil=false,hideBeanie=false,
+    leftProp=null,rightProp=null,leftArmLen=1,rightArmLen=1
   }={}){`;
   if (!src.includes(oldSig)) throw new Error('hair_v2_costumes V3.3: signature anchor mismatch');
   src = src.replace(oldSig, newSig);
@@ -93,8 +94,9 @@ p('M-13 20L-13 0Q-11 -14 1 -14Q13 -14 14 1L14 20Z',top,3);line(-11,15,12,15,1.8,
   const newArm = `function arm(j){
 if(hold||(j<0&&hideRight)||(j>0&&hideLeft))return;
 let x=j*44*v-4*s,walkSwing=walkAmp>0?j*sin(walkPhase)*0.34*walkAmp:0,ang=(j<0?right:left)+walkSwing
+let aLen=j<0?rightArmLen:leftArmLen,handY=44*aLen,propFn=j<0?rightProp:leftProp
 group(x,79,1,-j*ang,()=>{
-box(-10,1,20,47,skin,10,3);e(0,44,11,12,skin,3);box(-8,30,16,11,skin,1,0);p('M-4 43 Q0 39 5 43',null,1.6)
+box(-10,1,20,3+handY,skin,10,3);e(0,handY,11,12,skin,3);box(-8,handY-14,16,11,skin,1,0);if(!propFn)p('M-4 '+(handY-1)+' Q0 '+(handY-5)+' 5 '+(handY-1),null,1.6)
 if(outfit==='scientist'||outfit==='doctor'){
  p('M-13 36L-13 0Q-11 -14 1 -14Q13 -14 14 1L14 36Z','#FBFDFC',3);line(-11,31,12,31,2,'#C7D6D8')
 }else if(outfit==='engineer'){
@@ -116,6 +118,12 @@ if(outfit==='scientist'||outfit==='doctor'){
  p('M-13 35L-13 0Q-11 -14 1 -14Q13 -14 14 1L14 35Z',vc,3);box(-13,27,26,9,'#EFE3C8',2,2.2)
 }else{
  p('M-13 20L-13 0Q-11 -14 1 -14Q13 -14 14 1L14 20Z',top,3);line(-11,15,12,15,1.8,'#ffffff60')
+}
+if(typeof propFn==='function'){
+ c.save();c.translate(0,handY);c.rotate(j*ang);
+ propFn(c,{side:j,armAngle:-j*ang});
+ c.restore();
+ e(-j*2,handY+1,6.5,5.2,skin,2.4);
 }
 })}`;
   if (!src.includes(oldArm)) throw new Error('hair_v2_costumes V3.3: arm anchor mismatch');
