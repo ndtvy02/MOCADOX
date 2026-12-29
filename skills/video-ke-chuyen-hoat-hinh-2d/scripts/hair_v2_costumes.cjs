@@ -40,7 +40,7 @@ function getSleeveColor(id, outfit = 'default') {
   if (outfit === 'groom') return '#25394D';
   if (outfit === 'wedding_guest') return (id === 'june' || id === 'lina') ? '#D99379' : '#4A8396';
   if (outfit === 'victorian') return id === 'theo' ? '#5A313B' : id === 'june' ? '#3B4D50' : '#3E363B';
-  return id === 'moc' ? '#79b3a3' : id === 'lina' ? '#e07a5f' : id === 'theo' ? '#5b8fa8' : id === 'june' ? '#d4a359' : '#6c8b74';
+  return id === 'moc' ? '#83B6A5' : id === 'lina' ? '#b75846' : id === 'theo' ? '#709bb7' : id === 'june' ? '#ebae45' : '#9783ad';
 }
 
 function loadHairV2WithCostumes(hairDrawPath) {
