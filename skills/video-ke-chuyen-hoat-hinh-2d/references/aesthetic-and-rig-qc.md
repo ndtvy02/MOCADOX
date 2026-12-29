@@ -1,4 +1,4 @@
-# Tiêu chuẩn Thẩm mỹ cao, Rig V3.3, Đạo diễn Hình ảnh V3.4 & Quy chuẩn Tiếng Việt V3.6 (MOCADOX V3.6)
+# Tiêu chuẩn Thẩm mỹ cao, Rig V3.9, Đạo diễn Hình ảnh V3.4 & Quy chuẩn Tiếng Việt (MOCADOX V3.9)
 
 Tài liệu này là tiêu chuẩn mỹ thuật và kỹ thuật bắt buộc cho mọi tập MOCADOX, được đúc kết trực tiếp từ các đợt phê bình mỹ thuật thực tế (EP004 → EP006). Mục tiêu là đạt **tính thẩm mỹ đồng bộ cao**, **đạo cụ và minh hoạ chi tiết dễ hiểu đúng bản chất kịch bản**, **tương tác nhân vật thật và tự nhiên**, **tuyệt đối không thêm nhân vật ngoài bộ Hair-v2**, **không có lỗi tay chân/vật lý/chồng layer thô**, và **giữ phong cách hoạt hình 2D cách điệu rõ rệt để tối ưu an toàn AI Disclosure** theo chính sách YouTube.
 
@@ -36,13 +36,15 @@ Tài liệu này là tiêu chuẩn mỹ thuật và kỹ thuật bắt buộc ch
   - **Tai nghe (`headphones`)**: chụp tai đặt đúng toạ độ hai tai (`y = 16`, `79·sin(a ± 1.39)`), vòng chụp ôm sát đỉnh đầu.
   - **Mũ (`topHat`, `gradCap`)**: ôm sát đỉnh đầu theo đường cong đầu, không che mắt hay bay lơ lửng; khi `Sam` đội mũ cổ trang/tốt nghiệp hoặc đặt `hideBeanie: true`, tự động ẩn mũ len hiện đại.
 
-### 3.1. Bộ điều khiển diễn xuất Rig V3.3 (bắt buộc khai thác trong mọi tập mới)
-Mở rộng sạch trong bộ nhớ qua `scripts/hair_v2_costumes.cjs` (100% tương thích ngược V3.1/V3.2):
+### 3.1. Bộ điều khiển diễn xuất Rig V3.9 (bắt buộc khai thác trong mọi tập mới)
+Mở rộng sạch trong bộ nhớ qua `scripts/hair_v2_costumes.cjs` (100% tương thích ngược V3.1–V3.8):
 1. **Liếc mắt (`eyeGazeX`, `eyeGazeY` trong `-1..1`)**: tự bật tròng trắng cắt nét + con ngươi xoay hướng để nhân vật liếc ngang (*side-eye*), nhìn thẳng vào đạo cụ hoặc giao tiếp ánh mắt thật với bạn diễn.
-2. **Mí mắt châm biếm & biểu cảm trưởng thành (`eyelid`, `eyelidL`, `eyelidR`, `eyelidTilt`, `browL`, `browR`)**: hỗ trợ sẵn các preset hài châm biếm `deadpan`, `skeptical` (1 mí khép, 1 mày nhướng), `smug`, `sideeye`, `tired`, `angry`, `confused` bên cạnh `smile`/`joy`/`wow`/`frown`/`flat`/`talk`.
-3. **Nghiêng đầu, ngả thân & nhún bật khóa chân (`headTilt`, `torsoLean`, `squash`)**: đầu xoay quanh khớp cổ `(0, 58)` (tóc dài sau lưng và voan cô dâu tự xoay theo với độ trễ mềm `0.85×`), thân xoay quanh eo `(0, 114)`, và `squash` co giãn quanh mặt đất `y=162` để chân không bao giờ rời sàn.
-4. **Khớp bước chân đi bộ & tư thế ngồi (`walkPhase`, `walkAmp`, `sit`, `leftLeg`, `rightLeg`)**: tạo chu kỳ bước đi thật kèm đánh tay ngược chiều và nhún thân tự nhiên (`walkBob`), hoặc chuyển mượt sang tư thế ngồi ghế (`sit=1`) — chấm dứt hoàn toàn kiểu "trượt rối giấy".
-5. **Lip-sync 8 khẩu hình từ âm thanh WAV thực tế (`viseme`: `rest`/`M`/`A`/`E`/`I`/`O`/`U`/`FV`, `mouthOpen`, hàm `extractLipSyncFromWav(wavPath, fps=30)`)**: tự phân tích RMS & zero-crossing từ `voiceover_48k.wav` không cần thư viện ngoài, giữ nhịp `on-twos` (15 pose/giây) cho khẩu hình tự nhiên, không rung giật.
+2. **Mí mắt châm biếm & 7 Biểu cảm Studio Native + `sip` (`eyelid`, `eyelidL`, `eyelidR`, `eyelidTilt`, `browL`, `browR`)**: hỗ trợ trọn bộ biểu cảm thẩm mỹ cắt bóng gọn dưới mái tóc `shock_pinpoint`, `dread_gloom`, `smug_sly`, `cringe_polite`, `spit_squeeze`, `rage_slam`, `deadpan_done`, `sip` cùng `deadpan`, `skeptical`, `smug`, `sideeye`, `tired`, `angry`, `confused`, `smile`, `joy`, `wow`, `frown`, `flat`, `talk`.
+3. **Nghiêng đầu, ngả thân, biến dạng hài & nhún bật khóa chân (`headTilt`, `torsoLean`, `squash`, `headScaleX`, `headScaleY`, `bodySkew`)**: đầu xoay quanh khớp cổ `(0, 58)` (tóc dài sau lưng và voan cô dâu tự xoay theo với độ trễ mềm `0.85×`), thân xoay quanh eo `(0, 114)`, và `squash`/`bodySkew` khóa chặt quanh mặt đất `y=162` để chân không bao giờ rời sàn.
+4. **Cánh tay 2 khúc có khớp khuỷu & tách lớp Z-order chuẩn (`leftBend`, `rightBend`, `leftFront`, `rightFront`, `leftProp`, `rightProp`, `leftArmLen`, `rightArmLen`)**: bắp tay & ống tay áo phẳng luôn giữ đúng Z-order phía sau thân/cằm; cẳng tay & đạo cụ chỉ nâng lên lớp tiền cảnh (`leftFront`/`rightFront: true`) đúng lúc đưa sát môi (`actSpitTake`), kính (`actGlassesToggle`) hoặc bấm màn hình điện thoại (`actSecretPhoneCall`).
+5. **Khớp bước chân đi bộ & tư thế ngồi (`walkPhase`, `walkAmp`, `sit`, `leftLeg`, `rightLeg`)**: tạo chu kỳ bước đi thật kèm đánh tay ngược chiều và nhún thân tự nhiên (`walkBob`), hoặc chuyển mượt sang tư thế ngồi ghế (`sit=1`) — chấm dứt hoàn toàn kiểu "trượt rối giấy".
+6. **Lip-sync 8 khẩu hình từ âm thanh WAV thực tế (`viseme`: `rest`/`M`/`A`/`E`/`I`/`O`/`U`/`FV`, `mouthOpen`, hàm `extractLipSyncFromWav(wavPath, fps=30)`)**: tự phân tích RMS & zero-crossing từ `voiceover_48k.wav` không cần thư viện ngoài, giữ nhịp `on-twos` (15 pose/giây) cho khẩu hình tự nhiên, không rung giật.
+7. **Trang phục hoá thân liền khối tích hợp trong Rig**: `roman_emperor` (+ `laurel` khóa đầu), `roman_citizen`, `roman_architect`, `press_host`, `inspector`, `victorian`, `scientist`, `doctor`, `engineer`, `date`, `bride`, `groom`, `robe`, `wedding_guest` — đồng bộ cả thân áo lẫn ống tay áo phẳng trong `arm(j)`.
 
 ---
 

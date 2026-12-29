@@ -1,12 +1,12 @@
 {
   "name": "mocadox",
-  "displayName": "MOCADOX V3.6",
-  "version": "3.6.0",
-  "description": "Quy chuẩn sản xuất hoạt hình 2D kiến thức tiếng Việt MOCADOX V3.6 (khán giả Việt Nam 16–35, tham chiếu chiến lược @VuiVe không sao chép, mặc định 8 phút profile moc-vi-8m + phụ đề Tiếng Anh + 3–5 Shorts 9:16): nghiên cứu & chấm 30 ý tưởng /100, kịch bản giọng kể 65/20/10/5, ElevenLabs chuẩn sạch tag, Rig Hair-v2 V3.3, Đạo diễn hình ảnh & Ánh sáng V3.4, 3 concept Thumbnail 1920×1080, Bridge End-Screen, kiểm duyệt QA /100 và tự động đồng bộ GitHub.",
+  "displayName": "MOCADOX V3.9",
+  "version": "3.9.0",
+  "description": "Quy chuẩn sản xuất hoạt hình 2D kiến thức tiếng Việt MOCADOX V3.9 (khán giả 16–35, tham chiếu chiến lược @VuiVe không sao chép, mặc định 8 phút profile moc-vi-8m + phụ đề Anh + 3–5 Shorts 9:16): 30 ý tưởng /100, kịch bản văn nói 4 nhịp & khử 100% mùi AI ElevenLabs, Thumbnail V8 Editorial A/B/C Test, Phong Cách Riêng 10 Nguyên Tắc V3.8 (7 biểu cảm Studio Native, 13 động tác meme 3 pha, CAST_PERSONALITY_BIBLE), Rig Hair-v2 V3.9 cánh tay khớp khuỷu tách lớp Z-order chuẩn (vật lý uống chạm môi & bấm ĐT 2 tay gầm bàn + hoá thân trang phục liền khối + tương tác nhân vật), Đạo diễn V3.4, Bridge End-Screen, QA /100 và tự động đồng bộ GitHub.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Đề xuất 30 ý tưởng tập MOCADOX tiếng Việt mới theo thang chấm /100 để duyệt",
-    "Viết lời thoại 8 phút, 3 tiêu đề và 3 concept thumbnail 1920×1080 cho ý tưởng đã duyệt",
-    "Dựng bảng Rig V3.3 + góc máy điện ảnh V3.4 + clip pilot để duyệt trước khi xuất master & QA /100"
+    "Viết lời thoại 8 phút chuẩn ElevenLabs tự nhiên, 3 tiêu đề và 3 concept thumbnail V8 Editorial 1920×1080 cho ý tưởng đã duyệt",
+    "Dựng bảng nhân vật hoá thân Rig V3.9 + cảnh trọng tâm V3.4 + clip pilot để duyệt trước khi xuất master & QA /100"
   ]
 }

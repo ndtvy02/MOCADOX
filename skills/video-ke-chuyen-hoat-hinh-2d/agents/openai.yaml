@@ -1,7 +1,7 @@
 interface:
-  display_name: "MOCADOX V3.6 • Hoạt hình 2D Tiếng Việt"
-  short_description: "Ý tưởng /100, kịch bản tiếng Việt, Rig V3.3, Đạo diễn V3.4 & QA /100"
-  default_prompt: "Dùng $video-ke-chuyen-hoat-hinh-2d theo quy chuẩn MOCADOX V3.6 (mặc định tiếng Việt 8 phút, tham chiếu chiến lược @VuiVe không sao chép, giữ bản sắc MOCADOX & Hair-v2). Tuân thủ đầy đủ bước duyệt ý tưởng, lời thoại và pilot trước khi xuất master."
+  display_name: "MOCADOX V3.9 • Hoạt hình 2D Tiếng Việt"
+  short_description: "Ý tưởng /100, kịch bản ElevenLabs, Thumbnail V8, Rig V3.9 khớp khuỷu & QA /100"
+  default_prompt: "Dùng $video-ke-chuyen-hoat-hinh-2d theo quy chuẩn MOCADOX V3.9 (mặc định tiếng Việt 8 phút, tham chiếu chiến lược @VuiVe không sao chép, giữ bản sắc MOCADOX & Hair-v2, cánh tay khớp khuỷu V3.9 tách lớp Z-order chuẩn, hoá thân trang phục liền khối & tương tác nhân vật). Tuân thủ đầy đủ 3 cổng duyệt ý tưởng, lời thoại và mỹ thuật/pilot trước khi xuất master."
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

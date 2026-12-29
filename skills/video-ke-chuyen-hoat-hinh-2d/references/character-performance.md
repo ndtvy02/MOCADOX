@@ -2,13 +2,15 @@
 
 Giữ 5 nhân vật gốc, xác minh file Hair-v2 đã duyệt, tạo registry `character_id`, reference path/hash, version, màu/tỉ lệ, 360° view ids, rig layers, pivot anchors, height relationship, permitted outfits, accessory visibility, pose compatibility. Không dùng prompt DNA cũ để tái thiết kế tóc/áo nếu Hair-v2 khác. Cấm trộn model cũ, cấm tự đổi tóc/khuôn mặt giữa shot, không lấy model từ project khác.
 
-| Nhân vật | Tính cách | Khuynh hướng diễn (không thay hình chuẩn) |
+| Nhân vật | Tính cách (`CAST_PERSONALITY_BIBLE` V3.8/V3.9) | Khuynh hướng diễn (không thay hình chuẩn) |
 |---|---|---|
-| Mộc | tò mò, tự tin, hay hiểu sai | dẫn chuyện và trải nghiệm |
-| Lina | thông minh, sắc sảo, thực tế | phản biện tỉnh bơ |
-| Theo | logic, cầu toàn, mê kiến thức | giải thích quá mức |
-| June | điềm tĩnh, quan sát tốt | nhận ra điều vô lý |
-| Sam | nhiệt tình, hành động trước khi nghĩ | hài hình thể, tình huống |
+| Mộc | Host nghiêm túc → dần bất lực | Cố giải thích thế giới logic rồi sụp đổ trước sự vô lý của loài người |
+| Lina | Sắc sảo, thực tế, khịa gắt | Tỉnh táo, bắt bài nhanh, chuyên ném bảng điểm âm hoặc bóc mẽ sự phi lý |
+| Theo | Tự tin thái quá, hay làm quá | Tỷ phú, quý tộc, hoàng đế, ông trùm ra quyết định đi vào lòng đất với vẻ tự hào |
+| June | Mọt sách, tận tâm quá mức | Nghệ nhân, kiến trúc sư, bác sĩ, nhà khoa học làm chuyện kỳ quặc với gương mặt cực nghiêm túc |
+| Sam | Người thường đại diện khán giả | Hỏi đúng câu khán giả nghĩ, hay gánh hậu quả, sặc nước, quê độ hoặc há hốc mồm chứng kiến |
+
+> **Luật Rig V3.9 (Khớp khuỷu, Tách lớp Z-order & Hoá thân):** Mọi nhân vật khi đóng vai lịch sử/nghề nghiệp phải mặc trang phục hoá thân liền khối trong `scripts/hair_v2_costumes.cjs` (`roman_emperor`, `roman_citizen`, `roman_architect`, `press_host`, `inspector`, `victorian`, `scientist`, `doctor`, `engineer`...) và tương tác trực diện với bạn diễn. Cấm tuyệt đối dán tay rời `drawClampedActionArm` đè lên ngực/cằm; luôn dùng cánh tay gốc 2 khúc `leftBend`/`rightBend` + lớp tiền cảnh `leftFront`/`rightFront` + `leftProp`/`rightProp` để đảm bảo vật lý chạm môi/bấm màn hình thật và 0% lỗi layer.
 
 ### 5.1. Asset library bắt buộc
 - 24 mặt: smile, happy, excited, proud; sad, disappointed, bored, tired; surprised, amazed, shocked, panic; curious, skeptical, focused, confused; helpless, awkward-smile, smug, embarrassed; anxious, afraid, angry, determined. Neutral riêng. Không chỉ thay miệng: define eyebrow, eyelid, gaze, mouth corners, head tilt, torso, shoulder, hand pose, silhouette; intensity low/med/high khi cần. Tạo contact sheet theo character và angle. Không cần nhân 24×360 ở mọi góc khi chưa dùng; ưu tiên pose chính và thêm theo shot, đồng nhất bằng references.

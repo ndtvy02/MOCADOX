@@ -1,6 +1,13 @@
-# MOCADOX V3.0 Plugin for Antigravity (Độc lập)
+# MOCADOX V3.9 Plugin for Antigravity (Độc lập)
 
-Plugin đóng gói trọn bộ quy trình và tài sản lõi **MOCADOX V3.0** dưới dạng một gói độc lập hoàn toàn, có thể sử dụng ở bất kỳ thư mục dự án mới nào mà **không cần dự án gốc**.
+Plugin đóng gói trọn bộ quy trình, thư viện diễn xuất và tài sản lõi **MOCADOX V3.9** dưới dạng một gói độc lập hoàn toàn, có thể sử dụng ở bất kỳ thư mục dự án mới nào mà **không cần dự án gốc**.
+
+## Điểm mới nổi bật đến MOCADOX V3.9
+
+- **Rig Hair-v2 V3.9 (`scripts/hair_v2_costumes.cjs`):** Cánh tay gốc 2 khúc có khớp khuỷu (`leftBend`/`rightBend`), tách lớp tiền cảnh Z-order chuẩn (`leftFront`/`rightFront`) loại bỏ 100% lỗi tay đè ngực/cằm, `leftProp`/`rightProp` khóa chặt đạo cụ vào bàn tay, 7 biểu cảm Studio Native + `sip` cắt bóng gọn dưới mái tóc, biến dạng hài thẩm mỹ (`headScaleX/Y`, `bodySkew`, `squash`), lip-sync 8 khẩu hình từ WAV, và bộ trang phục hoá thân liền khối (`roman_emperor` + `laurel` khóa đầu, `roman_citizen`, `roman_architect`, `press_host`, `inspector`, `victorian`, `scientist`, `doctor`, `engineer`, `bride`, `groom`, `date`...).
+- **Phong Cách Riêng V3.8 & 13 Động Tác Meme 3 Pha (`scripts/comedy_acting_v37.cjs`):** `CAST_PERSONALITY_BIBLE` 5 tính cách đáng nhớ, vật lý uống nước chạm môi thật (`actSpitTake`), bấm điện thoại 2 tay gầm bàn ngón tay di chuyển từng phím (`actSecretPhoneCall`), đạo cụ hiện đại hài giả tưởng (`drawAnachronisticProp`), nền kem tối giản có chủ đích (`drawCleanCreamPunchlineStage`).
+- **Đạo diễn hình ảnh V3.4 & Thumbnail V8 Editorial (`scripts/cinematic_engine.cjs`, `scripts/thumbnail_ctr_engine.cjs`):** Góc máy điện ảnh, ánh sáng định hướng, texture giấy hữu cơ, 3 concept Thumbnail V8 Editorial A/B/C Test (4-Panel Lineup, 1 khuôn mặt nền đen, Bìa tạp chí giấy kem), Bridge End-Screen & Shorts 9:16.
+- **Biên tập & ElevenLabs 100% Người Thật (`references/editorial.md`, `references/quality.md`):** Quy trình 3 cổng duyệt, văn nói 4 nhịp khử 100% mùi AI, thang chấm QA `/100`.
 
 ## Thành phần đi kèm
 
