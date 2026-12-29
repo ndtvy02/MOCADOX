@@ -18,6 +18,59 @@ const INK = '#291C22';
 const clamp = (v, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
 const lerp = (a, b, t) => a + (b - a) * clamp(t);
 
+// ============================================================================
+// MOCADOX V3.8 — 5-CAST PERSONALITY BIBLE (Memorable Cast, Zero Bland Extras!)
+// ============================================================================
+const CAST_PERSONALITY_BIBLE = {
+  moc:  { role: 'Host nghiêm túc → dần bất lực', traits: 'Cố giải thích thế giới logic rồi sụp đổ trước sự vô lý của loài người', defaultExpr: 'deadpan_done', comedyExprs: ['shock_pinpoint', 'dread_gloom', 'cringe_polite', 'deadpan_done'] },
+  theo: { role: 'Tự tin thái quá / Hay làm quá', traits: 'Tỷ phú, quý tộc, ông trùm hoặc kẻ ra quyết định đi vào lòng đất với vẻ tự hào', defaultExpr: 'smug_sly', comedyExprs: ['smug_sly', 'joy', 'rage_slam'] },
+  lina: { role: 'Sắc sảo / Thực tế / Khịa gắt', traits: 'Tỉnh táo, bắt bài nhanh, chuyên ném bảng điểm âm hoặc bóc mẽ sự phi lý', defaultExpr: 'smug_sly', comedyExprs: ['smug_sly', 'deadpan_done', 'skeptical'] },
+  june: { role: 'Mọt sách / Tận tâm quá mức', traits: 'Nghệ nhân, bác sĩ, nhà khoa học làm mấy chuyện kỳ quặc với gương mặt cực kỳ nghiêm túc', defaultExpr: 'smile', comedyExprs: ['smile', 'confused', 'shock_pinpoint'] },
+  sam:  { role: 'Người thường đại diện khán giả', traits: 'Hỏi đúng câu khán giả nghĩ, hay gánh hậu quả, quê độ hoặc há hốc mồm chứng kiến', defaultExpr: 'wow', comedyExprs: ['shock_pinpoint', 'dread_gloom', 'cringe_polite'] },
+};
+
+// Modern Anachronistic Comedy Props ready to drop into historical / imagined gag scenes!
+// type: 'smartphone' | 'mic_moc' | 'milk_tea' | 'warning_cone' | 'credit_card'
+function drawAnachronisticProp(ctx, type, x, y, scale = 1, opts = {}) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(opts.rot || 0);
+  ctx.scale(scale, scale);
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  if (type === 'smartphone') {
+    ctx.fillStyle = '#181B22'; ctx.strokeStyle = INK; ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.roundRect(-16, -28, 32, 56, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#7EE8FA'; ctx.fillRect(-12, -21, 24, 42);
+    if (opts.label) drawSafeText(ctx, opts.label, 0, 0, 22, { size: 9, minSize: 7, color: '#111622' });
+  } else if (type === 'mic_moc') {
+    ctx.fillStyle = '#23262E'; ctx.strokeStyle = INK; ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.roundRect(-6, -34, 12, 50, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#D91E36'; ctx.beginPath(); ctx.roundRect(-16, -32, 32, 24, 4); ctx.fill(); ctx.stroke();
+    drawSafeText(ctx, 'MOC', 0, -20, 28, { size: 12, minSize: 8, color: '#FFFDF8' });
+    ctx.fillStyle = '#383E4A'; ctx.beginPath(); ctx.arc(0, -44, 14, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  } else if (type === 'milk_tea') {
+    // Iced bubble tea cup with fat straw & tapioca pearls (hilarious in ancient Rome/Egypt!)
+    ctx.fillStyle = '#2E7D5B'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+    ctx.fillRect(-4, -52, 8, 28); ctx.strokeRect(-4, -52, 8, 28);
+    ctx.fillStyle = '#DFB68A';
+    ctx.beginPath(); ctx.moveTo(-22, -24); ctx.lineTo(22, -24); ctx.lineTo(16, 28); ctx.lineTo(-16, 28); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#291C22';
+    for (const [bx, by] of [[-8, 20], [0, 22], [8, 19], [-4, 13], [5, 13]]) { ctx.beginPath(); ctx.arc(bx, by, 3.6, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = '#FFFDF8'; ctx.fillRect(-25, -28, 50, 7); ctx.strokeRect(-25, -28, 50, 7);
+  } else if (type === 'warning_cone') {
+    ctx.fillStyle = '#E86A2C'; ctx.strokeStyle = INK; ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.moveTo(-24, 24); ctx.lineTo(-6, -32); ctx.lineTo(6, -32); ctx.lineTo(24, 24); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#FFFDF8'; ctx.fillRect(-14, -10, 28, 10);
+    ctx.fillStyle = '#E86A2C'; ctx.beginPath(); ctx.roundRect(-30, 20, 60, 10, 4); ctx.fill(); ctx.stroke();
+  } else if (type === 'credit_card') {
+    ctx.fillStyle = '#18242E'; ctx.strokeStyle = '#F2C14E'; ctx.lineWidth = 3.2;
+    ctx.beginPath(); ctx.roundRect(-34, -21, 68, 42, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#F2C14E'; ctx.fillRect(-24, -4, 14, 10);
+    drawSafeText(ctx, 'VIP', 14, -8, 30, { size: 12, minSize: 8, color: '#F2C14E' });
+  }
+  ctx.restore();
+}
+
 let _fontsLoaded = false;
 function ensureComedyFonts() {
   if (_fontsLoaded) return;
@@ -104,11 +157,13 @@ function actGlassesToggle(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   const deg = dir > 0 ? 18 : 342;
   const charY = drawGrounded(ctx, charFn, id, x, footY, scale, deg, {
     ...opts, outfit,
-    expression: p > 0.35 ? 'skeptical' : 'flat',
+    expression: p > 0.35 ? 'smug_sly' : 'flat',
     eyeGazeX: dir * (p > 0.35 ? 0.72 : 0.35),
-    eyeGazeY: p > 0.35 ? -0.12 : 0,
-    torsoLean: dir * 0.10 * clamp(uPull),
-    headTilt: -dir * 0.08 * clamp(uPull),
+    eyeGazeY: p > 0.35 ? -0.10 : 0,
+    torsoLean: dir * 0.12 * clamp(uPull),
+    headTilt: -dir * 0.10 * clamp(uPull),
+    right: dir > 0 ? 0.35 : 0,
+    left: dir < 0 ? 0.35 : 0,
     hideLeft: dir > 0, hideRight: dir < 0, glasses: false,
   });
 
@@ -139,12 +194,11 @@ function actCameraGlance(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   const deg = lerp(fromSide * 34, fromSide * 4, uHead);
   const charY = drawGrounded(ctx, charFn, id, x, footY, scale, deg, {
     ...opts,
-    expression: 'deadpan',
-    eyelid: lerp(0.22, 0.56, uHead),
+    expression: 'deadpan_done',
     eyeGazeX: lerp(fromSide * 0.85, 0, uEye),
-    headTilt: -fromSide * 0.09 * uHead,
-    torsoLean: -fromSide * 0.05 * uHead,
-    left: 0.12, right: -0.12,
+    headTilt: -fromSide * 0.11 * uHead,
+    torsoLean: -fromSide * 0.07 * uHead,
+    left: 0.25, right: -0.18,
   });
   if (p > 0.55) drawSweatDrop(ctx, x + 58 * scale, charY - 22 * scale + (p - 0.55) * 16 * scale, scale * 0.9, (p - 0.55) / 0.2);
 }
@@ -159,13 +213,13 @@ function actPeekFromEdge(ctx, charFn, id, W, H, scale, p, opts = {}) {
   ctx.save();
   if (edge === 'left') {
     ctx.translate(lerp(-125 * scale, 52 * scale, pop), yPos + bob); ctx.rotate(0.45); ctx.scale(scale, scale);
-    charFn(ctx, id, 18, { ...opts, expression: 'smug', eyeGazeX: 0.82, eyelid: 0.40, browR: 4, left: 0.55 });
+    charFn(ctx, id, 18, { ...opts, expression: 'smug_sly', eyeGazeX: 0.82, left: 0.55 });
   } else if (edge === 'right') {
     ctx.translate(lerp(W + 125 * scale, W - 52 * scale, pop), yPos + bob); ctx.rotate(-0.45); ctx.scale(scale, scale);
-    charFn(ctx, id, 342, { ...opts, expression: 'smug', eyeGazeX: -0.82, eyelid: 0.40, browL: 4, right: 0.55 });
+    charFn(ctx, id, 342, { ...opts, expression: 'smug_sly', eyeGazeX: -0.82, right: 0.55 });
   } else {
     ctx.translate(xPos, lerp(H + 175 * scale, H - 15 * scale, pop) + bob); ctx.scale(scale, scale);
-    charFn(ctx, id, 4, { ...opts, expression: 'skeptical', eyeGazeY: -0.45, left: 0.3, right: 0.3 });
+    charFn(ctx, id, 4, { ...opts, expression: 'smug_sly', eyeGazeY: -0.45, left: 0.3, right: 0.3 });
   }
   ctx.restore();
 }
@@ -176,16 +230,11 @@ function actAwkwardSmile(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   const jitter = p > 0.25 ? Math.sin(p * 110) * 1.4 * scale : 0;
   const charY = drawGrounded(ctx, charFn, id, x + jitter, footY, scale, opts.deg !== undefined ? opts.deg : 8, {
     ...opts,
-    expression: 'smile',
-    eyelidL: 0.46 * u,
-    eyelidR: 0.14 * u,
-    eyelidTilt: 0.18 * u,
-    browL: -3 * u,
-    browR: 5 * u,
-    headTilt: -0.08 * u,
-    torsoLean: 0.05 * u,
-    squash: -0.05 * u,
-    left: 0.22, right: 0.22,
+    expression: p > 0.22 ? 'cringe_polite' : 'smile',
+    headTilt: -0.09 * u,
+    torsoLean: 0.06 * u,
+    squash: -0.06 * u,
+    left: 0.38, right: 0.38,
   });
   if (p > 0.28) {
     const dropU = clamp((p - 0.28) / 0.65);
@@ -203,11 +252,11 @@ function actDropPapers(ctx, charFn, id, x, footY, scale, p, opts = {}) {
 
   const charY = drawGrounded(ctx, charFn, id, x, footY, scale, 10, {
     ...opts, outfit,
-    expression: dropped ? 'tired' : 'smile',
+    expression: dropped ? 'dread_gloom' : 'smile',
     eyeGazeY: dropped ? 0.55 : 0,
-    torsoLean: dropped ? 0.12 * cine.easeOutCubic(clamp(dropU * 2)) : 0,
-    headTilt: dropped ? -0.09 : 0,
-    squash: dropped ? -0.05 : 0,
+    torsoLean: dropped ? 0.14 * cine.easeOutCubic(clamp(dropU * 2)) : 0,
+    headTilt: dropped ? -0.10 : 0,
+    squash: dropped ? -0.07 : 0,
     hideLeft: !dropped, hideRight: !dropped, left: 0.04, right: 0.04,
   });
 
@@ -246,8 +295,7 @@ function actSlideUnderTable(ctx, charFn, id, x, tableTopY, scale, p, opts = {}) 
   ctx.beginPath(); ctx.rect(x - 240 * scale, 0, 480 * scale, tableTopY); ctx.clip();
   drawGrounded(ctx, charFn, id, x, baseFootY + dropDist, scale, opts.deg !== undefined ? opts.deg : 6, {
     ...opts,
-    expression: 'deadpan',
-    eyelid: lerp(0.35, 0.60, slideU),
+    expression: 'dread_gloom',
     eyeGazeY: -0.22 * slideU,
     shadow: false,
   });
@@ -280,11 +328,15 @@ function actHandFreeze(ctx, charFn, id, x, footY, scale, p, opts = {}) {
 
   const charY = drawGrounded(ctx, charFn, id, x + shiver, footY, scale, 16, {
     ...opts, outfit,
-    expression: frozen ? 'wow' : 'smile',
+    expression: frozen ? 'shock_pinpoint' : 'smile',
     eyeGazeX: frozen ? lerp(0.15, 0.85, uLookUp) : 0.2,
     eyeGazeY: frozen ? lerp(0.55, -0.1, uLookUp) : 0.3,
-    torsoLean: frozen ? -0.10 : 0.04,
-    headTilt: frozen ? -0.08 * uLookUp : 0.04,
+    torsoLean: frozen ? -0.12 : 0.04,
+    headTilt: frozen ? -0.09 * uLookUp : 0.04,
+    // Controlled comedic stretch on sudden shock!
+    headScaleX: frozen ? 0.94 : 1,
+    headScaleY: frozen ? 1.09 : 1,
+    right: frozen ? 0.38 : 0.1,
     hideLeft: true,
     blink: frozen ? 0 : (opts.blink || 0),
   });
@@ -315,12 +367,16 @@ function actSpitTake(ctx, charFn, id, x, footY, scale, p, opts = {}) {
 
   const charY = drawGrounded(ctx, charFn, id, x, footY, scale, dir > 0 ? 24 : 336, {
     ...opts, outfit,
-    expression: spitting ? 'wow' : 'smile',
-    viseme: spitting ? 'O' : 'rest',
-    mouthOpen: spitting ? 0.92 : 0,
-    torsoLean: spitting ? -dir * 0.16 : 0.04,
-    headTilt: spitting ? -dir * 0.18 : 0.04,
-    squash: spitting ? 0.12 * Math.sin(spitU * Math.PI) : 0,
+    expression: spitting ? 'spit_squeeze' : 'smile',
+    torsoLean: spitting ? -dir * 0.18 : 0.04,
+    headTilt: spitting ? -dir * 0.20 : 0.04,
+    // Aesthetic comedic recoil deformation during spit-take!
+    squash: spitting ? 0.14 * Math.sin(spitU * Math.PI) : 0,
+    headScaleX: spitting ? 1.08 : 1,
+    headScaleY: spitting ? 0.92 : 1,
+    bodySkew: spitting ? -dir * 0.10 * Math.sin(spitU * Math.PI) : 0,
+    right: (dir > 0 && spitting) ? 0.52 : 0,
+    left: (dir < 0 && spitting) ? 0.52 : 0,
     hideLeft: dir > 0, hideRight: dir < 0,
   });
 
@@ -357,9 +413,11 @@ function actFreezeThenTurn(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   const deg = lerp(fromSide * 48, 0, uTurn);
   const charY = drawGrounded(ctx, charFn, id, x, footY, scale, deg, {
     ...opts,
-    expression: p > 0.42 ? 'wow' : 'flat',
-    headTilt: -0.09 * uTurn,
-    torsoLean: -0.06 * uTurn,
+    expression: p > 0.42 ? 'shock_pinpoint' : 'flat',
+    headTilt: -0.10 * uTurn,
+    torsoLean: -0.08 * uTurn,
+    left: p > 0.42 ? 0.45 : 0.05,
+    right: p > 0.42 ? 0.45 : 0.05,
   });
   if (p < 0.34) drawSafeText(ctx, '...', x + fromSide * 86 * scale, charY - 18 * scale, 90, { size: 42 * scale, color: '#291C22' });
   else if (p < 0.72) drawSafeText(ctx, 'HẢ?!', x - fromSide * 98 * scale, charY - 16 * scale, 130, { size: 34 * scale, color: '#D91E36' });
@@ -375,11 +433,11 @@ function actScorecardNegative(ctx, charFn, id, x, footY, scale, p, opts = {}) {
 
   const charY = drawGrounded(ctx, charFn, id, x, footY, scale, 14, {
     ...opts, outfit,
-    expression: 'deadpan',
-    eyelid: 0.50,
+    expression: 'deadpan_done',
     eyeGazeX: 0.45,
-    headTilt: -0.07,
-    torsoLean: -0.05,
+    headTilt: -0.08,
+    torsoLean: -0.06,
+    right: 0.28,
     hideLeft: true,
   });
 
@@ -405,12 +463,13 @@ function actDeskSlam(ctx, charFn, id, x, tableTopY, scale, p, opts = {}) {
 
   drawGrounded(ctx, charFn, id, x, baseFootY, scale, 6, {
     ...opts,
-    expression: slammed ? 'angry' : 'wow',
-    viseme: slammed ? 'A' : 'O',
-    mouthOpen: slammed ? 0.85 : 0.6,
-    squash: slammed ? -0.14 * (1 - uPost) : 0.11 * uUp,
-    torsoLean: slammed ? 0.12 : -0.05 * uUp,
-    left: slammed ? 0.22 : 1.35 * uUp, right: slammed ? 0.22 : 1.35 * uUp,
+    expression: slammed ? 'rage_slam' : 'shock_pinpoint',
+    // Controlled comedic squash-on-impact & stretch-on-windup!
+    squash: slammed ? -0.18 * (1 - uPost) : 0.13 * uUp,
+    headScaleX: slammed ? 1 + 0.10 * (1 - uPost) : 0.95,
+    headScaleY: slammed ? 1 - 0.10 * (1 - uPost) : 1.07,
+    torsoLean: slammed ? 0.14 : -0.06 * uUp,
+    left: slammed ? 0.22 : 1.38 * uUp, right: slammed ? 0.22 : 1.38 * uUp,
     shadow: false,
   });
 
@@ -449,10 +508,12 @@ function actAnachronisticMic(ctx, charFn, id, x, footY, scale, p, opts = {}) {
 
   const charY = drawGrounded(ctx, charFn, id, x, footY, scale, dir > 0 ? 22 : 338, {
     ...opts, outfit,
-    expression: 'smug',
+    expression: 'smug_sly',
     eyeGazeX: dir * 0.72,
-    torsoLean: dir * 0.12 * clamp(uExtend),
-    headTilt: -dir * 0.06,
+    torsoLean: dir * 0.14 * clamp(uExtend),
+    headTilt: -dir * 0.08,
+    right: dir > 0 ? 0.32 : 0,
+    left: dir < 0 ? 0.32 : 0,
     hideLeft: dir > 0, hideRight: dir < 0,
   });
 
@@ -482,11 +543,9 @@ function actSecretPhoneCall(ctx, charFn, id, x, tableTopY, scale, p, opts = {}) 
 
   const charY = drawGrounded(ctx, charFn, id, x, baseFootY, scale, 14, {
     ...opts, outfit,
-    expression: 'smile',
+    expression: 'cringe_polite',
     eyeGazeX: p > 0.35 ? 0.65 : 0.25,
-    eyelidL: 0.28,
-    eyelidR: 0.08,
-    headTilt: 0.05,
+    headTilt: 0.06,
     hideLeft: true, shadow: false,
   });
 
@@ -524,6 +583,8 @@ function actSecretPhoneCall(ctx, charFn, id, x, tableTopY, scale, p, opts = {}) 
 }
 
 module.exports = {
+  CAST_PERSONALITY_BIBLE,
+  drawAnachronisticProp,
   drawCleanCreamPunchlineStage,
   drawSweatDrop,
   actGlassesToggle,

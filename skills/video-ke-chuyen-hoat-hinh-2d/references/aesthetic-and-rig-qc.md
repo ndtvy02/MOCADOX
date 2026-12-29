@@ -118,6 +118,26 @@ Mở rộng sạch trong bộ nhớ qua `scripts/hair_v2_costumes.cjs` (100% tư
 - **Bridge End-Screen (`drawBridgeEndScreen`)**: ở 5 giây cuối dẫn trực tiếp sang video liên quan trên End-Screen YouTube để tối ưu xem liên hoàn (*binge-watch*); giữ `outro.mp4` V1 làm bản lưu trữ dự phòng.
 - **KPI thử nghiệm & Kiểm duyệt QA `/100`**: chấm và theo dõi đầy đủ theo `references/quality.md` (không coi KPI thử nghiệm là ngưỡng cứng của thuật toán, không hứa viral hay đảm bảo YPP).
 
+---
+
+## 8. Phong Cách Riêng MOCADOX V3.8 — 10 Nguyên Tắc Bản Sắc & Hệ Diễn Xuất Hài Thẩm Mỹ
+
+1. **Giữ 100% nhận diện cơ bản của Mộc** (tóc, hình đầu, màu áo & nét `#291C22`) và **giữ sự chỉn chu về màu sắc hiện tại** — tuyệt đối không dán mặt nạ đè hay bẻ mặt thô kiểu Roblox.
+2. **Cho phép biến dạng nhân vật có kiểm soát khi diễn hài (`headScaleX`, `headScaleY`, `bodySkew`, `squash`)** kết hợp **7 biểu cảm Studio Native** tích hợp thẳng vào `scripts/hair_v2_costumes.cjs` (cắt bóng gọn bên dưới mái tóc): `shock_pinpoint`, `dread_gloom`, `smug_sly`, `cringe_polite`, `spit_squeeze`, `rage_slam`, `deadpan_done`.
+3. **Giảm cảnh đứng giới thiệu kiến thức (Anti-Lecture):** Không dựng kiểu nhân vật đứng đối xứng hai bên bảng/đạo cụ chỉ để đọc lời thoại; kiến thức phải được kể qua tình huống, xung đột và phản ứng.
+4. **Tăng tương tác thật giữa 5 nhân vật (`CAST_PERSONALITY_BIBLE`):**
+   - **Mộc:** Host nghiêm túc giải thích thế giới → dần bất lực trước quyết định khó hiểu của con người.
+   - **Theo:** Tự tin thái quá / hay làm quá / nguồn cơn của những quyết định "đi vào lòng đất".
+   - **Lina:** Sắc sảo, thực tế, chuyên khịa gắt hoặc ném bảng điểm âm bóc mẽ.
+   - **June:** Mọt sách, tận tâm quá mức với chuyên môn (làm chuyện kỳ quặc với mặt cực nghiêm túc).
+   - **Sam:** Người thường đại diện khán giả, hay hỏi đúng câu người xem nghĩ hoặc gánh hậu quả quê độ.
+5. **Cho phép đồ vật hiện đại trong tình huống lịch sử hài giả tưởng (`drawAnachronisticProp`):** Micro phóng viên `MOC`, điện thoại, trà sữa, thẻ VIP, cọc cảnh báo xuất hiện có chủ đích để tạo tiếng cười lệch thời đại — luôn tách bạch rõ với sự thật lịch sử.
+6. **Nhịp Visual Gag mỗi `15–25` giây:** Storyboard bắt buộc cài ít nhất 1 trò đùa thị giác / phản ứng hình ảnh ngoài lời kể sau mỗi `15–25` giây khi phù hợp (khai thác 13 động tác 3 pha trong `scripts/comedy_acting_v37.cjs`).
+7. **Background đơn giản có chủ đích (`drawCleanCreamPunchlineStage`):** Ở khoảnh khắc đánh hài/biểu cảm mạnh, chủ động chuyển sang nền kem sạch ít chi tiết để dồn 100% sự tập trung vào gương mặt và hành động.
+8. **Mọi cảnh phải có mục đích rõ ràng (4-Purpose Gate):** Mỗi shot trong Storyboard phải đạt ít nhất 1 trong 4 mục đích: `[KIẾN THỨC]`, `[CẢM XÚC]`, `[GÂY CƯỜI]`, hoặc `[THÚC ĐẨY CÂU CHUYỆN]`. Cảnh không có mục đích rõ phải cắt bỏ hoặc viết lại.
+9. **Checklist 5 câu duyệt cảnh bắt buộc:** (1) Tắt tiếng vẫn thấy Mộc muốn gì & đổi thái độ vì gì; (2) Ánh mắt hướng đúng vật & tay chạm giữ thật đạo cụ; (3) Có câu đùa hình ảnh ngoài lời kể; (4) Tách bạch lịch sử & hài hư cấu; (5) Đủ nhịp dừng (beat) ở tốc độ thật để khán giả kịp cười.
+
+
 ### 7.3. Công thức Tiêu đề & Mô tả tự nhiên, kích thích tò mò (phong cách gần gũi kiểu kênh "Vui Vẻ")
 Áp dụng cho mọi tiêu đề & mô tả video dài lẫn Shorts tiếng Việt:
 - **Tiêu đề tự nhiên như lời rủ xem (KHÔNG viết hoa từng chữ kiểu báo chí, KHÔNG gắn đuôi `| Mocadox` rườm rà):**

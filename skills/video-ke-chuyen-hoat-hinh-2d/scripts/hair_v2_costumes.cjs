@@ -24,11 +24,11 @@ const path = require('path');
 const Module = require('module');
 
 const CAST_SKIN = {
-  moc: '#f4c5a3',
-  lina: '#f5ccb0',
-  theo: '#9e6243',
-  june: '#f7d1b6',
-  sam: '#c98a63',
+  moc: '#ffc99b',
+  lina: '#efae81',
+  theo: '#a96446',
+  june: '#f8c39e',
+  sam: '#cf8660',
 };
 
 function getSleeveColor(id, outfit = 'default') {
@@ -54,7 +54,7 @@ function loadHairV2WithCostumes(hairDrawPath) {
     hold=false,hideLeft=false,hideRight=false,
     brow=0,browL=null,browR=null,
     eyeGazeX=0,eyeGazeY=0,eyelid=null,eyelidL=null,eyelidR=null,eyelidTilt=null,
-    headTilt=0,torsoLean=0,squash=0,
+    headTilt=0,torsoLean=0,squash=0,headScaleX=1,headScaleY=1,bodySkew=0,
     walkPhase=0,walkAmp=0,sit=0,leftLeg=0,rightLeg=0,
     viseme='rest',mouthOpen=0,
     outfit='default',glasses=false,eyetrack=false,headphones=false,gradCap=false,topHat=false,veil=false,hideBeanie=false
@@ -78,7 +78,7 @@ else if(expression==='angry'){if(eyelid===null){_lidL=.38;_lidR=.38}if(eyelidTil
 else if(expression==='confused'){if(browL===null)_bL-=2;if(browR===null)_bR+=5;if(eyeGazeY===0)_gazeY=-.25}
 if(eyelidL!==null)_lidL=eyelidL;
 if(eyelidR!==null)_lidR=eyelidR;
-c.save();c.translate(0,162);c.scale(_sqX,_sqY);c.translate(0,-162);`;
+c.save();c.translate(0,162);if(bodySkew)c.transform(1,0,bodySkew,1,0,0);c.scale(_sqX,_sqY);c.translate(0,-162);`;
   if (!src.includes(oldInit)) throw new Error('hair_v2_costumes V3.3: init anchor mismatch');
   src = src.replace(oldInit, newInit);
 
@@ -260,10 +260,29 @@ if(outfit==='scientist'){
   if (!src.includes(oldTorso)) throw new Error('hair_v2_costumes V3.3: torso anchor mismatch');
   src = src.replace(oldTorso, newTorso);
 
-  // 6. Start independent headTilt pivot around neck joint (0, 58) right before drawing head!
-  const oldHeadStart = "const head=new Path2D('M-80 4C-80 -47 -44 -75 0 -75C44 -75 80 -47 80 4C89 59 44 68 0 68C-44 68 -89 59 -80 4Z')";
-  const newHeadStart = `c.save();c.translate(0,58);c.rotate(headTilt);c.translate(0,-58);\n${oldHeadStart}`;
-  if (!src.includes(oldHeadStart)) throw new Error('hair_v2_costumes V3.3: head anchor mismatch');
+  // 6. Start independent headTilt pivot around neck joint (0, 58) + Studio Emotion Face Lighting clipped cleanly inside head (UNDER hair!)
+  const oldHeadStart = "const head=new Path2D('M-80 4C-80 -47 -44 -75 0 -75C44 -75 80 -47 80 4C89 59 44 68 0 68C-44 68 -89 59 -80 4Z')\nc.fillStyle=skin;c.fill(head);c.save();c.clip(head);p('M-84 17Q-48 86 78 33L91 80H-90Z','#9c48321f',0);c.restore();c.lineWidth=3.4;c.strokeStyle=K;c.stroke(head)";
+  const newHeadStart = `c.save();c.translate(0,58);c.rotate(headTilt);if(headScaleX!==1||headScaleY!==1)c.scale(headScaleX,headScaleY);c.translate(0,-58);
+const head=new Path2D('M-80 4C-80 -47 -44 -75 0 -75C44 -75 80 -47 80 4C89 59 44 68 0 68C-44 68 -89 59 -80 4Z')
+c.fillStyle=skin;c.fill(head);c.save();c.clip(head);
+p('M-84 17Q-48 86 78 33L91 80H-90Z','#9c48321f',0);
+if(expression==='dread_gloom'){
+ let gg=c.createLinearGradient(0,-66,0,22);
+ gg.addColorStop(0,'rgba(44,50,92,0.72)');gg.addColorStop(0.68,'rgba(56,64,108,0.34)');gg.addColorStop(1,'rgba(56,64,108,0)');
+ c.fillStyle=gg;c.fillRect(-95,-82,190,115);
+ c.strokeStyle='rgba(36,40,74,0.28)';c.lineWidth=2.0;
+ for(let gx=-64;gx<=64;gx+=14){c.beginPath();c.moveTo(gx,-72);c.lineTo(gx,-4+Math.abs(gx)*0.18);c.stroke();}
+}else if(expression==='shock_pinpoint'){
+ let sg=c.createLinearGradient(0,-66,0,16);
+ sg.addColorStop(0,'rgba(82,132,168,0.38)');sg.addColorStop(1,'rgba(82,132,168,0)');
+ c.fillStyle=sg;c.fillRect(-95,-82,190,104);
+}else if(expression==='rage_slam'){
+ let rg=c.createLinearGradient(0,-50,0,40);
+ rg.addColorStop(0,'rgba(218,52,64,0.32)');rg.addColorStop(1,'rgba(218,52,64,0)');
+ c.fillStyle=rg;c.fillRect(-95,-68,190,115);
+}
+c.restore();c.lineWidth=3.4;c.strokeStyle=K;c.stroke(head)`;
+  if (!src.includes(oldHeadStart)) throw new Error('hair_v2_costumes V3.8: head anchor mismatch');
   src = src.replace(oldHeadStart, newHeadStart);
 
   // 7. Auto-hide Sam's modern beanie when wearing period topHat/gradCap or hideBeanie:true
@@ -328,9 +347,97 @@ let z=a+j*.432,depth=cos(z),show=smooth((depth-.01)/.4),x=75*sin(z),w=show*sqrt(
 let lid=sat(j<0?_lidL:_lidR),bOff=j<0?_bL:_bR;
 let useSclera=Math.abs(_gazeX)>0.06||Math.abs(_gazeY)>0.06||lid>0.04;
 scale(x,12,w,show,()=>{
-e(0,19,12,5,k===1?'#cc7355':'#f08971',0)
-if(expression==='tired')p('M-8 11 Q0 16 8 11',null,1.7,'#8C5C4E88')
+e(0,19,12,5,expression==='rage_slam'?'#e56b6f':(k===1?'#cc7355':'#f08971'),0)
+if(expression==='tired'||expression==='dread_gloom')p('M-9 11 Q0 16 9 11',null,1.9,'#6E4F5E99')
 if(expression==='joy'){p('M-7 1Q0 -10 7 1',null,3.5)}
+else if(expression==='spit_squeeze'){
+ // Clean tapered anime '> <' squeezed eyes!
+ c.strokeStyle=K;c.lineWidth=3.6;c.lineCap='round';c.lineJoin='round';
+ c.beginPath();c.moveTo(j*9,-9);c.lineTo(-j*7,0);c.lineTo(j*9,9);c.stroke();
+}
+else if(expression==='shock_pinpoint'){
+ // Crisp large expressive white almond eyes + tiny delicate pinpoint pupil + micro highlight!
+ c.save();
+ c.beginPath();c.ellipse(0,0,11.8,13.5,0,0,Math.PI*2);
+ c.fillStyle='#FFFDF8';c.fill();c.lineWidth=2.6;c.strokeStyle=K;c.stroke();
+ let px=Math.max(-5,Math.min(5,_gazeX*5)),py=Math.max(-5,Math.min(5,_gazeY*5));
+ e(px,py,2.8,2.8,K,0);e(px-1.1,py-1.1,0.9,0.9,W,0);
+ c.restore();
+}
+else if(expression==='dread_gloom'){
+ // Heavy shadowed dead eyes (NO white sparkle = instant comedic helplessness!)
+ c.save();
+ c.beginPath();c.ellipse(0,1,10.8,11.2,0,0,Math.PI*2);
+ c.fillStyle='#F2F0F5';c.fill();
+ c.save();c.clip();
+ let px=Math.max(-4,Math.min(4,_gazeX*4)),py=Math.max(-4,Math.min(4,_gazeY*4));
+ e(px,py+2,3.4,3.4,K,0);
+ // Smooth dark top eyelid shadow
+ c.fillStyle=skin;c.fillRect(-16,-24,32,20);
+ c.fillStyle='rgba(44,50,92,0.34)';c.fillRect(-16,-24,32,20);
+ line(-15,-4,15,-4,2.8,K);
+ c.restore();
+ c.lineWidth=2.4;c.strokeStyle=K;c.stroke();
+ c.restore();
+}
+else if(expression==='smug_sly'){
+ // Gorgeous sweeping half-lidded sly eyes with sharp glinting side-eye pupils!
+ c.save();
+ c.beginPath();c.ellipse(0,1,11.2,10.2,0,0,Math.PI*2);
+ c.fillStyle='#FFFDF8';c.fill();
+ c.save();c.clip();
+ let px=Math.max(-5,Math.min(5,(_gazeX||0.65)*5.2)),py=Math.max(-3,Math.min(3,_gazeY*3));
+ e(px,py+1,5.2,6.4,K,0);e(px-1.5,py-1.5,1.7,1.7,W,0);
+ // Sweeping curved sly upper lid!
+ c.fillStyle=skin;c.beginPath();c.moveTo(-16,-16);c.lineTo(16,-16);c.lineTo(16,-2);c.quadraticCurveTo(0,1,-16,-4);c.closePath();c.fill();
+ c.strokeStyle=K;c.lineWidth=3.0;c.beginPath();c.moveTo(-15,-4);c.quadraticCurveTo(0,1,15,-2);c.stroke();
+ c.restore();
+ c.lineWidth=2.3;c.strokeStyle=K;c.stroke();
+ c.restore();
+}
+else if(expression==='cringe_polite'){
+ // Adorable "smiling while dying inside" strained eyes (asymmetrical twitch + shiny tear glint!)
+ c.save();
+ let eh=j<0?8.2:11.2;
+ c.beginPath();c.ellipse(0,0,10.5,eh,0,0,Math.PI*2);
+ c.fillStyle='#FFFDF8';c.fill();
+ c.save();c.clip();
+ let px=Math.max(-4.5,Math.min(4.5,_gazeX*4.5)),py=Math.max(-3,Math.min(3,_gazeY*3));
+ e(px,py,4.4,Math.min(eh*0.72,6.2),K,0);e(px-1.3,py-1.8,1.5,1.5,W,0);
+ c.restore();
+ c.lineWidth=2.3;c.strokeStyle=K;c.stroke();
+ // Strained lower-lid crease + cute tiny pastel tear glint at outer corner!
+ p('M-9 '+(eh+2)+' Q0 '+(eh-1.5)+' 9 '+(eh+2),null,2.0,K);
+ e(j*8.5,eh-1.5,2.6,2.2,'#9EEBFF',0);
+ c.restore();
+}
+else if(expression==='rage_slam'){
+ // Fierce focused angry eyes clipped by sharp diagonal V-brows!
+ c.save();
+ c.beginPath();c.ellipse(0,1,11.2,10.8,0,0,Math.PI*2);
+ c.fillStyle='#FFFDF8';c.fill();
+ c.save();c.clip();
+ e(0,2,3.6,3.6,K,0);
+ c.fillStyle=skin;c.beginPath();c.moveTo(-18,-18);c.lineTo(18,-18);c.lineTo(18,j>0?-9:1);c.lineTo(-18,j>0?1:-9);c.closePath();c.fill();
+ line(-16,j>0?0:-9,16,j>0?-9:0,3.2,K);
+ c.restore();
+ c.lineWidth=2.4;c.strokeStyle=K;c.stroke();
+ c.restore();
+}
+else if(expression==='deadpan_done'){
+ // Classic @VuiVe dead-fish half-lidded eyes (zero sparkle = pure comedic deadpan!)
+ c.save();
+ c.beginPath();c.ellipse(0,1,11.0,10.0,0,0,Math.PI*2);
+ c.fillStyle='#FFFDF8';c.fill();
+ c.save();c.clip();
+ let px=Math.max(-4.8,Math.min(4.8,_gazeX*4.8)),py=Math.max(-3,Math.min(3,_gazeY*3));
+ e(px,py+2,4.4,5.0,K,0);
+ c.fillStyle=skin;c.fillRect(-16,-22,32,20);
+ line(-16,-2,16,-2,3.0,K);
+ c.restore();
+ c.lineWidth=2.3;c.strokeStyle=K;c.stroke();
+ c.restore();
+}
 else if(useSclera&&blink<.82){
  let eyeH=Math.max(3,1+(1-blink)*(expression==='wow'?13:11.5));
  let eyeW=10.5;
@@ -355,9 +462,11 @@ else if(useSclera&&blink<.82){
  e(0,0,6,1+(1-blink)*(expression==='wow'?13:10),K,0);
  if(blink<.4)e(-1,-4,1.7,1.7,W,0);
 }
-let browRot=expression==='frown'||expression==='sad'||expression==='tired'?.30*j:expression==='angry'?-.36*j:expression==='skeptical'?(j<0?-.14:.18):0;
-let browY=(expression==='wow'?-23:-19)-bOff+(lid>0.35&&expression!=='skeptical'?3*lid:0);
-group(0,browY,1,browRot,()=>p(expression==='deadpan'||expression==='sideeye'?'M-8 0 L8 0':'M-8 0Q0 -5 8 0',null,2.7))
+// Studio Eyebrows (expressive, tapered, single pair — NEVER doubled!)
+let browRot=expression==='frown'||expression==='sad'||expression==='tired'||expression==='dread_gloom'||expression==='cringe_polite'?.34*j:expression==='angry'||expression==='rage_slam'?-.42*j:expression==='skeptical'||expression==='smug_sly'?(j<0?-.18:.22):0;
+let browY=(expression==='wow'||expression==='shock_pinpoint'?-25:expression==='smug_sly'?(j>0?-23:-15):expression==='deadpan_done'?-14:-19)-bOff+(lid>0.35&&expression!=='skeptical'?3*lid:0);
+let browPath=(expression==='deadpan'||expression==='deadpan_done'||expression==='sideeye')?'M-10 0 L10 0':(expression==='rage_slam'?'M-11 0 L11 0':'M-10 1 Q0 -6 10 1');
+group(0,browY,1,browRot,()=>p(browPath,null,expression==='rage_slam'?3.6:2.9))
 })
 if(eyetrack&&show>.01){
  let xx=80*sin(z),rw=26*w,rh=20*show
@@ -369,6 +478,17 @@ if(eyetrack&&show>.01){
  if(j*s<=0&&side>.15)line(xx+j*rw,11,73*sin(a+j*1.39),11,2.8,'#291C22')
  e(xx,12,rw,rh,'rgba(255,255,255,0.22)',3.0)
 }else if(k===2&&show>.01){let xx=80*sin(z);if(j*s<0&&side>.2)line(xx+j*21*w,11,73*sin(a+j*1.39),9,2.6);e(xx,12,23*w,21*show,null,2.8)}
+}
+// Clean delicate crimson anime anger spark tucked on upper right temple for 'rage_slam'
+if(expression==='rage_slam'&&v>.3){
+ let ax=46*v+60*s,ay=-24;
+ c.save();c.strokeStyle='#D91E36';c.lineWidth=3.0;c.lineCap='round';
+ c.beginPath();
+ c.moveTo(ax-7,ay-2);c.quadraticCurveTo(ax-2,ay-2,ax-2,ay-7);
+ c.moveTo(ax+7,ay-2);c.quadraticCurveTo(ax+2,ay-2,ax+2,ay-7);
+ c.moveTo(ax-7,ay+2);c.quadraticCurveTo(ax-2,ay+2,ax-2,ay+7);
+ c.moveTo(ax+7,ay+2);c.quadraticCurveTo(ax+2,ay+2,ax+2,ay+7);
+ c.stroke();c.restore();
 }
 if(eyetrack&&v>.35){
  let xl=80*sin(a-.432)+25*sqrt(Math.max(0,cos(a-.432))),xr=80*sin(a+.432)-25*sqrt(Math.max(0,cos(a+.432)))
@@ -407,6 +527,22 @@ scale(70*s,40,smooth((v+.1)/.81),smooth((v+.12)/.38),()=>{
  else if(_v==='FV'){
   p('M-10 -2 Q0 -1 10 -2',null,2.4,K);box(-6,-2,12,4.4,'#FFFDF8',1.5,1.8);p('M-9 3 Q0 5 9 3',null,2.4,K);
  }
+ else if(expression==='shock_pinpoint'){e(0,2,6.2,8.6,'#6B3429',2.6)}
+ else if(expression==='dread_gloom'){p('M-12 2 Q-6 -2 0 2 Q6 6 12 1',null,2.8,K)}
+ else if(expression==='smug_sly'){p('M-12 2 Q3 6 16 -5',null,3.2,K);line(14,-7,18,-2,2.2,K)}
+ else if(expression==='cringe_polite'){
+  // Clean aesthetic gleaming strained grin — smooth curved white band, ZERO checkerboard grid lines!
+  c.save();c.beginPath();c.moveTo(-14,-2);c.quadraticCurveTo(0,2,14,-2);c.quadraticCurveTo(15,8,0,9);c.quadraticCurveTo(-15,8,-14,-2);c.closePath();
+  c.fillStyle='#FFFDF8';c.fill();c.lineWidth=2.6;c.strokeStyle=K;c.stroke();c.restore();
+ }
+ else if(expression==='spit_squeeze'){e(0,2,8.5,10,'#6B3429',2.8)}
+ else if(expression==='rage_slam'){
+  c.save();c.beginPath();c.moveTo(-15,-5);c.lineTo(15,-5);c.quadraticCurveTo(15,13,0,13);c.quadraticCurveTo(-15,13,-15,-5);c.closePath();
+  c.fillStyle='#7A242D';c.fill();c.save();c.clip();
+  box(-14,-5,28,4.2,'#FFFDF8',1,0);e(0,11,10,6,'#F28482',0);c.restore();
+  c.lineWidth=2.8;c.strokeStyle=K;c.stroke();c.restore();
+ }
+ else if(expression==='deadpan_done'){line(-9,2,11,1,3.0,K)}
  else if(expression==='wow'){e(0,0,5.5,7.5,B,2.4)}
  else if(expression==='flat'||expression==='deadpan'||expression==='sideeye'){line(-10,1,10,1,3,K)}
  else if(expression==='skeptical'){p('M-10 3 Q-2 0 10 -2',null,3,K)}
