@@ -566,11 +566,34 @@ c.restore(); // close squash/stretch
   return m.exports.character;
 }
 
-// Clamped articulated interactive arm (prevents rubber-hose arm stretching beyond authentic Hair-v2 proportion!)
-// Always pair with hideLeft:true (side=+1) or hideRight:true (side=-1) on the character call.
+// Exact 3D/Kinematic shoulder joint projection matching character() in draw.cjs!
+// Guarantees action arms NEVER detach from shoulder during deg rotation, torsoLean, squash, bodySkew or walkBob!
+function getShoulderWorld(charX, charY, sc, side, kin = {}) {
+  const deg = kin.deg || 0;
+  const a = (((deg % 360) + 360) % 360) * Math.PI / 180;
+  const s = Math.sin(a), v = Math.cos(a);
+  const walkBob = -Math.abs(Math.sin(kin.walkPhase || 0)) * 7 * (kin.walkAmp || 0) + 16 * (kin.sit || 0);
+  const torsoLean = kin.torsoLean || 0;
+  const squash = kin.squash || 0;
+  const bodySkew = kin.bodySkew || 0;
+  let x = side * 44 * v - 4 * s;
+  let y = 79;
+  const dx = x, dy = y - 114;
+  const cT = Math.cos(torsoLean), sT = Math.sin(torsoLean);
+  x = dx * cT - dy * sT;
+  y = dx * sT + dy * cT + 114 + walkBob;
+  const sqX = 1 - squash * 0.65, sqY = 1 + squash;
+  const gx = x * sqX, gy = (y - 162) * sqY;
+  const fx = gx + bodySkew * gy;
+  const fy = gy + 162;
+  return { sx: charX + fx * sc, sy: charY + fy * sc };
+}
+
+// Clamped articulated interactive arm (prevents rubber-hose arm stretching & shoulder detachment!)
+// Always pair with hideLeft:true (side=+1) or hideRight:true (side=-1) on the character call,
+// and pass the same { deg, torsoLean, squash, bodySkew, walkPhase, walkAmp, sit } used on character()!
 function drawClampedActionArm(ctx, charX, charY, sc, side, targetX, targetY, sleeveColor, skinColor, opts = {}) {
-  const sx = charX + side * 42 * sc;
-  const sy = charY + 79 * sc;
+  const { sx, sy } = getShoulderWorld(charX, charY, sc, side, opts);
   const rawDx = targetX - sx;
   const rawDy = targetY - sy;
   const rawDist = Math.hypot(rawDx, rawDy) || 1;
@@ -618,7 +641,28 @@ function drawClampedActionArm(ctx, charX, charY, sc, side, targetX, targetY, sle
     ctx.restore();
   }
   ctx.restore();
-  return { x: hx, y: hy };
+  return { x: hx, y: hy, hx, hy, sx, sy, angle: Math.atan2(hy - my, hx - mx) };
+}
+
+// ZERO-FLOATING-PROP HELPER: Draws kinematically locked arm -> draws prop AT EXACT (hx, hy) -> draws front gripping thumb!
+// Makes floating props & detached hands mathematically IMPOSSIBLE!
+function holdPropInHand(ctx, charX, charY, sc, side, targetX, targetY, sleeveColor, skinColor, opts, drawPropFn) {
+  const hand = drawClampedActionArm(ctx, charX, charY, sc, side, targetX, targetY, sleeveColor, skinColor, opts);
+  if (typeof drawPropFn === 'function') {
+    drawPropFn(hand.hx, hand.hy, hand.angle);
+  }
+  // Small front gripping thumb/finger pad over handle so hand visibly holds the prop!
+  if (!opts || opts.showThumb !== false) {
+    ctx.save();
+    ctx.fillStyle = skinColor;
+    ctx.strokeStyle = '#291C22';
+    ctx.lineWidth = 2.6 * sc;
+    ctx.beginPath();
+    ctx.ellipse(hand.hx - side * 2 * sc, hand.hy + 1 * sc, 6.2 * sc, 4.8 * sc, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+  return hand;
 }
 
 // Pure Node.js 16-bit PCM WAV Lip-Sync Analyzer (zero external deps!)
@@ -708,6 +752,8 @@ module.exports = {
   loadHairV2WithCostumes,
   CAST_SKIN,
   getSleeveColor,
+  getShoulderWorld,
   drawClampedActionArm,
+  holdPropInHand,
   extractLipSyncFromWav,
 };

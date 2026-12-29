@@ -155,12 +155,12 @@ function actGlassesToggle(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   const uPull = cine.easeOutBack(clamp((p - 0.32) / 0.38), 1.5);
 
   const deg = dir > 0 ? 18 : 342;
+  const kin = { deg, torsoLean: dir * 0.12 * clamp(uPull) };
   const charY = drawGrounded(ctx, charFn, id, x, footY, scale, deg, {
-    ...opts, outfit,
+    ...opts, outfit, ...kin,
     expression: p > 0.35 ? 'smug_sly' : 'flat',
     eyeGazeX: dir * (p > 0.35 ? 0.72 : 0.35),
     eyeGazeY: p > 0.35 ? -0.10 : 0,
-    torsoLean: dir * 0.12 * clamp(uPull),
     headTilt: -dir * 0.10 * clamp(uPull),
     right: dir > 0 ? 0.35 : 0,
     left: dir < 0 ? 0.35 : 0,
@@ -183,7 +183,7 @@ function actGlassesToggle(ctx, charFn, id, x, footY, scale, p, opts = {}) {
     ctx.beginPath(); ctx.moveTo(12 * scale, -8 * scale); ctx.lineTo(22 * scale, 4 * scale); ctx.stroke();
   }
   ctx.restore();
-  hairLib.drawClampedActionArm(ctx, x, charY, scale, dir > 0 ? 1 : -1, handTargetX, handTargetY, sleeve, skin, { elbowDown: true });
+  hairLib.drawClampedActionArm(ctx, x, charY, scale, dir > 0 ? 1 : -1, handTargetX, handTargetY, sleeve, skin, { ...kin, elbowDown: true });
 }
 
 // 2. cameraGlance — Liếc thẳng máy quay kiểu @VuiVe (Native 'deadpan' + shifting eyeGaze!)
@@ -326,12 +326,12 @@ function actHandFreeze(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   const uLookUp = clamp((p - 0.50) / 0.22);
   const shiver = (frozen && p < 0.62) ? Math.sin(p * 135) * 1.8 * scale : 0;
 
+  const kin = { deg: 16, torsoLean: frozen ? -0.12 : 0.04 };
   const charY = drawGrounded(ctx, charFn, id, x + shiver, footY, scale, 16, {
-    ...opts, outfit,
+    ...opts, outfit, ...kin,
     expression: frozen ? 'shock_pinpoint' : 'smile',
     eyeGazeX: frozen ? lerp(0.15, 0.85, uLookUp) : 0.2,
     eyeGazeY: frozen ? lerp(0.55, -0.1, uLookUp) : 0.3,
-    torsoLean: frozen ? -0.12 : 0.04,
     headTilt: frozen ? -0.09 * uLookUp : 0.04,
     // Controlled comedic stretch on sudden shock!
     headScaleX: frozen ? 0.94 : 1,
@@ -343,17 +343,17 @@ function actHandFreeze(ctx, charFn, id, x, footY, scale, p, opts = {}) {
 
   const hx = x + lerp(58, 46, uRaise) * scale + shiver;
   const hy = charY + lerp(108, 64, uRaise) * scale;
-  hairLib.drawClampedActionArm(ctx, x, charY, scale, 1, hx, hy, sleeve, skin, { elbowDown: true });
-
-  ctx.save(); ctx.translate(hx, hy); ctx.rotate(-0.45);
-  ctx.strokeStyle = INK; ctx.lineWidth = 7 * scale; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(-14 * scale, 12 * scale); ctx.lineTo(28 * scale, -22 * scale); ctx.stroke();
-  ctx.strokeStyle = '#DCE4EA'; ctx.lineWidth = 3.5 * scale;
-  ctx.beginPath(); ctx.moveTo(-14 * scale, 12 * scale); ctx.lineTo(28 * scale, -22 * scale); ctx.stroke();
-  for (const off of [-6, 0, 6]) {
-    ctx.beginPath(); ctx.moveTo(26 * scale, (-22 + off) * scale); ctx.lineTo(38 * scale, (-32 + off) * scale); ctx.stroke();
-  }
-  ctx.restore();
+  hairLib.holdPropInHand(ctx, x + shiver, charY, scale, 1, hx, hy, sleeve, skin, { ...kin, elbowDown: true }, (px, py) => {
+    ctx.save(); ctx.translate(px, py); ctx.rotate(-0.45);
+    ctx.strokeStyle = INK; ctx.lineWidth = 7 * scale; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-14 * scale, 12 * scale); ctx.lineTo(28 * scale, -22 * scale); ctx.stroke();
+    ctx.strokeStyle = '#DCE4EA'; ctx.lineWidth = 3.5 * scale;
+    ctx.beginPath(); ctx.moveTo(-14 * scale, 12 * scale); ctx.lineTo(28 * scale, -22 * scale); ctx.stroke();
+    for (const off of [-6, 0, 6]) {
+      ctx.beginPath(); ctx.moveTo(26 * scale, (-22 + off) * scale); ctx.lineTo(38 * scale, (-32 + off) * scale); ctx.stroke();
+    }
+    ctx.restore();
+  });
 }
 
 // 8. spitTake — Phun nước cực mạnh (Native 'wow' + viseme 'O' + dramatic recoil!)
@@ -365,29 +365,37 @@ function actSpitTake(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   const spitting = p >= 0.30 && p <= 0.78;
   const spitU = clamp((p - 0.30) / 0.45);
 
-  const charY = drawGrounded(ctx, charFn, id, x, footY, scale, dir > 0 ? 24 : 336, {
-    ...opts, outfit,
-    expression: spitting ? 'spit_squeeze' : 'smile',
+  const deg = dir > 0 ? 24 : 336;
+  const kin = {
+    deg,
     torsoLean: spitting ? -dir * 0.18 : 0.04,
-    headTilt: spitting ? -dir * 0.20 : 0.04,
-    // Aesthetic comedic recoil deformation during spit-take!
     squash: spitting ? 0.14 * Math.sin(spitU * Math.PI) : 0,
+    bodySkew: spitting ? -dir * 0.10 * Math.sin(spitU * Math.PI) : 0,
+  };
+  const charY = drawGrounded(ctx, charFn, id, x, footY, scale, deg, {
+    ...opts, outfit, ...kin,
+    expression: spitting ? 'spit_squeeze' : 'smile',
+    headTilt: spitting ? -dir * 0.20 : 0.04,
     headScaleX: spitting ? 1.08 : 1,
     headScaleY: spitting ? 0.92 : 1,
-    bodySkew: spitting ? -dir * 0.10 * Math.sin(spitU * Math.PI) : 0,
     right: (dir > 0 && spitting) ? 0.52 : 0,
     left: (dir < 0 && spitting) ? 0.52 : 0,
     hideLeft: dir > 0, hideRight: dir < 0,
   });
 
-  const mugX = x + dir * lerp(36, 58, clamp((p - 0.30) / 0.25)) * scale;
-  const mugY = charY + lerp(62, 96, clamp((p - 0.30) / 0.25)) * scale;
-  hairLib.drawClampedActionArm(ctx, x, charY, scale, dir > 0 ? 1 : -1, mugX, mugY, sleeve, skin, { elbowDown: true });
-
-  ctx.save(); ctx.translate(mugX, mugY); ctx.rotate(spitting ? dir * 0.38 : 0);
-  ctx.fillStyle = '#FFCD51'; ctx.strokeStyle = INK; ctx.lineWidth = 3.5 * scale;
-  ctx.beginPath(); ctx.roundRect(-16 * scale, -18 * scale, 32 * scale, 34 * scale, 6 * scale); ctx.fill(); ctx.stroke();
-  ctx.restore();
+  // Exact kinematic shoulder + holdPropInHand locks mug 100% into Sam's hand during recoil deformation!
+  const sh = hairLib.getShoulderWorld(x, charY, scale, dir > 0 ? 1 : -1, kin);
+  const mugTargetX = sh.sx + dir * lerp(26, 48, clamp((p - 0.30) / 0.25)) * scale;
+  const mugTargetY = sh.sy + lerp(-24, 18, clamp((p - 0.30) / 0.25)) * scale;
+  hairLib.holdPropInHand(ctx, x, charY, scale, dir > 0 ? 1 : -1, mugTargetX, mugTargetY, sleeve, skin, { ...kin, elbowDown: true }, (px, py) => {
+    ctx.save(); ctx.translate(px + dir * 10 * scale, py); ctx.rotate(spitting ? dir * 0.34 : 0);
+    // Mug handle gripped by hand + mug body cleanly outside palm!
+    ctx.strokeStyle = INK; ctx.lineWidth = 4.2 * scale;
+    ctx.beginPath(); ctx.arc(-dir * 12 * scale, 0, 9 * scale, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#FFCD51'; ctx.strokeStyle = INK; ctx.lineWidth = 3.5 * scale;
+    ctx.beginPath(); ctx.roundRect(-14 * scale, -18 * scale, 30 * scale, 34 * scale, 6 * scale); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  });
 
   if (spitting) {
     const mouthX = x + dir * 24 * scale;
@@ -431,26 +439,27 @@ function actScorecardNegative(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   const sleeve = opts.sleeveColor || hairLib.getSleeveColor(id, outfit);
   const pop = cine.springOvershoot(clamp((p - 0.18) / 0.38), { damping: 5.5, freq: 14 });
 
+  const kin = { deg: 14, torsoLean: -0.06 };
   const charY = drawGrounded(ctx, charFn, id, x, footY, scale, 14, {
-    ...opts, outfit,
+    ...opts, outfit, ...kin,
     expression: 'deadpan_done',
     eyeGazeX: 0.45,
     headTilt: -0.08,
-    torsoLean: -0.06,
     right: 0.28,
     hideLeft: true,
   });
 
   const hx = x + 98 * scale;
   const hy = charY + lerp(112, 48, pop) * scale;
-  ctx.save(); ctx.translate(hx, hy); ctx.rotate(lerp(0.32, 0.08, pop));
-  ctx.fillStyle = '#C89B63'; ctx.strokeStyle = INK; ctx.lineWidth = 3.5 * scale;
-  ctx.fillRect(-5 * scale, -18 * scale, 10 * scale, 38 * scale); ctx.strokeRect(-5 * scale, -18 * scale, 10 * scale, 38 * scale);
-  ctx.fillStyle = '#FFFDF8'; ctx.strokeStyle = INK; ctx.lineWidth = 4.5 * scale;
-  ctx.beginPath(); ctx.roundRect(-54 * scale, -90 * scale, 118 * scale, 74 * scale, 12 * scale); ctx.fill(); ctx.stroke();
-  drawSafeText(ctx, scoreText, 5 * scale, -53 * scale, 106 * scale, { size: 38 * scale, color: '#D91E36' });
-  ctx.restore();
-  hairLib.drawClampedActionArm(ctx, x, charY, scale, 1, hx, hy, sleeve, skin, { elbowDown: true });
+  hairLib.holdPropInHand(ctx, x, charY, scale, 1, hx, hy, sleeve, skin, { ...kin, elbowDown: true }, (px, py) => {
+    ctx.save(); ctx.translate(px, py); ctx.rotate(lerp(0.32, 0.08, pop));
+    ctx.fillStyle = '#C89B63'; ctx.strokeStyle = INK; ctx.lineWidth = 3.5 * scale;
+    ctx.fillRect(-5 * scale, -18 * scale, 10 * scale, 38 * scale); ctx.strokeRect(-5 * scale, -18 * scale, 10 * scale, 38 * scale);
+    ctx.fillStyle = '#FFFDF8'; ctx.strokeStyle = INK; ctx.lineWidth = 4.5 * scale;
+    ctx.beginPath(); ctx.roundRect(-54 * scale, -90 * scale, 118 * scale, 74 * scale, 12 * scale); ctx.fill(); ctx.stroke();
+    drawSafeText(ctx, scoreText, 5 * scale, -53 * scale, 106 * scale, { size: 38 * scale, color: '#D91E36' });
+    ctx.restore();
+  });
 }
 
 // 11. deskSlam — Đập bàn RẦM (Native 'angry'!)
@@ -506,33 +515,34 @@ function actAnachronisticMic(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   const sleeve = opts.sleeveColor || hairLib.getSleeveColor(id, outfit);
   const uExtend = cine.easeOutBack(clamp((p - 0.14) / 0.38), 1.4);
 
-  const charY = drawGrounded(ctx, charFn, id, x, footY, scale, dir > 0 ? 22 : 338, {
-    ...opts, outfit,
+  const deg = dir > 0 ? 22 : 338;
+  const kin = { deg, torsoLean: dir * 0.14 * clamp(uExtend) };
+  const charY = drawGrounded(ctx, charFn, id, x, footY, scale, deg, {
+    ...opts, outfit, ...kin,
     expression: 'smug_sly',
     eyeGazeX: dir * 0.72,
-    torsoLean: dir * 0.14 * clamp(uExtend),
     headTilt: -dir * 0.08,
     right: dir > 0 ? 0.32 : 0,
     left: dir < 0 ? 0.32 : 0,
     hideLeft: dir > 0, hideRight: dir < 0,
   });
 
-  const hx = x + dir * lerp(48, 86, clamp(uExtend)) * scale;
+  const hx = x + dir * lerp(48, 92, clamp(uExtend)) * scale;
   const hy = charY + lerp(98, 66, clamp(uExtend)) * scale;
-  hairLib.drawClampedActionArm(ctx, x, charY, scale, dir > 0 ? 1 : -1, hx, hy, sleeve, skin, { elbowDown: true });
-
-  ctx.save(); ctx.translate(hx, hy); ctx.rotate(dir * 0.65);
-  ctx.fillStyle = '#23262E'; ctx.strokeStyle = INK; ctx.lineWidth = 3.2 * scale;
-  ctx.beginPath(); ctx.roundRect(-6 * scale, -34 * scale, 12 * scale, 50 * scale, 4 * scale); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#D91E36';
-  ctx.beginPath(); ctx.roundRect(-16 * scale, -32 * scale, 32 * scale, 24 * scale, 4 * scale); ctx.fill(); ctx.stroke();
-  drawSafeText(ctx, 'MOC', 0, -20 * scale, 28 * scale, { size: 12 * scale, minSize: 8, color: '#FFFDF8' });
-  ctx.fillStyle = '#383E4A';
-  ctx.beginPath(); ctx.arc(0, -44 * scale, 14 * scale, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.restore();
+  hairLib.holdPropInHand(ctx, x, charY, scale, dir > 0 ? 1 : -1, hx, hy, sleeve, skin, { ...kin, elbowDown: true }, (px, py) => {
+    ctx.save(); ctx.translate(px, py); ctx.rotate(dir * 0.65);
+    ctx.fillStyle = '#23262E'; ctx.strokeStyle = INK; ctx.lineWidth = 3.2 * scale;
+    ctx.beginPath(); ctx.roundRect(-6 * scale, -34 * scale, 12 * scale, 50 * scale, 4 * scale); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#D91E36';
+    ctx.beginPath(); ctx.roundRect(-16 * scale, -32 * scale, 32 * scale, 24 * scale, 4 * scale); ctx.fill(); ctx.stroke();
+    drawSafeText(ctx, 'MOC', 0, -20 * scale, 28 * scale, { size: 12 * scale, minSize: 8, color: '#FFFDF8' });
+    ctx.fillStyle = '#383E4A';
+    ctx.beginPath(); ctx.arc(0, -44 * scale, 14 * scale, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  });
 }
 
-// 13. secretPhoneCall — Cười đáp lễ trên bàn nhưng tay dưới bàn gọi "ĐẠI SỨ QUÁN Ý"! (100% Native Hair-v2!)
+// 13. secretPhoneCall — TRUE BEHIND-TABLE Z-ORDER! Character + under-table arm drawn BEHIND opaque tabletop!
 function actSecretPhoneCall(ctx, charFn, id, x, tableTopY, scale, p, opts = {}) {
   const callerLabel = opts.callerLabel || 'ĐẠI SỨ QUÁN Ý';
   const outfit = opts.outfit || 'default';
@@ -540,30 +550,38 @@ function actSecretPhoneCall(ctx, charFn, id, x, tableTopY, scale, p, opts = {}) 
   const sleeve = opts.sleeveColor || hairLib.getSleeveColor(id, outfit);
   const baseFootY = tableTopY + 96 * scale;
   const uPull = cine.easeOutBack(clamp((p - 0.25) / 0.35), 1.5);
+  const kin = { deg: 14 };
 
+  // LAYER 1 (BEHIND TABLE): Character + under-table arm + glowing smartphone drawn BEFORE opaque tabletop!
   const charY = drawGrounded(ctx, charFn, id, x, baseFootY, scale, 14, {
-    ...opts, outfit,
+    ...opts, outfit, ...kin,
     expression: 'cringe_polite',
     eyeGazeX: p > 0.35 ? 0.65 : 0.25,
     headTilt: 0.06,
     hideLeft: true, shadow: false,
   });
 
+  const px = x + 48 * scale;
+  const py = tableTopY + lerp(92, 58, clamp(uPull)) * scale;
+  hairLib.holdPropInHand(ctx, x, charY, scale, 1, px, py, sleeve, skin, { ...kin, elbowDown: true }, (hx, hy) => {
+    ctx.save(); ctx.translate(hx + 6 * scale, hy + 4 * scale); ctx.rotate(-0.18);
+    ctx.fillStyle = '#181B22'; ctx.strokeStyle = INK; ctx.lineWidth = 3 * scale;
+    ctx.beginPath(); ctx.roundRect(-14 * scale, -24 * scale, 28 * scale, 46 * scale, 5 * scale); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#7EE8FA'; ctx.fillRect(-10 * scale, -18 * scale, 20 * scale, 34 * scale);
+    ctx.restore();
+  });
+
+  // LAYER 2 (FRONT OCCLUDER): Opaque wooden tabletop drawn ON TOP of upper arm so arm truly goes BEHIND table!
   const tw = (opts.tableWidth || 380) * scale;
   ctx.save();
+  ctx.fillStyle = 'rgba(41, 28, 34, 0.12)';
+  ctx.fillRect(x - tw / 2 + 14, tableTopY + 24 * scale, tw - 28, 108 * scale);
+  ctx.strokeStyle = INK; ctx.lineWidth = 2.8; ctx.setLineDash([8, 6]);
+  ctx.strokeRect(x - tw / 2 + 14, tableTopY + 24 * scale, tw - 28, 108 * scale);
+  ctx.setLineDash([]);
+  // Solid opaque tabletop strictly covering the upper arm/torso crossing point!
   ctx.fillStyle = '#C28F61'; ctx.strokeStyle = INK; ctx.lineWidth = 4.5;
   ctx.beginPath(); ctx.roundRect(x - tw / 2, tableTopY, tw, 24 * scale, 7); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = 'rgba(41, 28, 34, 0.14)';
-  ctx.fillRect(x - tw / 2 + 14, tableTopY + 24 * scale, tw - 28, 108 * scale);
-  ctx.restore();
-
-  const px = x + 64 * scale;
-  const py = tableTopY + lerp(94, 58, clamp(uPull)) * scale;
-  hairLib.drawClampedActionArm(ctx, x, charY, scale, 1, px, py, sleeve, skin, { elbowDown: true });
-  ctx.save(); ctx.translate(px, py); ctx.rotate(-0.18);
-  ctx.fillStyle = '#181B22'; ctx.strokeStyle = INK; ctx.lineWidth = 3 * scale;
-  ctx.beginPath(); ctx.roundRect(-14 * scale, -24 * scale, 28 * scale, 46 * scale, 5 * scale); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#7EE8FA'; ctx.fillRect(-10 * scale, -18 * scale, 20 * scale, 34 * scale);
   ctx.restore();
 
   if (p > 0.45 && opts.showInset !== false) {

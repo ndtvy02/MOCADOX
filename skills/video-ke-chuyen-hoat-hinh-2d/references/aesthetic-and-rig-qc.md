@@ -63,8 +63,10 @@ Mở rộng sạch trong bộ nhớ qua `scripts/hair_v2_costumes.cjs` (100% tư
 ## 5. Tương tác nhân vật thật & kiểm soát nghiêm ngặt giải phẫu / vật lý / chữ
 
 - **Nhân vật phải tương tác thật với đạo cụ và bạn diễn** (cầm đĩa, chỉ vật trưng bày, bắt tay/nắm tay, trao thẻ dịch vụ, mở album ảnh, kéo chuông, chụp ảnh...), không đứng đơ thụ động cạnh đồ vật.
-- **Khóa tỷ lệ tay tương tác — CẤM lỗi "tay cao su" kéo dãn**:
-  - Khi dùng tay tương tác nối khớp (`drawClampedActionArm` trong `scripts/hair_v2_costumes.cjs`), **bắt buộc bật `hideLeft` hoặc `hideRight`** đúng bên tay đó để không bao giờ xuất hiện 2 cánh tay trùng một bên vai.
+- **Khóa tỷ lệ tay tương tác, chống lệch vai khi biến dạng & CẤM ĐẠO CỤ BAY LƠ LỬNG (Zero-Floating-Prop & Behind-Table Law):**
+  - Mọi đạo cụ cầm tay (`ly`, `micro`, `trà sữa`, `thẻ VIP`, `điện thoại`, `bảng điểm`, `nĩa`, `bịch đá`...) **BẮT BUỘC** dùng `holdPropInHand()` (hoặc tọa độ `{ hx, hy }` trả về từ `drawClampedActionArm()`) trong `scripts/hair_v2_costumes.cjs`, bật `hideLeft`/`hideRight` đúng bên tay và truyền đầy đủ `{ deg, torsoLean, squash, bodySkew, walkPhase, walkAmp, sit }` để khớp vai (`getShoulderWorld`) luôn bám sát thân ngay cả khi nhân vật ngả ngửa hay biến dạng hài. **TUYỆT ĐỐI CẤM** vẽ đạo cụ cầm tay tại tọa độ tự do bên cạnh nhân vật!
+  - Đạo cụ không cầm trên tay phải đặt tiếp xúc trực tiếp lên bàn/bệ/sàn kèm bóng đổ tiếp đất — cấm lơ lửng giữa không trung.
+  - **Z-order xuyên bàn (`Behind-Table Occlusion`):** Mọi hành động dưới gầm bàn (`actSecretPhoneCall`, `actSlideUnderTable`) bắt buộc vẽ **nhân vật + cánh tay dưới bàn + đạo cụ TRƯỚC**, rồi mới vẽ **mặt bàn đặc chắn lên TRÊN** để cánh tay đi đúng phía sau mặt bàn, tuyệt đối không vẽ tay cắt ra mặt trước bàn!
   - **Bắt buộc giới hạn độ dài tối đa của cánh tay theo tỷ lệ gốc Hair-v2 (`maxLen <= 76·scale`)**: nếu mục tiêu cầm nắm ở xa hơn, phải dịch chuyển vị trí nhân vật lại gần vật thể thay vì kéo dài tay vượt tỷ lệ cơ thể.
 - **Tiếp xúc, trọng lực & bố cục chữ**:
   - Chân nhân vật luôn chạm mặt sàn kèm bóng tiếp đất; vật đặt trên bàn/bệ khớp đúng mặt phẳng tiếp xúc; không xuyên vật thể, không che mặt nhân vật.
