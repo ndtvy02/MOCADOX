@@ -145,7 +145,7 @@ function drawGrounded(ctx, charFn, id, x, footY, scale, deg, opts = {}) {
 // 13 NATIVE HAIR-V2 MEME SITUATION ACTIONS (3-PHASE, ZERO FACE PATCHES!)
 // ============================================================================
 
-// 1. glassesToggle — Kéo kính soi kỹ (100% NATIVE Hair-v2 arm(j) Z-order — ZERO arm over chest!)
+// 1. glassesToggle — Kéo kính soi kỹ (Articulated native elbow + frontForearm Z-layer!)
 function actGlassesToggle(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   const dir = opts.dir || 1;
   const outfit = opts.outfit || 'default';
@@ -153,7 +153,8 @@ function actGlassesToggle(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   const uPull = cine.easeOutBack(clamp((p - 0.32) / 0.38), 1.5);
 
   const deg = dir > 0 ? 18 : 342;
-  const reachAng = lerp(0.18, 2.05, uReach);
+  const armAng = lerp(0.35, 1.48, uReach);
+  const elbowBend = lerp(0.10, 1.85, uReach) - 0.18 * clamp(uPull);
   const charY = drawGrounded(ctx, charFn, id, x, footY, scale, deg, {
     ...opts, outfit,
     torsoLean: dir * 0.12 * clamp(uPull),
@@ -161,10 +162,14 @@ function actGlassesToggle(ctx, charFn, id, x, footY, scale, p, opts = {}) {
     eyeGazeX: dir * (p > 0.35 ? 0.72 : 0.35),
     eyeGazeY: p > 0.35 ? -0.10 : 0,
     headTilt: -dir * 0.10 * clamp(uPull),
-    left: dir > 0 ? reachAng : 0.35,
-    right: dir < 0 ? reachAng : 0.35,
-    leftArmLen: dir > 0 ? 1.08 : 1,
-    rightArmLen: dir < 0 ? 1.08 : 1,
+    left: dir > 0 ? armAng : 0.35,
+    right: dir < 0 ? armAng : 0.35,
+    leftBend: dir > 0 ? elbowBend : 0,
+    rightBend: dir < 0 ? elbowBend : 0,
+    leftFront: dir > 0 && uReach > 0.55,
+    rightFront: dir < 0 && uReach > 0.55,
+    leftArmLen: dir > 0 ? 1.28 : 1,
+    rightArmLen: dir < 0 ? 1.28 : 1,
     glasses: false,
   });
 
@@ -346,54 +351,93 @@ function actHandFreeze(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   });
 }
 
-// 8. spitTake — Phun nước cực mạnh (100% NATIVE Hair-v2 arm(j) + leftProp/rightProp — ZERO arm over chest!)
+// 8. spitTake — Uống nước chạm môi thật → Sốc phun sặc (Articulated elbow + front-lip Z-layer!)
+// Phase 1 (0.00-0.14): Nâng ly lên sát miệng | Phase 2 (0.14-0.36): Ly chạm môi ngửa đầu uống ực |
+// Phase 3 (0.36-0.80): Sốc giật đầu hạ ly & phun nước mạnh | Phase 4 (0.80-1.00): Hồi nhịp ho sốc!
 function actSpitTake(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   const dir = opts.dir || 1;
   const outfit = opts.outfit || 'default';
-  const spitting = p >= 0.30 && p <= 0.78;
-  const spitU = clamp((p - 0.30) / 0.45);
-  const uDrop = clamp((p - 0.30) / 0.25);
+  const uRaise = cine.easeInOutCubic(clamp(p / 0.14));
+  const sipping = p >= 0.12 && p < 0.36;
+  const uSip = sipping ? Math.sin(clamp((p - 0.12) / 0.24) * Math.PI) : 0;
+  const spitting = p >= 0.36 && p <= 0.80;
+  const spitU = clamp((p - 0.36) / 0.44);
+  const uDrop = cine.easeOutCubic(clamp((p - 0.36) / 0.18));
 
   const deg = dir > 0 ? 24 : 336;
-  const mugAng = lerp(1.52, 1.08, uDrop);
+  let armAng, elbowBend, mugTilt;
+  if (p < 0.36) {
+    armAng = lerp(0.68, 1.56, uRaise);
+    elbowBend = lerp(0.18, 2.10, uRaise) + 0.08 * uSip;
+    mugTilt = -dir * (lerp(0.05, 0.48, uRaise) + 0.24 * uSip);
+  } else {
+    armAng = lerp(1.56, 1.08, uDrop);
+    elbowBend = lerp(2.10, 0.18, uDrop);
+    mugTilt = lerp(-dir * 0.48, dir * 0.26, uDrop);
+  }
+
+  // Exact Layer Split: upper sleeve stays BEHIND torso/chin; forearm+mug passes IN FRONT OF lips while sipping!
+  const bringInFront = elbowBend > 0.85;
   const mugProp = (c) => {
-    c.save(); c.translate(dir * 14, 0); c.rotate(spitting ? dir * 0.28 : 0);
+    c.save();
+    // Shift mug so handle sits right in palm (0,0) and top rim kisses lips when bent up!
+    c.translate(bringInFront ? -dir * 10 : dir * 13, bringInFront ? -4 : 0);
+    c.rotate(mugTilt);
+    // Handle
     c.strokeStyle = INK; c.lineWidth = 4.0;
-    c.beginPath(); c.arc(-dir * 12, 0, 8.5, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.arc(bringInFront ? dir * 13 : -dir * 12, 0, 8.2, 0, Math.PI * 2); c.stroke();
+    // Mug body
     c.fillStyle = '#FFCD51'; c.strokeStyle = INK; c.lineWidth = 3.2;
-    c.beginPath(); c.roundRect(-13, -17, 28, 32, 6); c.fill(); c.stroke();
+    c.beginPath(); c.roundRect(-14, -17, 28, 32, 6); c.fill(); c.stroke();
+    // Visible water/tea rim inside tilted mug!
+    c.fillStyle = '#9ADAF0'; c.strokeStyle = INK; c.lineWidth = 2.0;
+    c.beginPath(); c.ellipse(0, -14, 11, 3.8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
     c.restore();
   };
 
+  let expr = 'smile';
+  if (sipping) expr = 'sip';
+  else if (spitting) expr = 'spit_squeeze';
+  else if (p > 0.80) expr = 'shock_pinpoint';
+
+  const gulpBob = sipping ? 0.035 * Math.sin((p - 0.12) * 44) : 0;
   const charY = drawGrounded(ctx, charFn, id, x, footY, scale, deg, {
     ...opts, outfit,
-    expression: spitting ? 'spit_squeeze' : 'smile',
-    torsoLean: spitting ? -dir * 0.18 : 0.04,
-    headTilt: spitting ? -dir * 0.20 : 0.04,
-    squash: spitting ? 0.14 * Math.sin(spitU * Math.PI) : 0,
+    expression: expr,
+    torsoLean: spitting ? -dir * 0.18 : (sipping ? -dir * 0.05 * uSip : 0.03),
+    headTilt: spitting ? -dir * 0.20 : (sipping ? -dir * 0.13 * uSip : 0.02),
+    squash: spitting ? 0.14 * Math.sin(spitU * Math.PI) : gulpBob,
     headScaleX: spitting ? 1.08 : 1,
     headScaleY: spitting ? 0.92 : 1,
     bodySkew: spitting ? -dir * 0.10 * Math.sin(spitU * Math.PI) : 0,
-    left: dir > 0 ? mugAng : (spitting ? 0.52 : 0),
-    right: dir < 0 ? mugAng : (spitting ? 0.52 : 0),
-    leftArmLen: dir > 0 ? 1.12 : 1,
-    rightArmLen: dir < 0 ? 1.12 : 1,
+    left: dir > 0 ? armAng : (spitting ? 0.52 : 0.12),
+    right: dir < 0 ? armAng : (spitting ? 0.52 : 0.12),
+    leftBend: dir > 0 ? elbowBend : 0,
+    rightBend: dir < 0 ? elbowBend : 0,
+    leftFront: dir > 0 && bringInFront,
+    rightFront: dir < 0 && bringInFront,
+    leftArmLen: dir > 0 ? (bringInFront ? 1.38 : 1.12) : 1,
+    rightArmLen: dir < 0 ? (bringInFront ? 1.38 : 1.12) : 1,
     leftProp: dir > 0 ? mugProp : null,
     rightProp: dir < 0 ? mugProp : null,
   });
+
+  if (sipping && uSip > 0.45) {
+    drawSafeText(ctx, 'ực...', x - dir * 106 * scale, charY - 12 * scale, 96, { size: 22 * scale, color: '#4A687A' });
+  }
 
   if (spitting) {
     const mouthX = x + dir * 24 * scale;
     const mouthY = charY + 38 * scale;
     ctx.save(); ctx.translate(mouthX, mouthY);
-    const reach = (65 + spitU * 235) * scale;
-    ctx.fillStyle = `rgba(168, 234, 248, ${(0.55 * (1 - spitU * 0.6)).toFixed(2)})`;
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(dir * reach, -46 * scale * spitU); ctx.lineTo(dir * reach, 54 * scale * spitU); ctx.closePath(); ctx.fill();
-    for (let i = 0; i < 10; i++) {
-      const ang = -0.40 + (i / 9) * 0.80;
-      const dist = (34 + spitU * (155 + (i % 4) * 35)) * scale;
+    const reach = (68 + spitU * 245) * scale;
+    ctx.fillStyle = `rgba(168, 234, 248, ${(0.58 * (1 - spitU * 0.55)).toFixed(2)})`;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(dir * reach, -48 * scale * spitU); ctx.lineTo(dir * reach, 54 * scale * spitU); ctx.closePath(); ctx.fill();
+    for (let i = 0; i < 12; i++) {
+      const ang = -0.40 + (i / 11) * 0.80;
+      const dist = (34 + spitU * (160 + (i % 4) * 35)) * scale;
       ctx.fillStyle = '#C8F4FF'; ctx.strokeStyle = '#4B9AB5'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.ellipse(dir * Math.cos(ang) * dist, Math.sin(ang) * dist + spitU * spitU * 42 * scale, 7.5 * scale, 4.5 * scale, ang * dir, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(dir * Math.cos(ang) * dist, Math.sin(ang) * dist + spitU * spitU * 42 * scale, 7.8 * scale, 4.6 * scale, ang * dir, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
     ctx.restore();
   }
@@ -522,40 +566,125 @@ function actAnachronisticMic(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   });
 }
 
-// 13. secretPhoneCall — 100% NATIVE Hair-v2 arm(j) + TRUE BEHIND-TABLE Z-ORDER!
+// 13. secretPhoneCall — Hai tay gầm bàn bấm điện thoại thật (100% NATIVE articulated arms + finger tapping 1→1→3→GỌI + TRUE BEHIND-TABLE Z-ORDER!)
 function actSecretPhoneCall(ctx, charFn, id, x, tableTopY, scale, p, opts = {}) {
   const callerLabel = opts.callerLabel || 'ĐẠI SỨ QUÁN Ý';
   const outfit = opts.outfit || 'default';
-  const baseFootY = tableTopY + 96 * scale;
-  const uPull = cine.easeOutBack(clamp((p - 0.25) / 0.35), 1.5);
+  const skin = hairLib.CAST_SKIN[id] || '#f4c5a3';
+  const baseFootY = tableTopY + 98 * scale;
+  const uPull = cine.easeOutBack(clamp(p / 0.22), 1.3);
 
-  // LAYER 1 (BEHIND TABLE): Native Hair-v2 character + native arm holding glowing smartphone!
-  drawGrounded(ctx, charFn, id, x, baseFootY, scale, 14, {
+  // 4-step real finger-tapping sequence across the smartphone screen (1 -> 1 -> 3 -> CALL)!
+  // Each key coord is relative to phone center (0, 0) in Hair-v2 local units:
+  const seq = [
+    { id: 0, kx: -11, ky: -10, txt: '1' },
+    { id: 1, kx: -11, ky: -10, txt: '11' },
+    { id: 2, kx: 11,  ky: -10, txt: '113' },
+    { id: 3, kx: 0,   ky: 22,  txt: 'GỌI' },
+  ];
+  const tapProgress = clamp((p - 0.16) / 0.78);
+  const rawIdx = tapProgress * seq.length;
+  const stepIdx = Math.min(seq.length - 1, Math.floor(rawIdx));
+  const stepFrac = rawIdx - stepIdx; // 0..1 inside current tap
+  const prevStep = seq[Math.max(0, stepIdx - 1)];
+  const curStep = seq[stepIdx];
+  const moveU = cine.easeInOutCubic(clamp(stepFrac / 0.45));
+  const fx = lerp(prevStep.kx, curStep.kx, moveU);
+  const fy = lerp(prevStep.ky, curStep.ky, moveU);
+  // Crisp physical tap dip & rebound on the glass!
+  const tapPulse = stepFrac > 0.42 && stepFrac < 0.86 ? Math.sin(((stepFrac - 0.42) / 0.44) * Math.PI) : 0;
+  const dialedText = p < 0.22 ? '' : seq[stepIdx].txt;
+  const rippleU = stepFrac > 0.50 ? clamp((stepFrac - 0.50) / 0.48) : 0;
+
+  // Map finger (fx, fy) on phone screen to natural right-arm (j=+1) shoulder + elbow angles!
+  // Left hand (j=-1) holds phone center right under torso; right hand (j=+1) reaches inward to tap!
+  const rightHoldAng = lerp(-0.08, -0.34, clamp(uPull));
+  const rightHoldBend = lerp(-0.08, -0.44, clamp(uPull));
+  // Positive fy (lower keys like green CALL button) increases bend toward 0 (moves hand DOWN onto button!);
+  // negative fy (upper keys 1/3) makes bend more negative (moves hand UP onto top row!).
+  const tapArmAng = lerp(-0.05, -0.34, clamp(uPull)) - (fx * 0.013);
+  const tapArmBend = lerp(-0.05, -0.76, clamp(uPull)) + (fy * 0.018) - tapPulse * 0.06;
+
+  // LAYER 1 (BEHIND SOLID TABLETOP): Character + BOTH native articulated arms (left holding phone, right finger tapping screen!)
+  drawGrounded(ctx, charFn, id, x, baseFootY, scale, 10, {
     ...opts, outfit,
     expression: 'cringe_polite',
-    eyeGazeX: p > 0.35 ? 0.65 : 0.25,
-    headTilt: 0.06,
-    left: lerp(0.05, 0.26, clamp(uPull)),
-    leftArmLen: 1.12,
+    eyeGazeX: p > 0.25 ? 0.72 : 0.30,
+    headTilt: 0.05,
+    right: rightHoldAng,
+    rightBend: rightHoldBend,
+    rightArmLen: 1.06,
+    rightNoThumb: true,
+    rightProp: (c) => {
+      c.save();
+      c.translate(18, 6);
+      c.rotate(-0.08);
+      // Phone body & crisp bezel
+      c.fillStyle = '#181B22'; c.strokeStyle = INK; c.lineWidth = 3.2;
+      c.beginPath(); c.roundRect(-24, -36, 48, 72, 8); c.fill(); c.stroke();
+      // Glowing screen
+      c.fillStyle = '#16283D';
+      c.beginPath(); c.roundRect(-19, -30, 38, 60, 4); c.fill();
+      // Top dialed display bar
+      c.fillStyle = '#223E5E';
+      c.fillRect(-17, -28, 34, 11);
+      if (dialedText) drawSafeText(c, dialedText, 0, -22, 32, { size: 9.5, minSize: 7, color: '#7EE8FA' });
+      // 3x3 numeric keypad buttons
+      const cols = [-11, 0, 11], rows = [-10, 0, 10];
+      for (let r = 0; r < 3; r++) {
+        for (let col = 0; col < 3; col++) {
+          const isLit = tapPulse > 0.2 && Math.abs(curStep.kx - cols[col]) < 2 && Math.abs(curStep.ky - rows[r]) < 2;
+          c.fillStyle = isLit ? '#FFCD51' : '#3C5B7A';
+          c.beginPath(); c.arc(cols[col], rows[r], 4.2, 0, Math.PI * 2); c.fill();
+        }
+      }
+      // Green CALL button at bottom center
+      const callLit = stepIdx === 3 && tapPulse > 0.2;
+      c.fillStyle = callLit ? '#6BFF9C' : '#2ECC71';
+      c.beginPath(); c.arc(0, 22, callLit ? 6.4 : 5.5, 0, Math.PI * 2); c.fill();
+      // Touch ripple ring right where the finger taps!
+      if (rippleU > 0.01 && p > 0.16) {
+        c.strokeStyle = `rgba(126, 232, 250, ${(1 - rippleU).toFixed(2)})`;
+        c.lineWidth = 2.2;
+        c.beginPath(); c.arc(curStep.kx, curStep.ky, 4 + rippleU * 11, 0, Math.PI * 2); c.stroke();
+      }
+      // Left thumb gripping bezel cleanly
+      c.fillStyle = skin; c.strokeStyle = INK; c.lineWidth = 2.2;
+      c.beginPath(); c.ellipse(-22, 6, 5.5, 4.2, -0.2, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.restore();
+    },
+    left: tapArmAng,
+    leftBend: tapArmBend,
+    leftFront: true,
+    leftArmLen: 1.04 + tapPulse * 0.06,
+    leftNoThumb: true,
     leftProp: (c) => {
-      c.save(); c.translate(6, 6); c.rotate(-0.18);
-      c.fillStyle = '#181B22'; c.strokeStyle = INK; c.lineWidth = 3;
-      c.beginPath(); c.roundRect(-14, -24, 28, 46, 5); c.fill(); c.stroke();
-      c.fillStyle = '#7EE8FA'; c.fillRect(-10, -18, 20, 34);
+      // Articulated pointing index finger hovering & dipping directly onto phone keys!
+      c.save();
+      c.translate(-6 - tapPulse * 3, 2 + tapPulse * 2);
+      c.rotate(-0.45);
+      // Pointed tapping fingertip
+      c.fillStyle = skin; c.strokeStyle = INK; c.lineWidth = 2.6;
+      c.beginPath(); c.roundRect(-14, -4.5, 16, 9, 4.5); c.fill(); c.stroke();
+      // Subtle cyan glow reflection on fingertip from phone screen!
+      c.fillStyle = 'rgba(126, 232, 250, 0.38)';
+      c.beginPath(); c.arc(-10, 0, 3.2, 0, Math.PI * 2); c.fill();
       c.restore();
     },
     shadow: false,
   });
 
-  // LAYER 2 (FRONT OCCLUDER): Solid opaque tabletop drawn ON TOP of upper arm so arm truly goes BEHIND table!
-  const tw = (opts.tableWidth || 380) * scale;
+  // LAYER 2 (FRONT OCCLUDER): Solid opaque tabletop drawn ON TOP of upper sleeves so BOTH arms genuinely go BEHIND table!
+  const tw = (opts.tableWidth || 390) * scale;
   ctx.save();
-  ctx.fillStyle = 'rgba(41, 28, 34, 0.12)';
-  ctx.fillRect(x - tw / 2 + 14, tableTopY + 24 * scale, tw - 28, 108 * scale);
+  // Dark under-desk X-ray cutaway frame so phone glow & finger taps pop clearly!
+  ctx.fillStyle = 'rgba(18, 22, 34, 0.16)';
+  ctx.fillRect(x - tw / 2 + 14, tableTopY + 24 * scale, tw - 28, 126 * scale);
   ctx.strokeStyle = INK; ctx.lineWidth = 2.8; ctx.setLineDash([8, 6]);
-  ctx.strokeRect(x - tw / 2 + 14, tableTopY + 24 * scale, tw - 28, 108 * scale);
+  ctx.strokeRect(x - tw / 2 + 14, tableTopY + 24 * scale, tw - 28, 126 * scale);
   ctx.setLineDash([]);
-  ctx.fillStyle = '#C28F61'; ctx.strokeStyle = INK; ctx.lineWidth = 4.5;
+  // Solid wooden tabletop (completely covers upper sleeves above the under-desk window!)
+  ctx.fillStyle = opts.tableColor || '#C28F61'; ctx.strokeStyle = INK; ctx.lineWidth = 4.5;
   ctx.beginPath(); ctx.roundRect(x - tw / 2, tableTopY, tw, 24 * scale, 7); ctx.fill(); ctx.stroke();
   ctx.restore();
 
