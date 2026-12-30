@@ -838,9 +838,151 @@ function actDizzySpin(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   drawDizzyOrbitStars(ctx, x + wobble * 16 * scale, charY - 82 * scale, scale, phase);
 }
 
+function drawBattleFireAura(ctx, cx, footY, scale, phase, intensity = 1) {
+  ctx.save();
+  ctx.translate(cx, footY);
+  const s = scale * clamp(intensity, 0.2, 1.3);
+
+  // 1. Ground shockwave cracks & expanding heat rings under feet!
+  const ringU = (phase * 1.4) % 1;
+  ctx.strokeStyle = `rgba(255, 107, 43, ${(0.82 * (1 - ringU)).toFixed(2)})`;
+  ctx.lineWidth = (4.5 - ringU * 2.5) * s;
+  ctx.beginPath();
+  ctx.ellipse(0, 2, (58 + ringU * 96) * s, (12 + ringU * 18) * s, 0, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Sharp comic impact cracks on ground around boots!
+  ctx.strokeStyle = INK; ctx.lineWidth = 2.8 * s; ctx.lineCap = 'round';
+  const cracks = [
+    [[-56, 6], [-84, 12], [-104, 8]],
+    [[56, 6], [86, 13], [108, 7]],
+    [[-34, 14], [-52, 22], [-64, 20]],
+    [[36, 14], [54, 23], [68, 19]],
+  ];
+  for (const cr of cracks) {
+    ctx.beginPath();
+    ctx.moveTo(cr[0][0] * s, cr[0][1] * s);
+    ctx.lineTo(cr[1][0] * s, cr[1][1] * s);
+    ctx.lineTo(cr[2][0] * s, cr[2][1] * s);
+    ctx.stroke();
+  }
+
+  // 2. Blazing 3-Layer Anime Fire Super-Aura roaring behind character!
+  const layers = [
+    { col: '#C81D25', stroke: INK, lw: 3.4, w: 122, h: 278, spd: 13, amp: 16 },
+    { col: '#FF6B2B', stroke: null, lw: 0, w: 98, h: 244, spd: 16, amp: 14 },
+    { col: '#FFCD51', stroke: null, lw: 0, w: 72, h: 204, spd: 19, amp: 11 },
+  ];
+  for (const ly of layers) {
+    const f1 = Math.sin(phase * ly.spd) * ly.amp;
+    const f2 = Math.cos(phase * ly.spd * 1.2 + 1.4) * ly.amp;
+    const f3 = Math.sin(phase * ly.spd * 0.9 + 2.7) * ly.amp;
+    const f4 = Math.cos(phase * ly.spd * 1.35 + 4.1) * ly.amp;
+    ctx.beginPath();
+    ctx.moveTo(-ly.w * 0.72 * s, 4 * s);
+    ctx.quadraticCurveTo(-ly.w * 1.12 * s, -72 * s, (-ly.w * 0.88 + f1 * 0.5) * s, (-ly.h * 0.52 + f2 * 0.5) * s);
+    ctx.quadraticCurveTo(-ly.w * 0.72 * s, -ly.h * 0.36 * s, (-ly.w * 0.58 + f2 * 0.6) * s, (-ly.h * 0.84 + f3 * 0.6) * s);
+    ctx.quadraticCurveTo(-ly.w * 0.28 * s, -ly.h * 0.64 * s, (f3 * 0.7) * s, (-ly.h - Math.abs(f1) * 0.8) * s);
+    ctx.quadraticCurveTo(ly.w * 0.28 * s, -ly.h * 0.64 * s, (ly.w * 0.58 + f4 * 0.6) * s, (-ly.h * 0.84 + f1 * 0.6) * s);
+    ctx.quadraticCurveTo(ly.w * 0.72 * s, -ly.h * 0.36 * s, (ly.w * 0.88 + f2 * 0.5) * s, (-ly.h * 0.52 + f4 * 0.5) * s);
+    ctx.quadraticCurveTo(ly.w * 1.12 * s, -72 * s, ly.w * 0.72 * s, 4 * s);
+    ctx.closePath();
+    ctx.fillStyle = ly.col; ctx.fill();
+    if (ly.stroke) { ctx.strokeStyle = ly.stroke; ctx.lineWidth = ly.lw * s; ctx.stroke(); }
+  }
+  ctx.restore();
+}
+
+// 16b. fireHype — Máu Chiến Cấp Độ MAX (Hào quang lửa Super-Aura 3 tầng + Nứt đất + Gồng nắm đấm rực lửa + Mắt lửa tràn khóe!)
+function actFireHype(ctx, charFn, id, x, footY, scale, p, opts = {}) {
+  const outfit = opts.outfit || 'default';
+  const skin = hairLib.CAST_SKIN[id] || '#f4c5a3';
+  const phase = opts.phase !== undefined ? opts.phase : p * 4.8;
+  const charge = cine.springOvershoot(clamp(p / 0.24), { damping: 5.0, freq: 15 });
+  const pump = Math.sin(phase * 15);
+  const vibX = Math.sin(phase * 66) * 2.6 * scale * clamp(charge);
+  const deg = opts.deg !== undefined ? opts.deg : 6;
+
+  // LAYER 0 (BEHIND CHARACTER): Blazing 3-layer anime fire aura + ground cracks + shockwave!
+  drawBattleFireAura(ctx, x, footY, scale, phase, charge);
+
+  // Clenched fiery fist overlay right at hand origin
+  const fistProp = (c, { side }) => {
+    c.save();
+    // Glowing fiery fist aura ring
+    c.fillStyle = 'rgba(255, 107, 43, 0.45)';
+    c.beginPath(); c.arc(0, -2, 16 + Math.sin(phase * 20 + side) * 2.5, 0, Math.PI * 2); c.fill();
+    // Clenched fist with crisp knuckle crease!
+    c.fillStyle = skin; c.strokeStyle = INK; c.lineWidth = 3.0;
+    c.beginPath(); c.roundRect(-12, -12, 24, 22, 8); c.fill(); c.stroke();
+    c.strokeStyle = INK; c.lineWidth = 2.2;
+    c.beginPath();
+    c.moveTo(-6, -2); c.lineTo(6, -2);
+    c.moveTo(-3, -10); c.lineTo(-3, -2);
+    c.moveTo(3, -10); c.lineTo(3, -2);
+    c.stroke();
+    c.restore();
+  };
+
+  // LAYER 1 (CHARACTER): Low battle crouch -> explosive power-up pump with roaring eyes & clenched fists!
+  const charY = drawGrounded(ctx, charFn, id, x + vibX, footY, scale, deg, {
+    ...opts, outfit,
+    expression: 'fire_hype',
+    animPhase: phase,
+    torsoLean: -0.09 * clamp(charge),
+    headTilt: -0.05 + pump * 0.03,
+    squash: -0.07 * (1 - clamp(charge)) + Math.abs(pump) * 0.08,
+    headScaleX: 1 - Math.abs(pump) * 0.04,
+    headScaleY: 1 + Math.abs(pump) * 0.06,
+    left: lerp(0.35, 1.18, clamp(charge)) + pump * 0.08,
+    right: lerp(0.35, 1.18, clamp(charge)) + pump * 0.08,
+    leftBend: lerp(0.2, 1.55, clamp(charge)),
+    rightBend: lerp(0.2, 1.55, clamp(charge)),
+    leftFront: true,
+    rightFront: true,
+    leftArmLen: 0.96,
+    rightArmLen: 0.96,
+    leftNoThumb: true,
+    rightNoThumb: true,
+    leftProp: fistProp,
+    rightProp: fistProp,
+    shadow: false,
+  });
+
+  // LAYER 2 (FOREGROUND): Fast vertical anime energy streaks + roaring sparks flying upward!
+  ctx.save();
+  for (let i = 0; i < 6; i++) {
+    const u = (phase * 1.15 + i * 0.17) % 1;
+    const sx = x + [-118, 120, -86, 92, -46, 54][i] * scale;
+    const sy = footY - (30 + u * 290) * scale;
+    const len = (24 + (i % 3) * 18) * scale;
+    ctx.globalAlpha = Math.sin(u * Math.PI) * 0.9;
+    ctx.strokeStyle = i % 2 === 0 ? '#FFCD51' : '#FF5E2B';
+    ctx.lineWidth = (3.4 + (i % 2) * 1.5) * scale;
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx, sy - len); ctx.stroke();
+  }
+  for (let i = 0; i < 6; i++) {
+    const u = (phase * 0.95 + i * 0.16) % 1;
+    const fx = x + ([-96, 98, -62, 66, -24, 28][i] + Math.sin(u * 12 + i) * 14) * scale;
+    const fy = charY + (40 - u * 185) * scale;
+    ctx.globalAlpha = Math.sin(u * Math.PI);
+    ctx.save(); ctx.translate(fx, fy);
+    ctx.fillStyle = i % 2 === 0 ? '#FF4D1F' : '#FFF07C'; ctx.strokeStyle = INK; ctx.lineWidth = 2.0 * scale;
+    ctx.beginPath(); ctx.moveTo(0, -11 * scale); ctx.quadraticCurveTo(8 * scale, 0, 5 * scale, 8 * scale);
+    ctx.quadraticCurveTo(0, 11 * scale, -5 * scale, 8 * scale); ctx.quadraticCurveTo(-8 * scale, 0, 0, -11 * scale);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
 // 16. iconicEyeReaction — Dùng cho 'money_eyes' | 'starry_awe' | 'fire_hype' | 'crying_waterfall' kèm hiệu ứng quanh đầu!
 function actIconicEyeReaction(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   const type = opts.type || 'money_eyes';
+  if (type === 'fire_hype') {
+    return actFireHype(ctx, charFn, id, x, footY, scale, p, opts);
+  }
   const outfit = opts.outfit || 'default';
   const phase = opts.phase !== undefined ? opts.phase : p * 4.0;
   const pop = cine.springOvershoot(clamp(p / 0.30), { damping: 5.5, freq: 14 });
@@ -923,6 +1065,7 @@ module.exports = {
   drawVectorHeart,
   drawFloatingHearts,
   drawDizzyOrbitStars,
+  drawBattleFireAura,
   actGlassesToggle,
   actCameraGlance,
   actPeekFromEdge,
@@ -938,5 +1081,6 @@ module.exports = {
   actSecretPhoneCall,
   actLoveStruck,
   actDizzySpin,
+  actFireHype,
   actIconicEyeReaction,
 };

@@ -384,6 +384,10 @@ if(expression==='dread_gloom'){
  let rg=c.createLinearGradient(0,-50,0,40);
  rg.addColorStop(0,'rgba(218,52,64,0.32)');rg.addColorStop(1,'rgba(218,52,64,0)');
  c.fillStyle=rg;c.fillRect(-95,-68,190,115);
+}else if(expression==='fire_hype'){
+ let fg=c.createLinearGradient(0,68,0,-65);
+ fg.addColorStop(0,'rgba(255,94,43,0.34)');fg.addColorStop(0.55,'rgba(255,190,64,0.16)');fg.addColorStop(1,'rgba(255,94,43,0)');
+ c.fillStyle=fg;c.fillRect(-95,-75,190,150);
 }
 c.restore();c.lineWidth=3.4;c.strokeStyle=K;c.stroke(head)`;
   if (!src.includes(oldHeadStart)) throw new Error('hair_v2_costumes V3.8: head anchor mismatch');
@@ -539,18 +543,39 @@ else if(expression==='starry_awe'){
  c.restore();
 }
 else if(expression==='fire_hype'){
- // Animated flickering 2-tone flame eyes for intense hype / determination!
- let fl=Math.sin(animPhase*15+j*1.4)*1.8;
+ // ULTRA FIERCE BLAZING BATTLE EYES: angled sharp V-cut lid + overflowing roaring flame wisp!
+ let fl=Math.sin(animPhase*18+j*1.6)*2.4;
+ let fl2=Math.cos(animPhase*22+j)*1.6;
  c.save();
- c.beginPath();c.ellipse(0,0,11.6,12.2,0,0,Math.PI*2);
- c.fillStyle='#291C22';c.fill();
- c.save();c.clip();
- c.fillStyle='#FF5E2B';
- c.beginPath();c.moveTo(0+fl,-10.5);c.quadraticCurveTo(10,-1,7.5,9.5);c.quadraticCurveTo(0,13,-7.5,9.5);c.quadraticCurveTo(-10,-1,0+fl,-10.5);c.closePath();c.fill();
+ // Fierce flaming aura trail shooting diagonally out from outer eye corner!
+ c.fillStyle='#FF4D1F';c.strokeStyle=K;c.lineWidth=1.8;
+ c.beginPath();
+ c.moveTo(j*6,-4);
+ c.quadraticCurveTo(j*18,-10+fl,j*21,-17+fl2);
+ c.quadraticCurveTo(j*14,-3,j*18,1+fl*0.5);
+ c.quadraticCurveTo(j*11,5,j*5,4);
+ c.closePath();c.fill();c.stroke();
  c.fillStyle='#FFCD51';
- c.beginPath();c.moveTo(0+fl*0.6,-4.8);c.quadraticCurveTo(5.6,2,4.2,9.5);c.quadraticCurveTo(0,11.5,-4.2,9.5);c.quadraticCurveTo(-5.6,2,0+fl*0.6,-4.8);c.closePath();c.fill();
+ c.beginPath();
+ c.moveTo(j*7,-2);c.quadraticCurveTo(j*15,-7+fl*0.6,j*16,-12+fl2*0.6);c.quadraticCurveTo(j*11,-1,j*6,2);c.closePath();c.fill();
+ // Sharp angular fierce battle eye shape (V-cut diagonal brow-lid!)
+ c.beginPath();
+ c.moveTo(-12.5,j>0?1:-8);
+ c.lineTo(12.5,j>0?-8:1);
+ c.quadraticCurveTo(13.5,11,0,12.5);
+ c.quadraticCurveTo(-13.5,11,-12.5,j>0?1:-8);
+ c.closePath();
+ c.fillStyle='#24141A';c.fill();
+ c.save();c.clip();
+ // Roaring 3-layer flame core blazing inside the eye!
+ c.fillStyle='#E62E2D';
+ c.beginPath();c.moveTo(fl,-12);c.quadraticCurveTo(12,0,9,12);c.quadraticCurveTo(0,15,-9,12);c.quadraticCurveTo(-12,0,fl,-12);c.closePath();c.fill();
+ c.fillStyle='#FF7A1A';
+ c.beginPath();c.moveTo(fl*0.8,-7.5);c.quadraticCurveTo(8,2,6,11.5);c.quadraticCurveTo(0,13.5,-6,11.5);c.quadraticCurveTo(-8,2,fl*0.8,-7.5);c.closePath();c.fill();
+ c.fillStyle='#FFF275';
+ c.beginPath();c.moveTo(fl*0.4,-2.5);c.quadraticCurveTo(4.2,4,3.2,10.5);c.quadraticCurveTo(0,12,-3.2,10.5);c.quadraticCurveTo(-4.2,4,fl*0.4,-2.5);c.closePath();c.fill();
  c.restore();
- c.lineWidth=2.4;c.strokeStyle=K;c.stroke();
+ c.lineWidth=2.8;c.strokeStyle=K;c.stroke();
  c.restore();
 }
 else if(expression==='crying_waterfall'){
@@ -691,10 +716,10 @@ else if(useSclera&&blink<.82){
  if(blink<.4)e(-1,-4,1.7,1.7,W,0);
 }
 // Studio Eyebrows (expressive, tapered, single pair — NEVER doubled!)
-let browRot=expression==='frown'||expression==='sad'||expression==='tired'||expression==='dread_gloom'||expression==='cringe_polite'||expression==='dizzy_spiral'||expression==='crying_waterfall'?.34*j:expression==='angry'||expression==='rage_slam'||expression==='fire_hype'?-.42*j:expression==='skeptical'||expression==='smug_sly'?(j<0?-.18:.22):0;
-let browY=(expression==='wow'||expression==='shock_pinpoint'||expression==='love_hearts'||expression==='starry_awe'?-25:expression==='smug_sly'?(j>0?-23:-15):expression==='deadpan_done'?-14:-19)-bOff+(lid>0.35&&expression!=='skeptical'?3*lid:0);
-let browPath=(expression==='deadpan'||expression==='deadpan_done'||expression==='sideeye')?'M-10 0 L10 0':(expression==='rage_slam'||expression==='fire_hype'?'M-11 0 L11 0':'M-10 1 Q0 -6 10 1');
-group(0,browY,1,browRot,()=>p(browPath,null,expression==='rage_slam'?3.6:2.9))
+let browRot=expression==='frown'||expression==='sad'||expression==='tired'||expression==='dread_gloom'||expression==='cringe_polite'||expression==='dizzy_spiral'||expression==='crying_waterfall'?.34*j:expression==='fire_hype'?-.52*j:expression==='angry'||expression==='rage_slam'?-.42*j:expression==='skeptical'||expression==='smug_sly'?(j<0?-.18:.22):0;
+let browY=(expression==='wow'||expression==='shock_pinpoint'||expression==='love_hearts'||expression==='starry_awe'?-25:expression==='fire_hype'?-15:expression==='smug_sly'?(j>0?-23:-15):expression==='deadpan_done'?-14:-19)-bOff+(lid>0.35&&expression!=='skeptical'?3*lid:0);
+let browPath=(expression==='deadpan'||expression==='deadpan_done'||expression==='sideeye')?'M-10 0 L10 0':(expression==='rage_slam'||expression==='fire_hype'?'M-12 0 L12 0':'M-10 1 Q0 -6 10 1');
+group(0,browY,1,browRot,()=>p(browPath,null,expression==='fire_hype'?4.4:expression==='rage_slam'?3.6:2.9))
 })
 if(eyetrack&&show>.01){
  let xx=80*sin(z),rw=26*w,rh=20*show
@@ -782,7 +807,24 @@ scale(70*s,40,smooth((v+.1)/.81),smooth((v+.12)/.38),()=>{
  else if(expression==='dizzy_spiral'){p('M-11 2 Q-5 -4 0 2 Q5 8 11 2',null,2.8,K)}
  else if(expression==='money_eyes'){p('M-13 -2 Q0 13 13 -2 Z','#FFFDF8',2.6)}
  else if(expression==='starry_awe'){p('M-12 -3 H12 Q0 18 -12 -3 Z','#6B3429',2.6)}
- else if(expression==='fire_hype'){p('M-13 1 Q0 12 13 -3',null,3.2,K)}
+ else if(expression==='fire_hype'){
+  // Fierce roaring battle mouth with crisp top teeth + subtle anime fang!
+  let roar=1+0.08*Math.sin(animPhase*20);
+  c.save();c.scale(roar,roar);
+  c.beginPath();
+  c.moveTo(-16,-4);c.quadraticCurveTo(0,-7,16,-4);
+  c.quadraticCurveTo(17,14,0,14.5);c.quadraticCurveTo(-17,14,-16,-4);c.closePath();
+  c.fillStyle='#6E1622';c.fill();
+  c.save();c.clip();
+  // Gleaming white upper tooth bar with sharp little battle fang!
+  c.fillStyle='#FFFDF8';
+  c.beginPath();c.moveTo(-16,-6);c.lineTo(16,-6);c.lineTo(16,1.5);c.lineTo(10,5.2);c.lineTo(6.5,1.2);c.lineTo(-6.5,1.2);c.lineTo(-10,5.2);c.lineTo(-16,1.5);c.closePath();c.fill();
+  c.strokeStyle=K;c.lineWidth=1.6;c.stroke();
+  e(0,12,10.5,6.2,'#E65C65',0);
+  c.restore();
+  c.lineWidth=2.9;c.strokeStyle=K;c.stroke();
+  c.restore();
+ }
  else if(expression==='crying_waterfall'){
   c.save();c.beginPath();c.ellipse(0,3,8.5,6.8,0,0,Math.PI*2);c.fillStyle='#7A242D';c.fill();c.lineWidth=2.6;c.strokeStyle=K;c.stroke();c.restore();
  }
