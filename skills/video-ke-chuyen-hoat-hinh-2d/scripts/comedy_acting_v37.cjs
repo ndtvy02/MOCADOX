@@ -704,11 +704,225 @@ function actSecretPhoneCall(ctx, charFn, id, x, tableTopY, scale, p, opts = {}) 
   }
 }
 
+// ============================================================================
+// MOCADOX V3.9 — ANIMATED ICONIC EYE FX & ACTIONS (Love Hearts, Dizzy Spirals,
+// Money Eyes, Starry Awe, Fire Hype, Crying Waterfall — 100% Native Hair-v2!)
+// ============================================================================
+
+function drawVectorHeart(ctx, x, y, r, color = '#E63956', alpha = 1) {
+  ctx.save();
+  ctx.globalAlpha = clamp(alpha);
+  ctx.translate(x, y);
+  ctx.scale(r / 12, r / 12);
+  ctx.beginPath();
+  ctx.moveTo(0, 11);
+  ctx.bezierCurveTo(-13, 2, -14, -10, -6, -12);
+  ctx.bezierCurveTo(-2, -13, 0, -9, 0, -6);
+  ctx.bezierCurveTo(0, -9, 2, -13, 6, -12);
+  ctx.bezierCurveTo(14, -10, 13, 2, 0, 11);
+  ctx.closePath();
+  ctx.fillStyle = color; ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = 2.4; ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  ctx.beginPath(); ctx.arc(-4.5, -5.5, 2.0, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function drawFloatingHearts(ctx, cx, topY, scale, phase) {
+  const seeds = [
+    { ox: -76, sp: 1.0, ph: 0.0, r: 12, col: '#E63956' },
+    { ox: 78,  sp: 1.2, ph: 0.35, r: 14, col: '#FF6B8B' },
+    { ox: -42, sp: 0.9, ph: 0.65, r: 9.5, col: '#FF8FA3' },
+    { ox: 46,  sp: 1.1, ph: 0.18, r: 10.5, col: '#E63956' },
+    { ox: 4,   sp: 0.85, ph: 0.52, r: 11, col: '#FF6B8B' },
+  ];
+  for (const s of seeds) {
+    const u = (phase * 0.45 * s.sp + s.ph) % 1;
+    const hx = cx + (s.ox + Math.sin(u * Math.PI * 3 + s.ph * 6) * 14) * scale;
+    const hy = topY - (18 + u * 92) * scale;
+    const alpha = Math.sin(u * Math.PI);
+    drawVectorHeart(ctx, hx, hy, s.r * scale * (0.75 + 0.35 * Math.sin(u * Math.PI)), s.col, alpha);
+  }
+}
+
+function drawDizzyOrbitStars(ctx, cx, topY, scale, phase) {
+  ctx.save();
+  ctx.translate(cx, topY - 12 * scale);
+  // Subtle dashed cartoon orbit halo
+  ctx.strokeStyle = 'rgba(41, 28, 34, 0.32)'; ctx.lineWidth = 2.6 * scale;
+  ctx.setLineDash([7 * scale, 6 * scale]);
+  ctx.beginPath(); ctx.ellipse(0, 0, 74 * scale, 18 * scale, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // 3 orbiting golden 4-point cartoon stars + tiny swirl dot!
+  for (let i = 0; i < 3; i++) {
+    const ang = phase * 3.8 + (i * Math.PI * 2) / 3;
+    const sx = Math.cos(ang) * 74 * scale;
+    const sy = Math.sin(ang) * 18 * scale;
+    const depthScale = 0.72 + 0.36 * ((Math.sin(ang) + 1) * 0.5);
+    const sr = 12.5 * scale * depthScale;
+    ctx.save(); ctx.translate(sx, sy); ctx.rotate(phase * 2.5 + i);
+    ctx.fillStyle = i % 2 === 0 ? '#FFCD51' : '#FFFDF8';
+    ctx.strokeStyle = INK; ctx.lineWidth = 2.4 * scale;
+    ctx.beginPath();
+    for (let k = 0; k < 8; k++) {
+      const r = k % 2 === 0 ? sr : sr * 0.42;
+      const a = (k * Math.PI) / 4;
+      if (k === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+      else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+    }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+// 14. loveStruck — Si mê / Phải lòng (2 mắt trái tim đỏ đập thình thịch + nghiêng người mơ màng + tim bay quanh đầu!)
+function actLoveStruck(ctx, charFn, id, x, footY, scale, p, opts = {}) {
+  const dir = opts.dir || 1;
+  const outfit = opts.outfit || 'default';
+  const phase = opts.phase !== undefined ? opts.phase : p * 4.0;
+  const uPop = cine.springOvershoot(clamp((p - 0.08) / 0.34), { damping: 5.2, freq: 13 });
+  const sway = Math.sin(phase * 3.2);
+  const beat = Math.sin(phase * 10) * 0.04;
+  const deg = opts.deg !== undefined ? opts.deg : (dir > 0 ? 18 : 342);
+
+  const charY = drawGrounded(ctx, charFn, id, x, footY, scale, deg, {
+    ...opts, outfit,
+    expression: p > 0.10 ? 'love_hearts' : 'smile',
+    animPhase: phase,
+    torsoLean: dir * 0.11 * clamp(uPop) + sway * 0.04,
+    headTilt: dir * 0.12 * clamp(uPop) + sway * 0.06,
+    squash: beat,
+    headScaleX: 1 - beat * 0.6,
+    headScaleY: 1 + beat * 0.8,
+    // Both elbows bend cutely up toward cheeks / clasped in front of heart!
+    left: lerp(0.15, 0.92, clamp(uPop)),
+    right: lerp(0.15, 0.92, clamp(uPop)),
+    leftBend: lerp(0, 1.48, clamp(uPop)),
+    rightBend: lerp(0, 1.48, clamp(uPop)),
+    leftFront: p > 0.20,
+    rightFront: p > 0.20,
+    leftArmLen: 0.95,
+    rightArmLen: 0.95,
+  });
+
+  if (p > 0.14) {
+    drawFloatingHearts(ctx, x, charY - 78 * scale, scale, phase);
+  }
+}
+
+// 15. dizzySpin — Chóng mặt / Xoắn não (2 mắt xoắn ốc xoay tít + đầu thân chao đảo + vòng sao vàng quay đỉnh đầu!)
+function actDizzySpin(ctx, charFn, id, x, footY, scale, p, opts = {}) {
+  const outfit = opts.outfit || 'default';
+  const phase = opts.phase !== undefined ? opts.phase : p * 4.5;
+  const uIn = cine.easeOutCubic(clamp(p / 0.20));
+  const wobble = Math.sin(phase * 4.2) * uIn;
+  const wobble2 = Math.cos(phase * 3.1) * uIn;
+  const deg = opts.deg !== undefined ? opts.deg : Math.round(wobble * 14);
+
+  const charY = drawGrounded(ctx, charFn, id, x + wobble * 10 * scale, footY, scale, deg, {
+    ...opts, outfit,
+    expression: 'dizzy_spiral',
+    animPhase: phase,
+    torsoLean: wobble * 0.14,
+    headTilt: -wobble2 * 0.18,
+    bodySkew: wobble * 0.08,
+    squash: Math.sin(phase * 6) * 0.05 * uIn,
+    left: 0.45 + wobble * 0.35,
+    right: 0.45 - wobble * 0.35,
+    leftBend: 0.42,
+    rightBend: 0.42,
+  });
+
+  drawDizzyOrbitStars(ctx, x + wobble * 16 * scale, charY - 82 * scale, scale, phase);
+}
+
+// 16. iconicEyeReaction — Dùng cho 'money_eyes' | 'starry_awe' | 'fire_hype' | 'crying_waterfall' kèm hiệu ứng quanh đầu!
+function actIconicEyeReaction(ctx, charFn, id, x, footY, scale, p, opts = {}) {
+  const type = opts.type || 'money_eyes';
+  const outfit = opts.outfit || 'default';
+  const phase = opts.phase !== undefined ? opts.phase : p * 4.0;
+  const pop = cine.springOvershoot(clamp(p / 0.30), { damping: 5.5, freq: 14 });
+  const deg = opts.deg !== undefined ? opts.deg : 8;
+
+  const isCry = type === 'crying_waterfall';
+  const isFire = type === 'fire_hype';
+  const isStar = type === 'starry_awe';
+  const bounce = Math.sin(phase * (isFire ? 14 : 8));
+
+  // Draw cartoon water puddle UNDER feet BEFORE character so shoes stand cleanly on top!
+  if (isCry) {
+    const pGrow = clamp(p * 1.4);
+    ctx.save();
+    ctx.fillStyle = 'rgba(142, 228, 250, 0.78)'; ctx.strokeStyle = '#4B9AB5'; ctx.lineWidth = 2.6 * scale;
+    ctx.beginPath(); ctx.ellipse(x, footY + 4, (56 + 44 * pGrow) * scale, (11 + 5 * pGrow) * scale, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  const charY = drawGrounded(ctx, charFn, id, x + (isCry ? Math.sin(phase * 45) * 2 * scale : 0), footY, scale, deg, {
+    ...opts, outfit,
+    expression: type,
+    animPhase: phase,
+    torsoLean: isCry ? 0.08 : (isFire ? -0.08 * clamp(pop) : -0.04 * clamp(pop)),
+    headTilt: isCry ? -0.08 : bounce * 0.05,
+    squash: isFire ? Math.abs(bounce) * 0.08 : (isCry ? -0.05 : bounce * 0.04),
+    left: isCry ? 0.25 : lerp(0.2, isStar ? 1.45 : 1.15, clamp(pop)),
+    right: isCry ? 0.25 : lerp(0.2, isStar ? 1.45 : 1.15, clamp(pop)),
+    leftBend: isFire ? 1.25 : (type === 'money_eyes' ? 0.95 : 0.2),
+    rightBend: isFire ? 1.25 : (type === 'money_eyes' ? 0.95 : 0.2),
+    shadow: !isCry,
+  });
+
+  // Matching animated overhead comic FX!
+  if (type === 'money_eyes') {
+    for (let i = 0; i < 4; i++) {
+      const u = (phase * 0.5 + i * 0.25) % 1;
+      const cx = x + ([-74, 76, -42, 46][i] + Math.sin(u * 8 + i) * 8) * scale;
+      const cy = charY - (68 + u * 64) * scale;
+      ctx.save(); ctx.globalAlpha = Math.sin(u * Math.PI); ctx.translate(cx, cy);
+      ctx.fillStyle = '#FFCD51'; ctx.strokeStyle = INK; ctx.lineWidth = 2.4 * scale;
+      ctx.beginPath(); ctx.arc(0, 0, 11 * scale, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      drawSafeText(ctx, '$', 0, 1, 18 * scale, { size: 14 * scale, minSize: 8, color: '#1F6E43' });
+      ctx.restore();
+    }
+  } else if (isStar) {
+    for (let i = 0; i < 4; i++) {
+      const tw = 0.5 + 0.5 * Math.sin(phase * 10 + i * 1.6);
+      const sx = x + [-84, 86, -54, 62][i] * scale;
+      const sy = charY + [-64, -52, -102, -96][i] * scale;
+      const r = (9 + 6 * tw) * scale;
+      ctx.save(); ctx.translate(sx, sy); ctx.fillStyle = '#FFCD51'; ctx.strokeStyle = INK; ctx.lineWidth = 2.0 * scale;
+      ctx.beginPath();
+      ctx.moveTo(0, -r); ctx.quadraticCurveTo(r * 0.2, -r * 0.2, r, 0);
+      ctx.quadraticCurveTo(r * 0.2, r * 0.2, 0, r);
+      ctx.quadraticCurveTo(-r * 0.2, r * 0.2, -r, 0);
+      ctx.quadraticCurveTo(-r * 0.2, -r * 0.2, 0, -r);
+      ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+    }
+  } else if (isFire) {
+    for (let i = 0; i < 5; i++) {
+      const u = (phase * 0.8 + i * 0.2) % 1;
+      const fx = x + ([-72, 72, -38, 40, 0][i] + Math.sin(u * 10 + i) * 10) * scale;
+      const fy = charY - (56 + u * 78) * scale;
+      ctx.save(); ctx.globalAlpha = Math.sin(u * Math.PI); ctx.translate(fx, fy);
+      ctx.fillStyle = i % 2 === 0 ? '#FF5E2B' : '#FFCD51'; ctx.strokeStyle = INK; ctx.lineWidth = 2 * scale;
+      ctx.beginPath(); ctx.moveTo(0, -10 * scale); ctx.quadraticCurveTo(8 * scale, 0, 5 * scale, 8 * scale);
+      ctx.quadraticCurveTo(0, 12 * scale, -5 * scale, 8 * scale); ctx.quadraticCurveTo(-8 * scale, 0, 0, -10 * scale);
+      ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+    }
+  }
+}
+
 module.exports = {
   CAST_PERSONALITY_BIBLE,
   drawAnachronisticProp,
   drawCleanCreamPunchlineStage,
   drawSweatDrop,
+  drawVectorHeart,
+  drawFloatingHearts,
+  drawDizzyOrbitStars,
   actGlassesToggle,
   actCameraGlance,
   actPeekFromEdge,
@@ -722,4 +936,7 @@ module.exports = {
   actDeskSlam,
   actAnachronisticMic,
   actSecretPhoneCall,
+  actLoveStruck,
+  actDizzySpin,
+  actIconicEyeReaction,
 };
