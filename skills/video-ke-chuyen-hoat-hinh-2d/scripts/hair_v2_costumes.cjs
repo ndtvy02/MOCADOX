@@ -388,6 +388,11 @@ if(expression==='dread_gloom'){
  let fg=c.createLinearGradient(0,68,0,-65);
  fg.addColorStop(0,'rgba(255,94,43,0.34)');fg.addColorStop(0.55,'rgba(255,190,64,0.16)');fg.addColorStop(1,'rgba(255,94,43,0)');
  c.fillStyle=fg;c.fillRect(-95,-75,190,150);
+}else if(expression==='dizzy_spiral'){
+ // Woozy pale-lavender vertigo wash across upper face (clipped neatly under hair!)
+ let dg=c.createLinearGradient(0,-66,0,28);
+ dg.addColorStop(0,'rgba(126,112,184,0.44)');dg.addColorStop(0.65,'rgba(148,186,176,0.22)');dg.addColorStop(1,'rgba(148,186,176,0)');
+ c.fillStyle=dg;c.fillRect(-95,-82,190,118);
 }
 c.restore();c.lineWidth=3.4;c.strokeStyle=K;c.stroke(head)`;
   if (!src.includes(oldHeadStart)) throw new Error('hair_v2_costumes V3.8: head anchor mismatch');
@@ -484,22 +489,28 @@ else if(expression==='love_hearts'){
  c.restore();
 }
 else if(expression==='dizzy_spiral'){
- // Crisp animated spinning Archimedean spiral eyes for dizziness / brain-melt!
+ // EXTREME HYPNOTIC DIZZY SPIRAL EYES: oversized, alternating comedic size-pulse + fast dual-direction spin!
+ let pulse=1+0.16*Math.sin(animPhase*11+j*Math.PI*0.5);
+ let wobbleY=Math.cos(animPhase*9+j)*1.8;
  c.save();
- c.beginPath();c.ellipse(0,0,12.2,12.2,0,0,Math.PI*2);
+ c.translate(0,wobbleY);
+ c.scale(pulse,pulse);
+ c.beginPath();c.ellipse(0,0,13.6,13.6,0,0,Math.PI*2);
  c.fillStyle='#FFFDF8';c.fill();
  c.save();c.clip();
- c.rotate(j*animPhase*6.8);
- c.strokeStyle=K;c.lineWidth=2.3;c.lineCap='round';
+ // Soft lilac-cyan hypnotic inner tint
+ c.fillStyle='rgba(170,155,235,0.22)';c.beginPath();c.arc(0,0,13.6,0,Math.PI*2);c.fill();
+ c.rotate(j*animPhase*9.8);
+ c.strokeStyle=K;c.lineWidth=2.5;c.lineCap='round';
  c.beginPath();
- for(let st=0;st<=38;st++){
-  let th=st*0.30,rr=0.88*th;
+ for(let st=0;st<=46;st++){
+  let th=st*0.30,rr=0.82*th;
   let sx2=Math.cos(th)*rr,sy2=Math.sin(th)*rr;
   if(st===0)c.moveTo(sx2,sy2);else c.lineTo(sx2,sy2);
  }
  c.stroke();
  c.restore();
- c.lineWidth=2.4;c.strokeStyle=K;c.stroke();
+ c.lineWidth=2.6;c.strokeStyle=K;c.stroke();
  c.restore();
 }
 else if(expression==='money_eyes'){
@@ -717,7 +728,7 @@ else if(useSclera&&blink<.82){
 }
 // Studio Eyebrows (expressive, tapered, single pair — NEVER doubled!)
 let browRot=expression==='frown'||expression==='sad'||expression==='tired'||expression==='dread_gloom'||expression==='cringe_polite'||expression==='dizzy_spiral'||expression==='crying_waterfall'?.34*j:expression==='fire_hype'?-.52*j:expression==='angry'||expression==='rage_slam'?-.42*j:expression==='skeptical'||expression==='smug_sly'?(j<0?-.18:.22):0;
-let browY=(expression==='wow'||expression==='shock_pinpoint'||expression==='love_hearts'||expression==='starry_awe'?-25:expression==='fire_hype'?-15:expression==='smug_sly'?(j>0?-23:-15):expression==='deadpan_done'?-14:-19)-bOff+(lid>0.35&&expression!=='skeptical'?3*lid:0);
+let browY=(expression==='wow'||expression==='shock_pinpoint'||expression==='love_hearts'||expression==='starry_awe'?-25:expression==='dizzy_spiral'?(j>0?-23:-16):expression==='fire_hype'?-15:expression==='smug_sly'?(j>0?-23:-15):expression==='deadpan_done'?-14:-19)-bOff+(lid>0.35&&expression!=='skeptical'?3*lid:0);
 let browPath=(expression==='deadpan'||expression==='deadpan_done'||expression==='sideeye')?'M-10 0 L10 0':(expression==='rage_slam'||expression==='fire_hype'?'M-12 0 L12 0':'M-10 1 Q0 -6 10 1');
 group(0,browY,1,browRot,()=>p(browPath,null,expression==='fire_hype'?4.4:expression==='rage_slam'?3.6:2.9))
 })
@@ -804,7 +815,14 @@ scale(70*s,40,smooth((v+.1)/.81),smooth((v+.12)/.38),()=>{
  else if(expression==='angry'){p('M-10 4 Q0 -4 10 4',null,3,K)}
  else if(expression==='talk'){e(0,1,7,4.5,B,2.2)}
  else if(expression==='love_hearts'){p('M-11 -2 Q0 11 11 -2',null,3.0,K)}
- else if(expression==='dizzy_spiral'){p('M-11 2 Q-5 -4 0 2 Q5 8 11 2',null,2.8,K)}
+ else if(expression==='dizzy_spiral'){
+  // Animated woozy wavy noodle mouth + tiny dizzy tongue poke!
+  let wv=Math.sin(animPhase*13)*2.6;
+  p('M-13 '+(2+wv*0.4)+' Q-6 '+(-5-wv)+' 0 '+(2+wv*0.5)+' Q6 '+(9+wv)+' 13 '+(1-wv*0.4),null,3.0,K);
+  // Cute tiny dizzy tongue peeking below wavy lip
+  c.fillStyle='#F28482';c.strokeStyle=K;c.lineWidth=2.2;
+  c.beginPath();c.arc(4,7+wv*0.25,4.2,0,Math.PI);c.fill();c.stroke();
+ }
  else if(expression==='money_eyes'){p('M-13 -2 Q0 13 13 -2 Z','#FFFDF8',2.6)}
  else if(expression==='starry_awe'){p('M-12 -3 H12 Q0 18 -12 -3 Z','#6B3429',2.6)}
  else if(expression==='fire_hype'){

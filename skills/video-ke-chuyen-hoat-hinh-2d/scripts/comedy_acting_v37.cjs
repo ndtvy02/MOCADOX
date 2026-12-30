@@ -745,33 +745,119 @@ function drawFloatingHearts(ctx, cx, topY, scale, phase) {
   }
 }
 
+function drawVertigoVortexBehind(ctx, cx, cy, scale, phase, intensity = 1) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  const s = scale * clamp(intensity, 0.2, 1.3);
+  ctx.rotate(phase * 2.8);
+  // Soft hypnotic lavender-teal double vertigo vortex spinning behind the head!
+  ctx.strokeStyle = 'rgba(118, 102, 178, 0.34)';
+  ctx.lineWidth = 6.5 * s;
+  ctx.lineCap = 'round';
+  for (let arm = 0; arm < 2; arm++) {
+    ctx.save();
+    ctx.rotate(arm * Math.PI);
+    ctx.beginPath();
+    for (let k = 0; k <= 44; k++) {
+      const th = k * 0.22;
+      const rr = (18 + th * 13.5) * s;
+      const vx = Math.cos(th) * rr, vy = Math.sin(th) * rr;
+      if (k === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
 function drawDizzyOrbitStars(ctx, cx, topY, scale, phase) {
   ctx.save();
-  ctx.translate(cx, topY - 12 * scale);
-  // Subtle dashed cartoon orbit halo
-  ctx.strokeStyle = 'rgba(41, 28, 34, 0.32)'; ctx.lineWidth = 2.6 * scale;
-  ctx.setLineDash([7 * scale, 6 * scale]);
-  ctx.beginPath(); ctx.ellipse(0, 0, 74 * scale, 18 * scale, 0, 0, Math.PI * 2); ctx.stroke();
-  ctx.setLineDash([]);
+  ctx.translate(cx, topY - 14 * scale);
 
-  // 3 orbiting golden 4-point cartoon stars + tiny swirl dot!
+  // 1. Brain-overheated cartoon steam puffs ("bốc khói đầu!") rising from center!
   for (let i = 0; i < 3; i++) {
-    const ang = phase * 3.8 + (i * Math.PI * 2) / 3;
-    const sx = Math.cos(ang) * 74 * scale;
-    const sy = Math.sin(ang) * 18 * scale;
+    const u = (phase * 0.55 + i * 0.33) % 1;
+    const px = ([-18, 16, 0][i] + Math.sin(u * 8 + i * 2) * 14) * scale;
+    const py = (-6 - u * 66) * scale;
+    const pr = (9 + u * 11) * scale;
+    ctx.save();
+    ctx.globalAlpha = Math.sin(u * Math.PI) * 0.85;
+    ctx.fillStyle = '#EFEBF5'; ctx.strokeStyle = INK; ctx.lineWidth = 2.2 * scale;
+    ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  // 2. Tangled "Xoắn Não" (scribbled tangled yarn knot!) vibrating right above the skull!
+  ctx.save();
+  ctx.translate(0, -18 * scale);
+  ctx.rotate(Math.sin(phase * 12) * 0.22);
+  ctx.strokeStyle = '#6A4C93'; ctx.lineWidth = 3.2 * scale; ctx.lineCap = 'round';
+  ctx.beginPath();
+  for (let t = 0; t <= 42; t++) {
+    const a = t * 0.45;
+    const rx = (Math.cos(a) * 18 + Math.sin(a * 2.7) * 9) * scale;
+    const ry = (Math.sin(a * 1.4) * 11 + Math.cos(a * 2.3) * 6) * scale;
+    if (t === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
+  }
+  ctx.stroke();
+  ctx.restore();
+
+  // 3. DOUBLE crossed tilted 3D dizzy orbit halos spinning in opposite directions!
+  for (const tilt of [0.24, -0.24]) {
+    ctx.save(); ctx.rotate(tilt);
+    ctx.strokeStyle = 'rgba(41, 28, 34, 0.36)'; ctx.lineWidth = 2.6 * scale;
+    ctx.setLineDash([7 * scale, 6 * scale]);
+    ctx.beginPath(); ctx.ellipse(0, 0, 92 * scale, 22 * scale, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+
+  // 4. Orbiting items: 2 golden stars + 2 mini spinning spirals + 2 bold '?' marks!
+  const items = [
+    { kind: 'star', tilt: 0.24, off: 0, dir: 1 },
+    { kind: 'spiral', tilt: 0.24, off: Math.PI, dir: 1 },
+    { kind: 'qmark', tilt: -0.24, off: Math.PI * 0.5, dir: -1 },
+    { kind: 'star', tilt: -0.24, off: Math.PI * 1.5, dir: -1 },
+    { kind: 'qmark', tilt: 0.24, off: Math.PI * 0.5, dir: 1 },
+    { kind: 'spiral', tilt: -0.24, off: 0, dir: -1 },
+  ];
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    const ang = it.dir * phase * 4.4 + it.off;
+    const lx = Math.cos(ang) * 92 * scale;
+    const ly = Math.sin(ang) * 22 * scale;
+    const cT = Math.cos(it.tilt), sT = Math.sin(it.tilt);
+    const sx = lx * cT - ly * sT;
+    const sy = lx * sT + ly * cT;
     const depthScale = 0.72 + 0.36 * ((Math.sin(ang) + 1) * 0.5);
-    const sr = 12.5 * scale * depthScale;
-    ctx.save(); ctx.translate(sx, sy); ctx.rotate(phase * 2.5 + i);
-    ctx.fillStyle = i % 2 === 0 ? '#FFCD51' : '#FFFDF8';
-    ctx.strokeStyle = INK; ctx.lineWidth = 2.4 * scale;
-    ctx.beginPath();
-    for (let k = 0; k < 8; k++) {
-      const r = k % 2 === 0 ? sr : sr * 0.42;
-      const a = (k * Math.PI) / 4;
-      if (k === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
-      else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+    ctx.save(); ctx.translate(sx, sy); ctx.scale(depthScale, depthScale);
+    if (it.kind === 'star') {
+      ctx.rotate(phase * 3.5 + i);
+      const sr = 13 * scale;
+      ctx.fillStyle = '#FFCD51'; ctx.strokeStyle = INK; ctx.lineWidth = 2.4 * scale;
+      ctx.beginPath();
+      for (let k = 0; k < 8; k++) {
+        const r = k % 2 === 0 ? sr : sr * 0.42;
+        const a = (k * Math.PI) / 4;
+        if (k === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    } else if (it.kind === 'spiral') {
+      ctx.rotate(-phase * 7.5);
+      ctx.fillStyle = '#FFFDF8'; ctx.strokeStyle = INK; ctx.lineWidth = 2.2 * scale;
+      ctx.beginPath(); ctx.arc(0, 0, 11 * scale, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      for (let st = 0; st <= 26; st++) {
+        const th = st * 0.38, rr = 0.85 * th * scale;
+        if (st === 0) ctx.moveTo(Math.cos(th) * rr, Math.sin(th) * rr);
+        else ctx.lineTo(Math.cos(th) * rr, Math.sin(th) * rr);
+      }
+      ctx.stroke();
+    } else {
+      ctx.rotate(Math.sin(phase * 6 + i) * 0.25);
+      drawSafeText(ctx, '?', 0, 0, 26 * scale, { size: 26 * scale, color: '#D91E36', strokeWidth: 4.5 * scale, strokeColor: '#FFFDF8' });
     }
-    ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
   ctx.restore();
@@ -812,30 +898,44 @@ function actLoveStruck(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   }
 }
 
-// 15. dizzySpin — Chóng mặt / Xoắn não (2 mắt xoắn ốc xoay tít + đầu thân chao đảo + vòng sao vàng quay đỉnh đầu!)
+// 15. dizzySpin — CHÓNG MẶT / XOẮN NÃO MAX (Vòng xoáy vertigo sau đầu + Mắt xoắn ốc lệch pha + Ôm đầu chao đảo + Bốc khói rối não + 2 vòng sao & dấu ?)
 function actDizzySpin(ctx, charFn, id, x, footY, scale, p, opts = {}) {
   const outfit = opts.outfit || 'default';
-  const phase = opts.phase !== undefined ? opts.phase : p * 4.5;
-  const uIn = cine.easeOutCubic(clamp(p / 0.20));
-  const wobble = Math.sin(phase * 4.2) * uIn;
-  const wobble2 = Math.cos(phase * 3.1) * uIn;
-  const deg = opts.deg !== undefined ? opts.deg : Math.round(wobble * 14);
+  const phase = opts.phase !== undefined ? opts.phase : p * 5.2;
+  const uIn = cine.easeOutCubic(clamp(p / 0.18));
+  const wobble = Math.sin(phase * 4.8) * uIn;
+  const wobble2 = Math.cos(phase * 3.6) * uIn;
+  const staggerX = wobble * 16 * scale;
+  const deg = opts.deg !== undefined ? opts.deg : Math.round(wobble * 18);
 
-  const charY = drawGrounded(ctx, charFn, id, x + wobble * 10 * scale, footY, scale, deg, {
+  // LAYER 0 (BEHIND CHARACTER): Spinning hypnotic vertigo vortex behind the spinning head!
+  const estHeadY = footY - 162 * scale + 6 * scale;
+  drawVertigoVortexBehind(ctx, x + staggerX, estHeadY, scale, phase, uIn);
+
+  // LAYER 1 (CHARACTER): Extreme dizzy stagger — clutching head with left hand while flailing right hand for balance!
+  const charY = drawGrounded(ctx, charFn, id, x + staggerX, footY, scale, deg, {
     ...opts, outfit,
     expression: 'dizzy_spiral',
     animPhase: phase,
-    torsoLean: wobble * 0.14,
-    headTilt: -wobble2 * 0.18,
-    bodySkew: wobble * 0.08,
-    squash: Math.sin(phase * 6) * 0.05 * uIn,
-    left: 0.45 + wobble * 0.35,
-    right: 0.45 - wobble * 0.35,
-    leftBend: 0.42,
-    rightBend: 0.42,
+    torsoLean: wobble * 0.22,
+    headTilt: -wobble2 * 0.26,
+    bodySkew: wobble * 0.12,
+    squash: Math.sin(phase * 7.2) * 0.07 * uIn,
+    headScaleX: 1 + wobble * 0.08,
+    headScaleY: 1 - wobble * 0.07,
+    // Left arm clutches dizzy head/temple (articulated elbow + front layer!); right arm flails wildly for balance!
+    left: lerp(0.4, 1.54, uIn) + wobble2 * 0.08,
+    leftBend: lerp(0.2, 2.02, uIn),
+    leftFront: uIn > 0.45,
+    leftArmLen: 1.18,
+    right: 0.78 + wobble * 0.52,
+    rightBend: 0.48 + Math.abs(wobble2) * 0.35,
+    leftLeg: wobble * 0.14,
+    rightLeg: -wobble * 0.14,
   });
 
-  drawDizzyOrbitStars(ctx, x + wobble * 16 * scale, charY - 82 * scale, scale, phase);
+  // LAYER 2 (OVERHEAD): Double crossed 3D orbit rings + stars + mini spirals + '?' + tangled brain-melt knot + steam puffs!
+  drawDizzyOrbitStars(ctx, x + staggerX * 1.18, charY - 82 * scale, scale, phase);
 }
 
 function drawBattleFireAura(ctx, cx, footY, scale, phase, intensity = 1) {
@@ -1064,6 +1164,7 @@ module.exports = {
   drawSweatDrop,
   drawVectorHeart,
   drawFloatingHearts,
+  drawVertigoVortexBehind,
   drawDizzyOrbitStars,
   drawBattleFireAura,
   actGlassesToggle,
